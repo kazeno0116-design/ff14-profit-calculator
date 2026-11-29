@@ -1,7 +1,14 @@
 {
-  "updated_at": "2026-11-27T21:16:46+09:00",
+  "updated_at": "2026-11-29T16:25:01+09:00",
   "source": "https://jp.finalfantasyxiv.com/lodestone/news/",
   "items": [
+    {
+      "date": "2026.11.29",
+      "badge": "MAINT",
+      "title": "[メンテナンス] モグステーション メンテナンス作業のお知らせ(12/1) -",
+      "url": "https://jp.finalfantasyxiv.com/lodestone/news/detail/e1fb15b5bf7ad46d4782ca268e4396f94354a1d0",
+      "summary": "モグステーション メンテナンス作業のお知らせ(12/1)"
+    },
     {
       "date": "2026.11.27",
       "badge": "EVENT",
@@ -50,13 +57,6 @@
       "title": "「モグモグ★コレクション ～天文に至る路 Part2～」12月1日（火）スタート！",
       "url": "https://jp.finalfantasyxiv.com/lodestone/topics/detail/479290132698ed3804031f11a016a46d516db018",
       "summary": "「モグモグ★コレクション ～天文に至る路 Part2～」12月1日（火）スタート！"
-    },
-    {
-      "date": "2026.11.24",
-      "badge": "UPDATE",
-      "title": "モグステーション／オンラインストア 更新のお知らせ(11/24) -",
-      "url": "https://jp.finalfantasyxiv.com/lodestone/news/detail/deef17d4fcec1f59a806f9ff603dd617770811c6",
-      "summary": "モグステーション／オンラインストア 更新のお知らせ(11/24)"
     }
   ]
 }
