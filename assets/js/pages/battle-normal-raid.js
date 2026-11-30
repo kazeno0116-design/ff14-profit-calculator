@@ -6,8 +6,15 @@ function officialDutyLinks(items){
  }).join('')}</div>`;
 }
 const raidDetail=document.getElementById('raidDetail');
-FF14BattleRewards.bind(raidDetail);
+FF14BattleRewards.bind(raidDetail,'normal-raid');
 document.querySelectorAll('.raid-series-card').forEach(b=>b.onclick=()=>{
  const x=raidData[b.dataset.name];
  raidDetail.innerHTML=`<div class="lookup-summary"><strong>${FF14Tools.esc(b.dataset.name)}</strong><span>${x.lv}</span></div><p>${x.desc}</p>${officialDutyLinks(x.items)}`;
 });
+
+const wishlistRaid=FF14Wishlist.requestedDuty();
+if(wishlistRaid){
+ const card=[...document.querySelectorAll('.raid-series-card')].find(el=>raidData[el.dataset.name]?.items.includes(wishlistRaid));
+ card?.click();
+ [...raidDetail.querySelectorAll('.battle-reward-toggle')].find(el=>el.dataset.battleReward===wishlistRaid)?.click();
+}

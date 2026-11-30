@@ -7,6 +7,32 @@ window.addEventListener("pageshow",()=>{
 
 document.addEventListener("focusin",e=>{const t=e.target;if(t.matches("input[type=number],input[type=text],textarea")) requestAnimationFrame(()=>t.select?.());});
 
+(() => {
+  const script=document.currentScript;
+  if(!script?.src)return;
+  const wishlist=new URL("../../battle/wishlist/",script.src);
+  document.addEventListener("DOMContentLoaded",()=>{
+    const nav=document.querySelector(".sidebar .nav");
+    if(!nav||nav.querySelector(".portal-wishlist-nav"))return;
+    const link=document.createElement("a");
+    link.className="portal-wishlist-nav";
+    link.href=wishlist.href;
+    const icon=document.createElement("span");
+    icon.className="nav-icon";
+    icon.setAttribute("aria-hidden","true");
+    icon.textContent="☆";
+    const label=document.createElement("span");
+    label.textContent="ほしいアイテムリスト";
+    link.append(icon,label);
+    if(location.pathname===wishlist.pathname||location.pathname===wishlist.pathname+"index.html"){
+      link.classList.add("active","is-selected");
+      link.setAttribute("aria-current","page");
+    }
+    const tools=[...nav.querySelectorAll("a[href]")].find(item=>/\/tools\/(?:index\.html)?$/.test(item.pathname));
+    if(tools)tools.after(link);
+    else nav.append(link);
+  });
+})();
 document.addEventListener("DOMContentLoaded",()=>{
   /* V176: turn the existing hierarchy text into an accessible breadcrumb.
      Parent levels use the already-defined sidebar destinations, so installed

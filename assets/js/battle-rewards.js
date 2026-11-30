@@ -1,8 +1,6 @@
 /* Per-duty reward panels, using the same reward list classes as the ID page. */
 window.FF14BattleRewards=(()=>{
-  const itemBase='https://jp.finalfantasyxiv.com/lodestone/playguide/db/item/';
   const dutyPattern=/^https:\/\/jp\.finalfantasyxiv\.com\/lodestone\/playguide\/db\/duty\/[0-9a-f]{11}\/$/;
-  const itemHash=/^[0-9a-f]{11}$/;
   const esc=FF14Tools.esc;
   let pending;
   let nextId=0;
@@ -28,13 +26,7 @@ window.FF14BattleRewards=(()=>{
     return `<button type="button" class="battle-reward-toggle" data-battle-reward="${label}" data-reward-source="${dutyPattern.test(source)?source:''}" aria-expanded="false" aria-label="${label}の報酬">報酬</button>`;
   }
 
-  function rows(rewards){
-    if(!Array.isArray(rewards)||!rewards.length)return '';
-    return rewards.filter(x=>x&&typeof x.name==='string'&&x.name.trim()&&typeof x.hash==='string'&&itemHash.test(x.hash))
-      .map(x=>`<a class="dungeon-reward-link" target="_blank" rel="noopener" href="${itemBase}${x.hash}/">${esc(x.name)}</a>`).join('');
-  }
-
-  function bind(root){
+  function bind(root,kind){
     if(!root)return;
     let selected;
     const panel=document.createElement('section');
@@ -63,7 +55,7 @@ window.FF14BattleRewards=(()=>{
       trigger.setAttribute('aria-expanded','true');
       trigger.setAttribute('aria-controls',panel.id);
       const name=trigger.dataset.battleReward,source=trigger.dataset.rewardSource;
-      panel.innerHTML=`<div class="battle-reward-head"><div><small>REWARD</small><h3 id="${panel.id}-heading" tabindex="-1">報酬</h3><p class="battle-reward-duty-name">${esc(name)}</p></div><button type="button" class="detail-close-btn">閉じる</button></div><div class="battle-reward-body" aria-live="polite">報酬を読み込んでいます…</div>${dutyPattern.test(source)?`<a class="battle-reward-source dungeon-reward-link" href="${source}" target="_blank" rel="noopener">公式データベースで詳細を確認 ↗</a>`:''}`;
+      panel.innerHTML=`<div class="battle-reward-head"><div><small>REWARD</small><h3 id="${panel.id}-heading" tabindex="-1">報酬</h3><p class="battle-reward-duty-name">${esc(name)}</p></div><button type="button" class="detail-close-btn">閉じる</button></div><div class="battle-reward-body">報酬を読み込んでいます…</div>${dutyPattern.test(source)?`<a class="battle-reward-source dungeon-reward-link" href="${source}" target="_blank" rel="noopener">公式データベースで詳細を確認 ↗</a>`:''}`;
       row.after(panel);
       panel.querySelector('.detail-close-btn').addEventListener('click',()=>close(true));
       panel.querySelector('h3').focus({preventScroll:true});
@@ -72,8 +64,10 @@ window.FF14BattleRewards=(()=>{
       try{
         const data=await load();
         if(!body.isConnected)return;
-        const links=rows(Object.hasOwn(data,name)?data[name]:undefined);
-        body.innerHTML=links?`<div class="dungeon-reward-list">${links}</div>`:'<p>公式データベースで掲載できるアイテムを確認できていません。</p>';
+        const rewards=Object.hasOwn(data,name)?data[name]:undefined;
+        if(!Array.isArray(rewards)||!FF14Wishlist.mountRewards(body,rewards,kind,name)){
+          body.innerHTML='<p>公式データベースで掲載できるアイテムを確認できていません。</p>';
+        }
       }catch{
         if(body.isConnected)body.innerHTML='<p class="dungeon-reward-error">報酬データを読み込めませんでした。閉じてからもう一度お試しください。</p>';
       }

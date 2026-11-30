@@ -90,3 +90,40 @@ body.section-dark-ui #dungeonWishlist .dungeon-reward-link { color: #242424 !imp
 body.section-dark-ui #dungeonWishlist p,
 body.section-dark-ui #dungeonWishlist li,
 body.section-dark-ui #dungeonDetail p.wishlist-reward-status { color: #484848 !important; }
+
+/* The same reward controls are shared by ID, high-end and both raid pages. */
+.wishlist-page-head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 12px 14px 6px;
+}
+body.section-dark-ui #dungeonWishlist .wishlist-page-head h2 {
+  margin: 0;
+  color: #202020 !important;
+  font-size: 1.1rem;
+}
+.wishlist-reward-header {
+  display: flex;
+  justify-content: flex-end;
+  margin: 0 0 6px;
+}
+a.wishlist-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+}
+body.section-dark-ui .article-card a.wishlist-action:not(.tool-btn),
+body.section-dark-ui .wishlist-action[href] { color: #222 !important; }
+body.section-dark-ui .article-card a.wishlist-action:not(.tool-btn):hover,
+body.section-dark-ui .wishlist-action[href]:hover { color: #000 !important; text-decoration: none; }
+body.section-dark-ui .dungeon-reward-box p.wishlist-reward-status,
+body.section-dark-ui .battle-reward-panel p.wishlist-reward-status { color: #484848 !important; }
+.wishlist-entry-link { margin-bottom: 12px; flex-wrap: wrap; }
+.wishlist-navigation { display: flex; gap: 8px; flex-wrap: wrap; }
+.wishlist-navigation a { min-height: 44px; }
+@media(max-width:600px) {
+  .wishlist-reward-header { justify-content: flex-start; }
+}

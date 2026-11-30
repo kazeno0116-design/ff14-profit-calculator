@@ -155,8 +155,18 @@ function renderHighEnd(target,data,type){
    <summary><div><strong>${FF14Tools.esc(exp)}</strong><small>${items.length}件</small></div><span class="highend-expansion-open">一覧を見る <b>＋</b></span></summary>
    <div class="highend-expansion-body"><div class="highend-grid">${items.map(name=>{const reward=rewardUrl(name);return `<article class="highend-entry" data-battle-reward-row><strong>${FF14Tools.esc(name)}</strong><div class="highend-actions">${FF14BattleRewards.button(name,reward)}${guideUrl(name)?`<a href="${guideUrl(name)}" target="_blank" rel="noopener">攻略</a>`:''}</div></article>`}).join('')}</div></div>
  </details>`).join('');
- FF14BattleRewards.bind(target);
+ FF14BattleRewards.bind(target,'high-end');
 }
 renderHighEnd(document.getElementById('highEndExtreme'),HIGH_END.extreme,'extreme');
 renderHighEnd(document.getElementById('highEndSavage'),HIGH_END.savage,'savage');
 renderHighEnd(document.getElementById('highEndUltimate'),HIGH_END.ultimate,'ultimate');
+
+const wishlistHighEnd=FF14Wishlist.requestedDuty();
+if(wishlistHighEnd){
+ const trigger=[...document.querySelectorAll('.battle-reward-toggle')].find(el=>el.dataset.battleReward===wishlistHighEnd);
+ if(trigger){
+   const details=trigger.closest('details');
+   if(details)details.open=true;
+   trigger.click();
+ }
+}
