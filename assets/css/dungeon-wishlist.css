@@ -1,0 +1,92 @@
+/* ID page only: keep the existing white reward surface and monochrome controls. */
+#dungeonWishlist {
+  --wish-line: #d5d5d5;
+  margin: 0 0 16px;
+  padding: 0;
+  border: 1px solid var(--wish-line);
+  background: #fff;
+  color: #202020;
+  scroll-margin-top: 76px;
+}
+#dungeonWishlist > summary,
+.wishlist-acquired > summary {
+  cursor: pointer;
+  min-height: 44px;
+  padding: 11px 14px;
+  font-weight: 800;
+  line-height: 1.55;
+}
+.wishlist-count {
+  display: inline-block;
+  margin-inline-start: .45em;
+  padding: 1px 8px;
+  border: 1px solid #dedede;
+  border-radius: 999px;
+  background: #f3f3f3;
+  color: #303030;
+  white-space: nowrap;
+  font-size: .875rem;
+}
+.wishlist-body { padding: 0 14px 14px; }
+.wishlist-body > p, .wishlist-empty { color: #484848 !important; font-size: .875rem; }
+.wishlist-feedback, .wishlist-reward-status { margin: 6px 0; font-size: .875rem; overflow-wrap: anywhere; }
+.wishlist-feedback:empty, .wishlist-reward-status:empty { margin: 0; }
+.wishlist-group {
+  margin-top: 12px;
+  padding: 10px 12px;
+  border: 1px solid var(--wish-line);
+  border-radius: 9px;
+  background: #fafafa;
+}
+.wishlist-group-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 12px;
+  flex-wrap: wrap;
+}
+#dungeonWishlist .wishlist-group-head h3 { margin: 0; color: #202020 !important; font-size: .98rem; overflow-wrap: anywhere; }
+.wishlist-group ul { list-style: none; margin: 0; padding: 0; }
+.wishlist-entry, .wishlist-reward-row { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: stretch; gap: 6px; min-width: 0; border-bottom: 1px solid #dedede; }
+.wishlist-entry .dungeon-reward-link, .wishlist-reward-row .dungeon-reward-link {
+  display: flex;
+  align-items: center;
+  border-bottom: 0 !important;
+  padding-block: 7px;
+}
+body.section-dark-ui #dungeonWishlist .dungeon-reward-link { color: #242424 !important; }
+.wishlist-entry:last-child { border-bottom: 0; }
+.wishlist-check { display: flex; align-items: center; gap: 5px; min-height: 44px; padding: 0 4px; cursor: pointer; font-size: .875rem; white-space: nowrap; }
+.wishlist-check input { margin: 0; width: 17px; height: 17px; accent-color: #303030; }
+.wishlist-acquired { margin-top: 12px; border: 1px solid var(--wish-line); border-radius: 9px; }
+.wishlist-acquired[open] { padding-bottom: 10px; }
+#wishlistAcquiredItems { padding: 0 8px; }
+.wishlist-action, .wishlist-star {
+  min-height: 44px;
+  border: 1px solid #c8c8c8;
+  border-radius: 9px;
+  background: #fff;
+  color: #222;
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+}
+.wishlist-action { padding: 5px 10px; font-size: .875rem; max-width: 100%; }
+.wishlist-star { width: 44px; font-size: 1.25rem; }
+.wishlist-star[aria-pressed="true"] { border-color: #686868; background: #e9e9e9; }
+@media (hover: hover) {
+  .wishlist-action:hover, .wishlist-star:hover { border-color: #777; box-shadow: 0 0 10px #0003; }
+}
+.wishlist-action:focus-visible, .wishlist-star:focus-visible, #dungeonWishlist summary:focus-visible, .wishlist-check input:focus-visible {
+  outline: 2px solid #222;
+  outline-offset: 2px;
+}
+@media (max-width: 600px) {
+  .wishlist-body { padding-inline: 9px; }
+  .wishlist-group { padding-inline: 8px; }
+  .wishlist-entry .dungeon-reward-link { font-size: .875rem; }
+}
+/* Dark-section text defaults must not bleed into these light panels. */
+body.section-dark-ui #dungeonWishlist p,
+body.section-dark-ui #dungeonWishlist li,
+body.section-dark-ui #dungeonDetail p.wishlist-reward-status { color: #484848 !important; }
