@@ -3692,3 +3692,45 @@ body.section-dark-ui .term-row:target{
 .battle-reward-body{margin-top:10px;font-size:.84rem}
 .battle-reward-source{display:inline-block;margin-top:6px}
 @media(max-width:760px){.highend-actions .battle-reward-toggle{flex:1}}
+
+/* Category entrances: titles first; no changes to guide or reward cards. */
+body.category-index .goal-card.purpose-card{
+  display:flex;flex-direction:column;align-items:flex-start;gap:8px;
+  padding:clamp(16px,2vw,22px);min-height:132px;border-radius:12px!important;
+  text-decoration:none;
+}
+body.category-index .goal-card.purpose-card h3{
+  margin:0;font-size:clamp(1.04rem,1.35vw,1.2rem);line-height:1.45;
+}
+body.category-index .goal-card.purpose-card p{
+  display:block;margin:0;overflow:visible;overflow-wrap:anywhere;
+  font-size:.92rem;line-height:1.6;
+}
+body.category-index .goal-card.purpose-card .purpose-kind{
+  margin-top:auto;padding:3px 8px;border-radius:999px;background:#efefef;color:#353535;
+  font-size:.8rem;font-weight:700;line-height:1.45;
+}
+body.category-index .goal-card.purpose-card:focus-visible{outline:2px solid #292929;outline-offset:3px}
+body.category-index .goal-card.purpose-card:active{transform:scale(.988)!important}
+@media (max-width:900px){
+  body.category-index .goal-card.purpose-card{min-height:0}
+  body.category-index .goal-card.purpose-card:hover{transform:none!important}
+  .mobile-menu-toggle.portal-square-toggle{
+    display:flex!important;align-items:center!important;justify-content:center!important;
+    width:max-content!important;min-width:96px!important;padding:0 9px!important;gap:8px;
+    color:#fff!important;
+  }
+  .mobile-menu-toggle .portal-square-glyph{width:16px;height:16px;flex:none}
+  .mobile-menu-toggle .mobile-menu-label{
+    color:#fff;font:700 .8125rem/1 system-ui,sans-serif;white-space:nowrap;
+  }
+  .main:has(> .crumb:first-child){padding-top:max(12px,env(safe-area-inset-top))!important}
+  .main > .crumb{
+    margin-left:calc(104px + max(0px, env(safe-area-inset-left) - 12px));
+    min-height:46px;align-content:center;
+  }
+}
+@media (prefers-reduced-motion:reduce){
+  body.category-index .goal-card.purpose-card{transition:none!important}
+  body.category-index .goal-card.purpose-card:is(:hover,:active,:focus-visible){transform:none!important}
+}

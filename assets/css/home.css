@@ -1908,3 +1908,17 @@ a.v122-home-beginner:hover .v122-home-beginner-link{
     grid-column:2!important;
   }
 }
+
+/* Match the inner-page phone menu without changing the home layout. */
+@media (max-width:900px){
+  .menu-button{
+    display:flex!important;align-items:center!important;justify-content:center!important;
+    width:max-content!important;min-width:96px!important;padding:0 9px!important;gap:8px;
+    color:#fff!important;
+  }
+  .menu-button .portal-square-glyph{width:16px;height:16px;flex:none}
+  .menu-button .mobile-menu-label{
+    color:#fff;font:700 .8125rem/1 system-ui,sans-serif;white-space:nowrap;
+  }
+}
+@media (min-width:901px){.menu-button .mobile-menu-label{display:none}}

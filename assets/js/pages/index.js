@@ -17,14 +17,16 @@ function setSidebarCollapsed(collapsed) {
 function setMobileSidebarOpen(open) {
   document.body.classList.toggle("menu-open", open);
   menuButton?.setAttribute("aria-expanded", String(open));
-  menuButton?.setAttribute("aria-label", open ? "サイドバーを閉じる" : "サイドバーを開く");
+  menuButton?.setAttribute("aria-label", open ? "メニューを閉じる" : "メニューを開く");
   reopenSidebar?.setAttribute("aria-expanded", String(open));
   reopenSidebar?.setAttribute("aria-label", open ? "サイドバーを閉じる" : "サイドバーを開く");
   brandToggle?.setAttribute("aria-expanded", String(open));
 }
 
 function closeMobileSidebar() {
+  const returnFocus=document.body.classList.contains("menu-open")&&sidebar?.contains(document.activeElement);
   setMobileSidebarOpen(false);
+  if(returnFocus)(window.matchMedia("(max-width: 980px)").matches?menuButton:reopenSidebar)?.focus({preventScroll:true});
 }
 
 brandToggle?.addEventListener("click", (event) => {
@@ -46,7 +48,13 @@ reopenSidebar?.addEventListener("click", () => {
 });
 
 menuButton?.addEventListener("click", () => {
-  setMobileSidebarOpen(!document.body.classList.contains("menu-open"));
+  const open=!document.body.classList.contains("menu-open");
+  setMobileSidebarOpen(open);
+  if(open)brandToggle?.focus({preventScroll:true});
+});
+
+document.addEventListener("keydown",event=>{
+  if(event.key==="Escape"&&document.body.classList.contains("menu-open"))closeMobileSidebar();
 });
 
 sidebar?.addEventListener("click", (event) => {

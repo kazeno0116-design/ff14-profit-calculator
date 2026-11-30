@@ -124,11 +124,15 @@ document.addEventListener("DOMContentLoaded",()=>{
     reopenSidebar.setAttribute("aria-label",collapsed?"サイドバーを開く":"サイドバーを閉じる");
   };
 
+  let mobileToggle=document.querySelector(".mobile-menu-toggle");
   const closeMobile=()=>{
+    const returnFocus=document.body.classList.contains("mobile-nav-open")&&sidebar.contains(document.activeElement);
     document.body.classList.remove("mobile-nav-open");
     brandToggle?.setAttribute("aria-expanded","false");
     reopenSidebar.setAttribute("aria-expanded","false");
     reopenSidebar.setAttribute("aria-label","サイドバーを開く");
+    mobileToggle?.setAttribute("aria-expanded","false");
+    if(returnFocus)(matchMedia("(max-width:900px)").matches?mobileToggle:reopenSidebar)?.focus({preventScroll:true});
   };
 
   brandToggle?.addEventListener("click",event=>{
@@ -153,19 +157,25 @@ document.addEventListener("DOMContentLoaded",()=>{
     }
   });
 
-  let mobileToggle=document.querySelector(".mobile-menu-toggle");
   if(!mobileToggle){
     mobileToggle=document.createElement("button");
     mobileToggle.className="mobile-menu-toggle portal-square-toggle";
     mobileToggle.type="button";
-    mobileToggle.setAttribute("aria-label","サイドバーを開く");
-    mobileToggle.innerHTML="<span class='portal-square-glyph' aria-hidden='true'></span>";
+    mobileToggle.setAttribute("aria-label","メニューを開く");
+    mobileToggle.setAttribute("aria-controls",sidebar.id);
+    mobileToggle.setAttribute("aria-expanded","false");
+    mobileToggle.innerHTML="<span class='portal-square-glyph' aria-hidden='true'></span><span class='mobile-menu-label' aria-hidden='true'>メニュー</span>";
     document.body.appendChild(mobileToggle);
   }
   const overlay=document.createElement("div");
   overlay.className="mobile-nav-overlay";
   document.body.appendChild(overlay);
-  mobileToggle.addEventListener("click",()=>document.body.classList.add("mobile-nav-open"));
+  mobileToggle.addEventListener("click",()=>{
+    document.body.classList.add("mobile-nav-open");
+    mobileToggle.setAttribute("aria-expanded","true");
+    brandToggle?.setAttribute("aria-expanded","true");
+    brandToggle?.focus({preventScroll:true});
+  });
   overlay.addEventListener("click",closeMobile);
   document.querySelectorAll(".sidebar a").forEach(a=>a.addEventListener("click",closeMobile));
 
