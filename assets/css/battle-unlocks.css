@@ -1,0 +1,43 @@
+.highend-entry.has-battle-unlock {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto;
+  gap:8px 12px;
+}
+.battle-unlock {
+  grid-column:1/-1;
+  min-width:0;
+  border:1px solid #d5d5d5;
+  border-radius:8px;
+  background:#fff;
+  color:#222;
+  font-size:.85rem;
+  overflow-wrap:anywhere;
+}
+.battle-unlock>summary {
+  min-height:40px;
+  padding:9px 12px;
+  border-radius:7px;
+  cursor:pointer;
+  font-weight:800;
+  -webkit-tap-highlight-color:transparent;
+}
+.battle-unlock>summary:hover,.battle-unlock>summary:active {background:#f3f3f3}
+.battle-unlock>summary:focus-visible,
+.battle-unlock a:focus-visible {outline:2px solid #333;outline-offset:-2px}
+.battle-unlock[open]>summary {border-bottom:1px solid #e2e2e2}
+.battle-unlock-body {padding:10px 12px 12px}
+.battle-unlock dl {display:grid;gap:8px;margin:0}
+.battle-unlock dt,.battle-unlock-label {font-weight:800}
+.battle-unlock dd {margin:0}
+.battle-unlock-label {margin-top:10px}
+.battle-unlock ol,.battle-unlock ul {margin:3px 0 0;padding-inline-start:1.4em}
+.battle-unlock li {font-size:inherit;line-height:1.55}
+.battle-unlock a {color:#292929;text-decoration:underline}
+/* The surrounding duty card is dark, but the nested condition panel is white. */
+body.section-dark-ui .article-card .battle-unlock li,
+body.section-dark-ui .article-card .battle-unlock a:not(.tool-btn) {color:#292929!important}
+body.section-dark-ui .article-card .battle-unlock a:not(.tool-btn):hover,
+body.section-dark-ui .article-card .battle-unlock a:not(.tool-btn):focus-visible {color:#111!important}
+@media(max-width:760px) {
+  .highend-entry.has-battle-unlock {grid-template-columns:minmax(0,1fr)}
+}

@@ -153,7 +153,7 @@ function guideUrl(name){return GAME8_GUIDES[name] || ALT_GUIDES[name] || ''}
 function renderHighEnd(target,data,type){
  target.innerHTML=Object.entries(data).map(([exp,items])=>`<details class="highend-expansion">
    <summary><div><strong>${FF14Tools.esc(exp)}</strong><small>${items.length}件</small></div><span class="highend-expansion-open">一覧を見る <b>＋</b></span></summary>
-   <div class="highend-expansion-body"><div class="highend-grid">${items.map(name=>{const reward=rewardUrl(name);return `<article class="highend-entry" data-battle-reward-row><strong>${FF14Tools.esc(name)}</strong><div class="highend-actions">${FF14BattleRewards.button(name,reward)}${guideUrl(name)?`<a href="${guideUrl(name)}" target="_blank" rel="noopener">攻略</a>`:''}</div></article>`}).join('')}</div></div>
+   <div class="highend-expansion-body"><div class="highend-grid">${items.map(name=>{const reward=rewardUrl(name),unlock=type==='extreme'?FF14BattleUnlocks.render(name):'';return `<article class="highend-entry${unlock?' has-battle-unlock':''}" data-battle-reward-row><strong>${FF14Tools.esc(name)}</strong><div class="highend-actions">${FF14BattleRewards.button(name,reward)}${guideUrl(name)?`<a href="${guideUrl(name)}" target="_blank" rel="noopener">攻略</a>`:''}</div>${unlock}</article>`}).join('')}</div></div>
  </details>`).join('');
  FF14BattleRewards.bind(target,'high-end');
 }

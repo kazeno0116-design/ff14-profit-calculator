@@ -948,3 +948,20 @@ body.section-dark-ui .macro-generator-inline .summary{
     font-size:.92rem!important;
   }
 }
+
+.macro-inspector{margin-top:1.25rem;padding:1rem;border:1px solid #d4d4d4;border-radius:12px;background:#fff;color:#202020;min-width:0}
+.macro-inspector>summary{cursor:pointer;font-weight:800;padding:.35rem 0}
+.macro-inspector h2,.macro-inspector h3,.macro-inspector p,.macro-inspector ul{color:inherit;overflow-wrap:anywhere}
+.macro-inspector label{display:block;font-weight:700}
+.macro-inspector textarea,.macro-inspector pre{box-sizing:border-box;width:100%;min-width:0;border:1px solid #bdbdbd;border-radius:8px;background:#fafafa;color:#222;padding:.65rem;font:inherit}
+.macro-inspector textarea{resize:vertical}
+.macro-inspector pre{white-space:pre-wrap;overflow-wrap:anywhere}
+.macro-inspector-actions{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.5rem}
+.macro-inspector-actions button{min-height:44px}
+.macro-inspector-actions button:disabled{opacity:.6;cursor:not-allowed}
+.macro-inspector-note{font-size:.875rem}
+.macro-inspector #macroInspectionStatus:empty{display:none}
+/* The white inspection panel is nested inside the portal's dark generator card. */
+body.section-dark-ui .macro-generator-inline .macro-inspector :is(h2,h3,p,label,li){
+  color:#202020!important;
+}

@@ -100,7 +100,7 @@ function progressEfficiency(id,s){
 }
 function actionDurabilityCost(a,x){let dc=a.d||0;if(x.b.perfect&&dc>0)return 0;if(x.b.wn>0&&dc>0)return Math.ceil(dc/2);return dc}
 function effectiveProgressEfficiency(id,x,s){let eff=progressEfficiency(id,s);if(id==='groundwork'&&x.d<actionDurabilityCost(A[id],x))eff/=2;return eff}
-function act(st,id,s,compactLog=false){const a=A[id],x={...st,b:{...st.b},log:compactLog?st.log:st.log.concat(id),wait:(st.wait??macroWait(st))+(a?.w||0)};if(!a||x.done||x.failed||s.lv<a.lv)return null;if(id==='contentAction2'&&(s.cosmicAction!=='steady'||x.cosmicUses>=(s.cosmicSteadyUses||1)))return null;if(id==='rapidSynthesis'&&s.safeOnly&&x.b.steady<=0)return null;if(a.first&&x.step!==0||a.needIQ10&&x.iq!==10||a.once&&x.usedPerfect||a.noWN&&x.b.wn>0||id==='byregot'&&x.iq<1)return null;
+function act(st,id,s,compactLog=false,keepFailure=false){const a=A[id],x={...st,b:{...st.b},log:compactLog?st.log:st.log.concat(id),wait:(st.wait??macroWait(st))+(a?.w||0)};if(!a||x.done||x.failed||s.lv<a.lv)return null;if(id==='contentAction2'&&(s.cosmicAction!=='steady'||x.cosmicUses>=(s.cosmicSteadyUses||1)))return null;if(id==='rapidSynthesis'&&s.safeOnly&&x.b.steady<=0)return null;if(a.first&&x.step!==0||a.needIQ10&&x.iq!==10||a.once&&x.usedPerfect||a.noWN&&x.b.wn>0||id==='byregot'&&x.iq<1)return null;
 if(id==='trainedEye'&&(s.expert||!Number.isFinite(s.recipeLv)||s.lv<s.recipeLv+10))return null;
 let cost=a.cp;if(id==='standardTouch'&&x.last==='basicTouch')cost=18;if(id==='advancedTouch'&&(x.last==='standardTouch'||x.last==='observe'))cost=18;if(x.cp<cost)return null;x.cp-=cost;
 let dc=actionDurabilityCost(a,x);if(x.b.perfect&&a.d>0)x.b.perfect=false;if(a.d>0&&x.d<=0)return null;const durabilityBefore=x.d;x.d=Math.max(0,x.d-dc);
@@ -108,7 +108,7 @@ const base=bases(s),hasIQ=s.lv>=11,oldIQ=hasIQ?x.iq:0;if(a.p){let eff=progressEf
 if(a.q){let eff=a.finish?100+20*x.iq:a.q;let iqMult=1+oldIQ*.1,bonus=1+(x.b.inn?0.5:0)+(x.b.gs?1:0);x.q=Math.min(s.target, x.q+Math.floor(base.q*iqMult*eff/100*bonus));if(a.finish)x.iq=0;else if(hasIQ){x.iq=clamp(x.iq+(a.iq||0)+(id==='refinedTouch'&&x.last==='basicTouch'?1:0),0,10)}else{x.iq=0}if(x.b.gs)x.b.gs=0}
 if(a.e==='mend30')x.d=Math.min(s.dur,x.d+30);if(a.e==='fullmend')x.d=s.dur;if(a.e==='eye')x.q=s.target;if(a.e==='perfect'){x.b.perfect=true;x.usedPerfect=true}
 if(x.p>=s.diff){if(x.b.fa){x.p=s.diff-1;x.b.fa=0}else{x.done=true;x.p=s.diff}}
-if(!x.done&&x.d<=0){x.failed=true;return null}
+if(!x.done&&x.d<=0){x.failed=true;return keepFailure?x:null}
 if(!a.nostep){const heal=x.b.man>0;for(const k of ['ven','inn','gs','man','wn','mm','fa','steady'])if(x.b[k]>0)x.b[k]--;if(heal)x.d=Math.min(s.dur,x.d+5);x.step++}
 if(a.e==='wn4')x.b.wn=4;if(a.e==='wn8')x.b.wn=8;if(a.e==='ven4')x.b.ven=4;if(a.e==='inn4')x.b.inn=4;if(a.e==='gs3')x.b.gs=3;if(a.e==='man8')x.b.man=8;if(a.e==='mm5')x.b.mm=5;if(a.e==='fa5')x.b.fa=5;if(id==='contentAction2'){x.b.steady=3;x.cosmicUses++}x.last=id;return x}
 function isGoal(x,s){return!!(x&&x.done&&x.q>=s.target&&x.d>=0)}
@@ -1021,7 +1021,178 @@ function checkSettings(key){
 }
 function invalidateChangedResult(){
  if(displayedSettings)checkSettings(displayedSettings.key);
+ invalidateInspection();
 }
+// Paste inspection shares the existing simulator, not the generator's output state.
+const inspectedActionIds=new Map(Object.entries(A).map(([id,a])=>[a.n,id]));
+function parseInspectedMacro(value){
+ const chunks=[],actions=[],issues=[];
+ let chunk=[],seconds=0;
+ const issue=(line,msg)=>issues.push(`${line}行目：${msg}`);
+ const endChunk=()=>{if(chunk.length){chunks.push(chunk);if(chunk.length>15)issue(chunk[15],`マクロ${chunks.length}が15行を超えています（${chunk.length}行）。空行で分割してください。`);chunk=[]}};
+ const wait=(raw,line)=>{
+   const n=Number(raw);
+   if(!/^\d+$/.test(raw)||n<1||n>60){issue(line,'waitは1～60の整数を半角で書いてください。');return 0}
+   return n;
+ };
+ for(const [i,raw] of value.replace(/^\uFEFF/,'').split(/\r\n?|\n/).entries()){
+   const line=i+1,text=raw.replace(/^[ \t]+|[ \t]+$/g,'');
+   if(!text.trim()||/^--- (?:BEST EFFORT )?MACRO \d+ ---$/.test(text)){endChunk();continue}
+   chunk.push(line);
+   const isEcho=/^\/echo(?:[ \t]|$)/i.test(text);
+   const syntax=text.replace(/"[^"]*"/g,'""');
+   if(isEcho?/[＜＞]/.test(text):/[\u3000\uff01-\uff5e“”‘’]/.test(syntax)){
+     issue(line,'コマンド、引用符、空白、waitには半角を使ってください。');continue;
+   }
+   const action=text.match(/^\/(?:ac|action)[ \t]+(?:"([^"]+)"|([^ \t<>"“”]+))(?:[ \t]+<wait\.([^<>]+)>)?$/i);
+   if(action){
+     const id=inspectedActionIds.get(action[1]??action[2]);
+     if(!id){issue(line,'対応していないアクション名です。日本語の対応アクションを使ってください。');continue}
+     actions.push({id,line,start:seconds});
+     if(action[3]!==undefined)seconds+=wait(action[3],line);
+     continue;
+   }
+   const standalone=text.match(/^\/wait[ \t]+([^ \t]+)$/i);
+   if(standalone){seconds+=wait(standalone[1],line);continue}
+   if(isEcho){
+     const waits=[...text.matchAll(/<wait\.([^<>]+)>/gi)];
+     const other=text.replace(/<wait\.[^<>]+>/gi,'').replace(/<se\.(?:[1-9]|1[0-6])>/gi,'');
+     if(waits.length>1||/[<>＜＞]/.test(other)){issue(line,'この /echo の代名詞やwaitの書き方には対応していません。');continue}
+     if(waits.length)seconds+=wait(waits[0][1],line);
+     continue;
+   }
+   if(/^\/(?:merror|macroerror)(?:[ \t]+(?:on|off))?$/i.test(text))continue;
+   if(/^\/(?:micon|macroicon)[ \t]+(?:"[^"]+"|[^ \t<>"“”]+)[ \t]+action$/i.test(text))continue;
+   if(/^\/(?:ac|action|wait)\b/i.test(text)){issue(line,'アクション行またはwaitの書き方を確認してください（例：/ac "作業" <wait.3>）。');continue}
+   issue(line,'対応していないコマンドです。結果を推測せず、点検を止めます。');
+ }
+ endChunk();
+ for(let i=0;i<actions.length-1;i++){
+   const a=actions[i],actual=actions[i+1].start-a.start,min=A[a.id].w;
+   if(actual<min)issue(a.line,`${A[a.id].n}から次のアクションまでのwaitが不足しています（${actual}秒。このツールの基準は${min}秒）。`);
+ }
+ if(!actions.length&&!issues.length)issues.push('点検するアクションを貼り付けてください。');
+ if(actions.length>30)issues.push('点検は30アクションまでです。');
+ return{chunks,actions,seconds,issues};
+}
+function simulateInspectedMacro(actions,s){
+ let x=fresh(s);
+ for(const a of actions){
+   if(x.done||x.failed)return{x,unusedAt:a.line};
+   const {id,line}=a;
+   if(id!=='contentAction2'&&!s.enabledSkills.has(id))return{x,error:`${line}行目：${A[id].n}は使用スキル設定で無効です。`};
+   if(id==='trainedEye'&&!s.eye)return{x,error:`${line}行目：匠の早業はこのレシピ・レベル・設定では点検できません。`};
+   if(id==='rapidSynthesis'&&x.b.steady<=0)return{x,error:`${line}行目：成功率が100%でない突貫作業の結果は判定できません。`};
+   const next=act(x,id,s,false,true);
+   if(!next)return{x,error:`${line}行目：${A[id].n}をこの順番で実行できません。レベル・CP・耐久・発動条件を確認してください。`};
+   x=next;
+ }
+ return{x};
+}
+const inspectorFields=['macroInspectionInput','macroInspectionCheck','macroInspectionCompare','macroInspectionStatus','macroInspectionIssues','macroInspectionImprovement','macroInspectionDelta','macroInspectionCandidate','macroInspectionCopies'];
+let inspection=null,inspectionSearchRunning=false;
+function invalidateInspection(){
+ if(!inspection||!$('macroInspectionInput'))return;
+ if(inspection.key===settingsKey(getStats())&&inspection.text===$('macroInspectionInput').value)return;
+ inspection=null;$('macroInspectionCompare').disabled=true;
+ $('macroInspectionImprovement').hidden=true;$('macroInspectionIssues').hidden=true;
+ $('macroInspectionStatus').textContent='入力または設定が変更されました。もう一度点検してください。';
+}
+function inspectionIssues(issues){
+ const list=$('macroInspectionIssues');
+ list.replaceChildren(...issues.map(message=>{const li=document.createElement('li');li.textContent=message;return li}));
+ list.hidden=!issues.length;
+}
+async function copyInspectionPart(part,button,base){
+ invalidateInspection();
+ if(inspection!==base||$('macroInspectionImprovement').hidden)return;
+ try{
+   try{await navigator.clipboard.writeText(part)}catch(_){
+     invalidateInspection();
+     if(inspection!==base||$('macroInspectionImprovement').hidden)return;
+     const input=document.createElement('textarea');
+     input.value=part;input.style.position='fixed';input.style.opacity='0';
+     document.body.appendChild(input);
+     try{input.select();if(!document.execCommand('copy'))throw Error('copy')}finally{input.remove();button.focus()}
+   }
+   button.textContent='コピーしました';
+ }catch(_){button.textContent='コピーできませんでした'}
+}
+function inspectPaste(){
+ if(inspectionSearchRunning)return;
+ const text=$('macroInspectionInput').value,s=getStats(),parsed=parseInspectedMacro(text),err=validate(s);
+ const status=$('macroInspectionStatus');
+ inspection=null;$('macroInspectionCompare').disabled=true;$('macroInspectionImprovement').hidden=true;
+ const issues=parsed.issues.slice();
+ if(err)issues.push(err);
+ if(s.expert||s.cosmicAction==='miracle')issues.push('高難度レシピやミラクルマテリアルの状態変化は再現できないため、完成・品質は判定できません。');
+ if(issues.length){inspectionIssues(issues);status.textContent='完成・品質は判定していません。以下を確認してください。';return}
+ const actual=simulateInspectedMacro(parsed.actions,s),x=actual.x;
+ if(actual.error){inspectionIssues([actual.error]);status.textContent='完成・品質は判定していません。';return}
+ inspectionIssues(actual.unusedAt?[`${actual.unusedAt}行目以降のアクションは製作終了後のため、工数・品質には反映していません。`]:[]);
+ const result=x.done?(isGoal(x,s)?'完成見込み・目標品質に到達':'完成見込み・目標品質には未到達'):x.failed?'未完成：耐久切れ':'未完成：工数が足りません';
+ const lineCounts=parsed.chunks.map(c=>c.length).join(' / ');
+ status.textContent=`${result}。工数 ${x.p}/${s.diff}、品質 ${x.q}/${s.target}、残CP ${x.cp}、残耐久 ${x.d}。アクション ${parsed.actions.length}、マクロ ${parsed.chunks.length}個（${lineCounts}行）、wait合計 ${parsed.seconds}秒。`;
+ inspection={s,key:settingsKey(s),text,parsed,x,status:status.textContent};
+ $('macroInspectionCompare').disabled=false;
+}
+function compareInspectionRank(a,b){
+ // Match the existing generator: completion and quality, then fewest actions, then wait.
+ return Number(b.x.done)-Number(a.x.done)||b.x.q-a.x.q||a.actions-b.actions||a.seconds-b.seconds;
+}
+function improvesInspectedMacro(candidate,base){
+ return candidate.x.done&&compareInspectionRank(candidate,{x:base.x,actions:base.parsed.actions.length,seconds:base.parsed.seconds})<0;
+}
+function signedInspectionDelta(n){return n>0?`+${n}`:String(n)}
+async function compareInspection(){
+ invalidateInspection();
+ if(!inspection||inspectionSearchRunning)return;
+ const base=inspection,b=$('macroInspectionCompare'),status=$('macroInspectionStatus');
+ if($('run').disabled){status.textContent=base.status+' マクロ生成が終わってから、もう一度お試しください。';return}
+ inspectionSearchRunning=true;b.disabled=true;$('macroInspectionCheck').disabled=true;$('run').disabled=true;$('macroInspectionImprovement').hidden=true;
+ status.textContent=base.status+' 改善候補を探しています。';
+ try{
+   await new Promise(r=>setTimeout(r,0));
+   if(inspection!==base)return;
+   // Same inputs, with random actions excluded from recommendations.
+   const s={...base.s,safeOnly:true};
+   const goal=await search(s,{beamWidth:600,timeLimit:1300,stateLimit:6000,beamMode:'bestEffort'});
+   const completed=lastSearchReport?.completedBest;
+   invalidateInspection();if(inspection!==base)return;
+   // Normalize the user's completed prefix too: excess waits or post-finish
+   // commands may be avoidable even if the bounded search finds nothing better.
+   const onlyUnique=[base.x.done?base.x:null,goal,completed].filter((x,i,a)=>x&&a.indexOf(x)===i);
+   const options=onlyUnique.map(x=>simulateInspectedMacro(x.log.map((id,i)=>({id,line:i+1})),s))
+     .filter(r=>!r.error&&!r.unusedAt&&r.x.done)
+     .map(({x})=>({x,actions:x.log.length,seconds:macroWait(x)}))
+     .filter(c=>improvesInspectedMacro(c,base))
+     .sort(compareInspectionRank);
+   const best=options[0];
+   if(!best){status.textContent=base.status+' この探索範囲では、よりよい完成候補は見つかりませんでした。';return}
+   const {x,actions,seconds}=best;
+   status.textContent=base.status+' 改善候補が見つかりました。';
+   const delta=x=>signedInspectionDelta(x);
+   $('macroInspectionDelta').textContent=`完成見込み（${!base.x.done?'貼り付け版は未完成':'貼り付け版も完成見込み'}）。工数 ${x.p}/${s.diff}（${delta(x.p-base.x.p)}）、品質 ${x.q}/${s.target}（${delta(x.q-base.x.q)}）、wait合計 ${seconds}秒（${delta(seconds-base.parsed.seconds)}秒）、${actions}アクション（${delta(actions-base.parsed.actions.length)}）。`;
+   const improvementParts=format(x.log);
+   $('macroInspectionCandidate').textContent=improvementParts.map((p,i)=>`--- MACRO ${i+1} ---\n${p}`).join('\n\n');
+   $('macroInspectionCopies').replaceChildren(...improvementParts.map((part,i)=>{
+     const button=document.createElement('button');button.type='button';button.className='secondary';button.textContent=`候補マクロ${i+1}をコピー`;
+     button.addEventListener('click',()=>void copyInspectionPart(part,button,base));
+     return button;
+   }));
+   $('macroInspectionImprovement').hidden=false;
+ }catch(_){
+   if(inspection===base)status.textContent=base.status+' 候補の探索を完了できませんでした。';
+ }finally{
+   inspectionSearchRunning=false;$('run').disabled=false;$('macroInspectionCheck').disabled=false;b.disabled=!inspection;
+ }
+}
+if(inspectorFields.every(id=>$(id))){
+ $('macroInspectionInput').addEventListener('input',invalidateInspection);
+ $('macroInspectionCheck').addEventListener('click',inspectPaste);
+ $('macroInspectionCompare').addEventListener('click',compareInspection);
+}
+
 function finishRun(b,label){
  b.disabled=false;b.removeAttribute('aria-label');b.classList.remove('loading');b.classList.add('success');b.textContent=label;
 }
@@ -1030,7 +1201,7 @@ function failRun(b){
 }
 async function run(){
  const b=$('run'),r=$('result'),sum=$('summary');
- if(b.disabled)return;
+ if(b.disabled||inspectionSearchRunning)return;
  lastHybridVerificationReport=null;
  const s=getStats(),key=settingsKey(s),err=validate(s);
  clearMacroOutput();
