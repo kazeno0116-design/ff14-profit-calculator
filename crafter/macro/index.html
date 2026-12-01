@@ -56,10 +56,9 @@
 <label for="macroInspectionInput">マクロ本文</label>
 <textarea id="macroInspectionInput" aria-describedby="macroInspectionHelp" autocapitalize="off" autocomplete="off" spellcheck="false" rows="6" maxlength="12000" placeholder='/ac "作業" &lt;wait.3&gt;'></textarea>
 <div class="macro-inspector-actions">
-<button class="secondary" id="macroInspectionCheck" type="button">点検する</button>
-<button class="secondary" id="macroInspectionCompare" type="button" disabled>よりよい候補を探す</button>
+<button class="secondary" id="macroInspectionCheck" type="button">点検して比較する</button>
 </div>
-<p class="macro-inspector-note">比較順は、完成できるか → 到達品質 → アクション数 → 同じ手数ならwait合計。通常状態の参考計算で、通信遅延・手動切り替え・ゲーム内での完成やHQを保証しません。</p>
+<p class="macro-inspector-note">比較順は、完成できるか → 到達品質 → アクション数 → 同じ手数ならwait合計。マクロ生成と同じ方法で、ランダムな成功を前提にしない候補を探します。探索に時間がかかる場合があります。<br/>通常状態の参考計算で、通信遅延・手動切り替え・ゲーム内での完成やHQを保証しません。</p>
 <p id="macroInspectionStatus" role="status"></p>
 <ul id="macroInspectionIssues" hidden></ul>
 <div id="macroInspectionImprovement" hidden>
@@ -79,5 +78,5 @@
 </div>
 <div class="site-rights"><div class="site-rights__copyright">© SQUARE ENIX</div><div class="site-rights__note">本サイトはファイナルファンタジーXIVの非公式個人サイトです。</div></div>
 </main></div>
-<script src="../../assets/js/pages/crafter-macro.js?v=inspection-2"></script><script src="../../assets/js/portal.js"></script>
+<script src="../../assets/js/pages/crafter-macro.js?v=inspection-3"></script><script src="../../assets/js/portal.js"></script>
 </body></html>

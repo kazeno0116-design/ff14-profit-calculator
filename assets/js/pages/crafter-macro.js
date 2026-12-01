@@ -166,7 +166,14 @@ function candidates(x,s){let z=staticCandidates(s).slice();if(s.cosmicAction==='
 let lastSearchReport=null;
 function safeDominates(a,b,waitOf){return a.p===b.p&&a.d===b.d&&a.q>=b.q&&a.cp>=b.cp&&waitOf(a)<=waitOf(b)}
 function macroWait(x){return x.wait??x.log.reduce((n,id)=>n+(A[id]?.w||0),0)}
-function betterCompletedCandidate(y,best){if(!best)return true;if(y.q!==best.q)return y.q>best.q;if(y.log.length!==best.log.length)return y.log.length<best.log.length;return macroWait(y)<macroWait(best)}
+function compareMacroRouteCore(a,b,actionsA,actionsB){
+ return Number(b.done)-Number(a.done)||b.q-a.q||actionsA-actionsB;
+}
+function betterCompletedCandidate(y,best){
+ if(!best)return true;
+ const rank=compareMacroRouteCore(y,best,y.log.length,best.log.length);
+ return rank<0||(rank===0&&macroWait(y)<macroWait(best));
+}
 function searchMaxDepth(s){return s.cosmicAction==='miracle'?29:30}
 async function search(s,opts={}){
  const beamWidth=opts.beamWidth??7000,timeLimit=opts.timeLimit??15000,stateLimit=opts.stateLimit??Number.POSITIVE_INFINITY,maxDepth=opts.maxDepth??searchMaxDepth(s),beamMode=opts.beamMode||'normal',started=performance.now();
@@ -988,7 +995,7 @@ async function diagnoseFailure(s,report){
  if(r.timedOut)notes.push('<span class="skill-note">通常探索は時間上限で打ち切られました。診断値は別の短時間再探索で成立確認したものです。</span>');
  return `<div class="diagnosis"><strong>条件を満たすマクロを生成できませんでした。</strong><br>${notes.join('<br>')}</div>`
 }
-function resetRun(b){b.disabled=false;b.classList.remove('loading','success');b.textContent='マクロ生成'}
+function resetRun(b){b.disabled=inspectionSearchRunning;b.classList.remove('loading','success');b.textContent='マクロ生成'}
 function setGenerationStatus(r,message,detail='少し時間がかかる場合があります。このままお待ちください。'){
  r.innerHTML=`<div class="generation-status"><div class="generation-status__spinner" aria-hidden="true"></div><div><strong>${message}</strong><span>${detail}</span></div></div>`;
 }
@@ -1089,12 +1096,12 @@ function simulateInspectedMacro(actions,s){
  }
  return{x};
 }
-const inspectorFields=['macroInspectionInput','macroInspectionCheck','macroInspectionCompare','macroInspectionStatus','macroInspectionIssues','macroInspectionImprovement','macroInspectionDelta','macroInspectionCandidate','macroInspectionCopies'];
+const inspectorFields=['macroInspectionInput','macroInspectionCheck','macroInspectionStatus','macroInspectionIssues','macroInspectionImprovement','macroInspectionDelta','macroInspectionCandidate','macroInspectionCopies'];
 let inspection=null,inspectionSearchRunning=false;
 function invalidateInspection(){
  if(!inspection||!$('macroInspectionInput'))return;
  if(inspection.key===settingsKey(getStats())&&inspection.text===$('macroInspectionInput').value)return;
- inspection=null;$('macroInspectionCompare').disabled=true;
+ inspection=null;
  $('macroInspectionImprovement').hidden=true;$('macroInspectionIssues').hidden=true;
  $('macroInspectionStatus').textContent='入力または設定が変更されました。もう一度点検してください。';
 }
@@ -1122,7 +1129,7 @@ function inspectPaste(){
  if(inspectionSearchRunning)return;
  const text=$('macroInspectionInput').value,s=getStats(),parsed=parseInspectedMacro(text),err=validate(s);
  const status=$('macroInspectionStatus');
- inspection=null;$('macroInspectionCompare').disabled=true;$('macroInspectionImprovement').hidden=true;
+ inspection=null;$('macroInspectionImprovement').hidden=true;
  const issues=parsed.issues.slice();
  if(err)issues.push(err);
  if(s.expert||s.cosmicAction==='miracle')issues.push('高難度レシピやミラクルマテリアルの状態変化は再現できないため、完成・品質は判定できません。');
@@ -1134,34 +1141,34 @@ function inspectPaste(){
  const lineCounts=parsed.chunks.map(c=>c.length).join(' / ');
  status.textContent=`${result}。工数 ${x.p}/${s.diff}、品質 ${x.q}/${s.target}、残CP ${x.cp}、残耐久 ${x.d}。アクション ${parsed.actions.length}、マクロ ${parsed.chunks.length}個（${lineCounts}行）、wait合計 ${parsed.seconds}秒。`;
  inspection={s,key:settingsKey(s),text,parsed,x,status:status.textContent};
- $('macroInspectionCompare').disabled=false;
+ return inspection;
 }
 function compareInspectionRank(a,b){
  // Match the existing generator: completion and quality, then fewest actions, then wait.
- return Number(b.x.done)-Number(a.x.done)||b.x.q-a.x.q||a.actions-b.actions||a.seconds-b.seconds;
+ return compareMacroRouteCore(a.x,b.x,a.actions,b.actions)||a.seconds-b.seconds;
 }
 function improvesInspectedMacro(candidate,base){
  return candidate.x.done&&compareInspectionRank(candidate,{x:base.x,actions:base.parsed.actions.length,seconds:base.parsed.seconds})<0;
 }
 function signedInspectionDelta(n){return n>0?`+${n}`:String(n)}
-async function compareInspection(){
- invalidateInspection();
- if(!inspection||inspectionSearchRunning)return;
- const base=inspection,b=$('macroInspectionCompare'),status=$('macroInspectionStatus');
- if($('run').disabled){status.textContent=base.status+' マクロ生成が終わってから、もう一度お試しください。';return}
- inspectionSearchRunning=true;b.disabled=true;$('macroInspectionCheck').disabled=true;$('run').disabled=true;$('macroInspectionImprovement').hidden=true;
- status.textContent=base.status+' 改善候補を探しています。';
+async function checkAndCompareInspection(){
+ if(inspectionSearchRunning)return;
+ const base=inspectPaste();
+ if(!base)return;
+ const b=$('macroInspectionCheck'),runButton=$('run'),status=$('macroInspectionStatus');
+ if(runButton.disabled){status.textContent=base.status+' マクロ生成が終わってから、もう一度お試しください。';return}
+ const isCurrent=()=>{invalidateInspection();return inspection===base};
+ const onProgress=message=>{if(isCurrent())status.textContent=base.status+' '+message+'（比較用）'};
+ const paintProgress=async message=>{onProgress(message);await new Promise(r=>setTimeout(r,0))};
+ inspectionSearchRunning=true;b.disabled=true;runButton.disabled=true;
+ b.textContent='点検・比較中…';
  try{
-   await new Promise(r=>setTimeout(r,0));
-   if(inspection!==base)return;
-   // Same inputs, with random actions excluded from recommendations.
+   // Preserve user settings; exclude only outcomes this checker cannot verify.
    const s={...base.s,safeOnly:true};
-   const goal=await search(s,{beamWidth:600,timeLimit:1300,stateLimit:6000,beamMode:'bestEffort'});
-   const completed=lastSearchReport?.completedBest;
-   invalidateInspection();if(inspection!==base)return;
-   // Normalize the user's completed prefix too: excess waits or post-finish
-   // commands may be avoidable even if the bounded search finds nothing better.
-   const onlyUnique=[base.x.done?base.x:null,goal,completed].filter((x,i,a)=>x&&a.indexOf(x)===i);
+   const result=await solveMacroRoute(s,{onProgress,paintProgress,isCurrent});
+   if(!isCurrent())return;
+   // Normalizing a completed prefix can remove surplus waits or unused actions.
+   const onlyUnique=[base.x.done?base.x:null,result.x].filter((x,i,a)=>x&&a.indexOf(x)===i);
    const options=onlyUnique.map(x=>simulateInspectedMacro(x.log.map((id,i)=>({id,line:i+1})),s))
      .filter(r=>!r.error&&!r.unusedAt&&r.x.done)
      .map(({x})=>({x,actions:x.log.length,seconds:macroWait(x)}))
@@ -1184,13 +1191,12 @@ async function compareInspection(){
  }catch(_){
    if(inspection===base)status.textContent=base.status+' 候補の探索を完了できませんでした。';
  }finally{
-   inspectionSearchRunning=false;$('run').disabled=false;$('macroInspectionCheck').disabled=false;b.disabled=!inspection;
+   inspectionSearchRunning=false;runButton.disabled=false;b.disabled=false;b.textContent='点検して比較する';
  }
 }
 if(inspectorFields.every(id=>$(id))){
  $('macroInspectionInput').addEventListener('input',invalidateInspection);
- $('macroInspectionCheck').addEventListener('click',inspectPaste);
- $('macroInspectionCompare').addEventListener('click',compareInspection);
+ $('macroInspectionCheck').addEventListener('click',checkAndCompareInspection);
 }
 
 function finishRun(b,label){
@@ -1198,6 +1204,29 @@ function finishRun(b,label){
 }
 function failRun(b){
  b.removeAttribute('aria-label');resetRun(b);
+}
+// Both entry points use the same candidate search, fallback, and verification.
+async function solveMacroRoute(s,{onProgress,paintProgress,isCurrent}){
+ await paintProgress('最大品質で完成できる組み合わせを探しています');
+ if(!isCurrent())return{kind:'stale'};
+ let x=await searchOptimizedExact(s,onProgress);
+ if(!isCurrent())return{kind:'stale'};
+ const primaryReport=lastSearchReport;
+ if(!x){
+   await paintProgress('最大品質が難しいため、完成できる中で最も品質の高いマクロを探しています');
+   if(!isCurrent())return{kind:'stale'};
+   const best=await findBestCompletedRoute(s);
+   if(!isCurrent())return{kind:'stale'};
+   if(best&&!best.exact&&best.x?.done&&best.x.q<s.target)return{kind:'partial',x:best.x,best};
+   if(!best?.exact)return{kind:'none',primaryReport};
+   x=await optimalityVerifier(s,best.x,onProgress);
+   if(!isCurrent())return{kind:'stale'};
+ }
+ await paintProgress('見つかったマクロを最終確認しています','工数・品質・CP・耐久をもう一度計算して、安全に完成できるか確認しています。');
+ if(!isCurrent())return{kind:'stale'};
+ const optimized=normalizeBuffOrder(prune(x.log,s),s);x=simulate(optimized,s);
+ if(!isGoal(x,s)||x.p<s.diff)return{kind:'invalid'};
+ return{kind:'exact',x};
 }
 async function run(){
  const b=$('run'),r=$('result'),sum=$('summary');
@@ -1211,42 +1240,32 @@ async function run(){
  await paintGenerationStatus(r,'入力内容を確認しています','レベル・ステータス・レシピ条件を読み込んでいます。');
  if(!checkSettings(key))return;
  if(err){r.innerHTML=`<span class="error">入力内容を確認してください：${err}</span>`;failRun(b);return}
- const onProgress=message=>setGenerationStatus(r,message);
- await paintGenerationStatus(r,'最大品質で完成できる組み合わせを探しています');
- if(!checkSettings(key))return;
- let x=await searchOptimizedExact(s,onProgress);
- if(!checkSettings(key))return;
- const primaryReport=lastSearchReport;
- if(!x){
-   await paintGenerationStatus(r,'最大品質が難しいため、完成できる中で最も品質の高いマクロを探しています');
-   if(!checkSettings(key))return;
-   const best=await findBestCompletedRoute(s);
-   if(!checkSettings(key))return;
-   if(best&&!best.exact&&best.x?.done&&best.x.q<s.target){
-     renderBestEffort(s,best);displayedSettings={key};finishRun(b,'候補生成完了');return;
-   }
-   if(best?.exact){
-     x=await optimalityVerifier(s,best.x,onProgress);
-     if(!checkSettings(key))return;
-   }else{
-     if(primaryReport?.timedOut&&primaryReport?.incompleteDepth){
-       r.innerHTML='<span class="error">探索時間の上限に達しました。完成できる代替マクロも確認できなかったため出力を中止しました。</span>';
-       displayedSettings={key};failRun(b);return;
-     }
-     await paintGenerationStatus(r,'条件を満たせない原因を確認しています','作業精度・加工精度・CP・耐久などを順番に確認しています。');
-     if(!checkSettings(key))return;
-     const diagnosis=await diagnoseFailure(s,primaryReport);
-     if(!checkSettings(key))return;
-     r.innerHTML=diagnosis;displayedSettings={key};failRun(b);return;
-   }
+ const result=await solveMacroRoute(s,{
+   onProgress:message=>setGenerationStatus(r,message),
+   paintProgress:(message,detail)=>paintGenerationStatus(r,message,detail),
+   isCurrent:()=>checkSettings(key)
+ });
+ if(result.kind==='stale'||!checkSettings(key))return;
+ if(result.kind==='partial'){
+   renderBestEffort(s,result.best);displayedSettings={key};finishRun(b,'候補生成完了');return;
  }
- await paintGenerationStatus(r,'見つかったマクロを最終確認しています','工数・品質・CP・耐久をもう一度計算して、安全に完成できるか確認しています。');
- if(!checkSettings(key))return;
- const optimized=normalizeBuffOrder(prune(x.log,s),s);x=simulate(optimized,s);
- if(!isGoal(x,s)||x.p<s.diff){
+ if(result.kind==='none'){
+   const primaryReport=result.primaryReport;
+   if(primaryReport?.timedOut&&primaryReport?.incompleteDepth){
+     r.innerHTML='<span class="error">探索時間の上限に達しました。完成できる代替マクロも確認できなかったため出力を中止しました。</span>';
+     displayedSettings={key};failRun(b);return;
+   }
+   await paintGenerationStatus(r,'条件を満たせない原因を確認しています','作業精度・加工精度・CP・耐久などを順番に確認しています。');
+   if(!checkSettings(key))return;
+   const diagnosis=await diagnoseFailure(s,primaryReport);
+   if(!checkSettings(key))return;
+   r.innerHTML=diagnosis;displayedSettings={key};failRun(b);return;
+ }
+ if(result.kind==='invalid'){
    r.innerHTML='<span class="error">最終再検証で未完成または耐久不足を検出したため、マクロ出力を中止しました。</span>';
    displayedSettings={key};failRun(b);return;
  }
+ const x=result.x;
  parts=format(x.log);
  const seconds=x.log.reduce((n,id)=>n+A[id].w,0),base=bases(s),verification=lastHybridVerificationReport,optimality=optimalityStatusHtml(verification),actionLabel=s.cosmicAction==='steady'?`専用ステディハンド（最大${s.cosmicSteadyUses||1}回）`:s.cosmicAction==='miracle'?'ミラクルマテリアル':'なし',miracle=s.cosmicAction==='miracle'?'<br><span class="error">ミラクルマテリアルのランダムな有利状態は保証値へ加算していません。</span>':'',warning=s.expert?'<br><span class="error">高難度レシピは状態変化を再現しない通常状態での参考計算です。</span>':'';
  sum.innerHTML=`<div class="summary">${s.label}<br>専用アクション: ${actionLabel}<br>${x.log.length}アクション / ${parts.length}マクロ / 約${seconds}秒　到達: 工数 ${x.p}/${s.diff}・品質 ${x.q}/${s.target}・残CP ${x.cp}・残耐久 ${x.d}<br><span class="optimality-line">最適性: ${optimality}</span><br>検算値: 基礎工数 ${base.p}・基礎品質 ${base.q}${miracle}${warning}</div>`;
