@@ -1,7 +1,42 @@
 {
-  "updated_at": "2026-11-29T16:25:01+09:00",
+  "updated_at": "2026-12-02T01:02:37+09:00",
   "source": "https://jp.finalfantasyxiv.com/lodestone/news/",
   "items": [
+    {
+      "date": "2026.12.01",
+      "badge": "EVENT",
+      "title": "マウント「でぶ黒チョコボ」が当たる！Xフォロー＆RPキャンペーン 第2弾実施！",
+      "url": "https://jp.finalfantasyxiv.com/lodestone/topics/detail/d7e2ea535f5f4064952bcd93d0e284de48d2c20b",
+      "summary": "マウント「でぶ黒チョコボ」が当たる！Xフォロー＆RPキャンペーン 第2弾実施！"
+    },
+    {
+      "date": "2026.12.01",
+      "badge": "TOPIC",
+      "title": "「ファンアートコンテスト 2026」入賞作品発表！",
+      "url": "https://jp.finalfantasyxiv.com/lodestone/topics/detail/b1f6d5a5cf7ed24f50ec035fe300cf0a72260f9d",
+      "summary": "「ファンアートコンテスト 2026」入賞作品発表！"
+    },
+    {
+      "date": "2026.12.01",
+      "badge": "NOTICE",
+      "title": "エターナルセレモニーの予約／実施ができない時間について -",
+      "url": "https://jp.finalfantasyxiv.com/lodestone/news/detail/f5b6b0d6f2bd9efdeb4dbd6b2ba90383b136673f",
+      "summary": "エターナルセレモニーの予約／実施ができない時間について"
+    },
+    {
+      "date": "2026.12.01",
+      "badge": "MAINT",
+      "title": "[続報] 全ワールド メンテナンス作業 終了時間変更のお知らせ(12/1) -",
+      "url": "https://jp.finalfantasyxiv.com/lodestone/news/detail/38fc5eb485fdbb519e2fc5e83c536ecc2aa77117",
+      "summary": "全ワールド メンテナンス作業 終了時間変更のお知らせ(12/1)"
+    },
+    {
+      "date": "2026.12.01",
+      "badge": "UPDATE",
+      "title": "更新のお知らせ(12/1) -",
+      "url": "https://jp.finalfantasyxiv.com/lodestone/news/detail/c2815aaf1bf5c83f27ab1c9638db7acec22adcc6",
+      "summary": "更新のお知らせ(12/1)"
+    },
     {
       "date": "2026.11.29",
       "badge": "MAINT",
@@ -19,44 +54,9 @@
     {
       "date": "2026.11.26",
       "badge": "NOTICE",
-      "title": "エターナルセレモニーの予約／実施ができない時間について -",
-      "url": "https://jp.finalfantasyxiv.com/lodestone/news/detail/f5b6b0d6f2bd9efdeb4dbd6b2ba90383b136673f",
-      "summary": "エターナルセレモニーの予約／実施ができない時間について"
-    },
-    {
-      "date": "2026.11.26",
-      "badge": "NOTICE",
       "title": "ゲーム内でのRMTおよび不正行為への対応について(11/26) -",
       "url": "https://jp.finalfantasyxiv.com/lodestone/news/detail/6d3b7ae8af6f113bfd2ee428666bbbd3ed1e4b8d",
       "summary": "ゲーム内でのRMTおよび不正行為への対応について(11/26)"
-    },
-    {
-      "date": "2026.11.26",
-      "badge": "MAINT",
-      "title": "[メンテナンス] 全ワールド メンテナンス作業のお知らせ(12/1) -",
-      "url": "https://jp.finalfantasyxiv.com/lodestone/news/detail/f8176837f964270480a0491fefc6be47842ed8a8",
-      "summary": "全ワールド メンテナンス作業のお知らせ(12/1)"
-    },
-    {
-      "date": "2026.11.25",
-      "badge": "TOPIC",
-      "title": "オーケストラコンサート 海外公演決定！",
-      "url": "https://jp.finalfantasyxiv.com/lodestone/topics/detail/15947f18e00a0f6ea1aacc40108a63e2b3362e66",
-      "summary": "オーケストラコンサート 海外公演決定！"
-    },
-    {
-      "date": "2026.11.24",
-      "badge": "TOPIC",
-      "title": "北米／欧州データセンター間のデータセンタートラベル開放について",
-      "url": "https://jp.finalfantasyxiv.com/lodestone/topics/detail/86555b365a518238debcd3814c3eb0f81da40f3f",
-      "summary": "北米／欧州データセンター間のデータセンタートラベル開放について"
-    },
-    {
-      "date": "2026.11.24",
-      "badge": "TOPIC",
-      "title": "「モグモグ★コレクション ～天文に至る路 Part2～」12月1日（火）スタート！",
-      "url": "https://jp.finalfantasyxiv.com/lodestone/topics/detail/479290132698ed3804031f11a016a46d516db018",
-      "summary": "「モグモグ★コレクション ～天文に至る路 Part2～」12月1日（火）スタート！"
     }
   ]
 }
