@@ -103,22 +103,3 @@ window.addEventListener("resize", () => {
         closeMobileSidebar();
       }
     });
-
-function groupOlderSiteUpdates() {
-  const list = document.querySelector("#site-updates .site-update-list");
-  if (!list || list.querySelector(":scope > .site-update-history")) return;
-  const older = [...list.querySelectorAll(":scope > .site-update-item")].slice(3);
-  if (!older.length) return;
-
-  const history = document.createElement("details");
-  history.className = "site-update-history";
-  const summary = document.createElement("summary");
-  summary.textContent = "過去の更新を見る";
-  const items = document.createElement("div");
-  items.className = "site-update-history-items";
-  items.append(...older);
-  history.append(summary, items);
-  list.append(history);
-}
-
-groupOlderSiteUpdates();

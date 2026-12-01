@@ -1,0 +1,24 @@
+.site-updates-return{
+  display:inline-flex;align-items:center;min-height:44px;padding:0 12px;
+  margin:0 0 12px;color:#222;font-weight:700;text-decoration:underline;
+}
+.site-updates-archive-list{
+  display:grid;gap:10px;padding:clamp(10px,2vw,18px);
+  background:#292929;border:1px solid #404040;border-radius:12px;
+}
+.site-updates-archive-list .site-update-item{
+  display:grid;grid-template-columns:36px minmax(0,1fr) 20px;align-items:center;
+  gap:12px;border:1px solid #777;border-radius:8px;background:#191919;
+  color:#fff;padding:12px;text-decoration:none;overflow-wrap:anywhere;
+}
+.site-updates-archive-list .site-update-item:hover{background:#333;border-color:#ccc}
+.site-updates-archive-list .site-update-item:focus-visible{outline:2px solid #fff;outline-offset:-4px}
+.site-updates-return:focus-visible{outline:2px solid #222;outline-offset:-2px}
+.site-updates-archive-list h2{margin:4px 0;font-size:clamp(1rem,2.2vw,1.16rem);color:#fff}
+.site-updates-archive-list p{margin:0;font-size:.88rem;line-height:1.6;color:#ededed}
+.site-updates-archive-list .recent-tool-meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px;color:#dedede;font-size:.8rem}
+.site-updates-archive-list .recent-tool-badge{border:1px solid #777;border-radius:4px;padding:1px 5px}
+.site-updates-archive-list .recent-tool-icon,.site-updates-archive-list .recent-tool-arrow{text-align:center}
+@media(max-width:480px){
+  .site-updates-archive-list .site-update-item{grid-template-columns:24px minmax(0,1fr) 16px;gap:8px;padding:10px}
+}
