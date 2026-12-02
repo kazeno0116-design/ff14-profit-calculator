@@ -1,7 +1,14 @@
 {
-  "updated_at": "2026-12-02T01:02:37+09:00",
+  "updated_at": "2026-12-03T00:06:57+09:00",
   "source": "https://jp.finalfantasyxiv.com/lodestone/news/",
   "items": [
+    {
+      "date": "2026.12.02",
+      "badge": "TOPIC",
+      "title": "「第94回 FFXIV PLL」12月4日（金）、放送迫る！",
+      "url": "https://jp.finalfantasyxiv.com/lodestone/topics/detail/191309a4484918ca450c38bd5f554b1bc3f23f42",
+      "summary": "「第94回 FFXIV PLL」12月4日（金）、放送迫る！"
+    },
     {
       "date": "2026.12.01",
       "badge": "EVENT",
@@ -50,13 +57,6 @@
       "title": "エオルゼアカフェで「星芒祭」「降神祭」イベント実施決定！",
       "url": "https://jp.finalfantasyxiv.com/lodestone/topics/detail/06cab388bfecf85e8ee161c92e02e2bde10eb50e",
       "summary": "エオルゼアカフェで「星芒祭」「降神祭」イベント実施決定！"
-    },
-    {
-      "date": "2026.11.26",
-      "badge": "NOTICE",
-      "title": "ゲーム内でのRMTおよび不正行為への対応について(11/26) -",
-      "url": "https://jp.finalfantasyxiv.com/lodestone/news/detail/6d3b7ae8af6f113bfd2ee428666bbbd3ed1e4b8d",
-      "summary": "ゲーム内でのRMTおよび不正行為への対応について(11/26)"
     }
   ]
 }
