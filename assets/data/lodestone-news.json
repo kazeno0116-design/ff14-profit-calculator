@@ -1,7 +1,28 @@
 {
-  "updated_at": "2026-12-03T00:06:57+09:00",
+  "updated_at": "2026-12-04T02:17:16+09:00",
   "source": "https://jp.finalfantasyxiv.com/lodestone/news/",
   "items": [
+    {
+      "date": "2026.12.03",
+      "badge": "TOPIC",
+      "title": "「EVERCOLD 7-inch Vinyl Single」 予約開始！",
+      "url": "https://jp.finalfantasyxiv.com/lodestone/topics/detail/9217f5b00f38e8d091bfc1b191b5eb49c1320909",
+      "summary": "「EVERCOLD 7-inch Vinyl Single」 予約開始！"
+    },
+    {
+      "date": "2026.12.03",
+      "badge": "NOTICE",
+      "title": "ファイナルファンタジーXIV 著作物利用条件 改訂のお知らせ -",
+      "url": "https://jp.finalfantasyxiv.com/lodestone/news/detail/08772b4b4f277d2b54f7c1d6966f8e3baf8c032d",
+      "summary": "ファイナルファンタジーXIV 著作物利用条件 改訂のお知らせ"
+    },
+    {
+      "date": "2026.12.03",
+      "badge": "NOTICE",
+      "title": "ゲーム内でのRMTおよび不正行為への対応について(12/3) -",
+      "url": "https://jp.finalfantasyxiv.com/lodestone/news/detail/ee0d8764fe225fb4478cb5261a9fc081fd9700ed",
+      "summary": "ゲーム内でのRMTおよび不正行為への対応について(12/3)"
+    },
     {
       "date": "2026.12.02",
       "badge": "TOPIC",
@@ -36,27 +57,6 @@
       "title": "[続報] 全ワールド メンテナンス作業 終了時間変更のお知らせ(12/1) -",
       "url": "https://jp.finalfantasyxiv.com/lodestone/news/detail/38fc5eb485fdbb519e2fc5e83c536ecc2aa77117",
       "summary": "全ワールド メンテナンス作業 終了時間変更のお知らせ(12/1)"
-    },
-    {
-      "date": "2026.12.01",
-      "badge": "UPDATE",
-      "title": "更新のお知らせ(12/1) -",
-      "url": "https://jp.finalfantasyxiv.com/lodestone/news/detail/c2815aaf1bf5c83f27ab1c9638db7acec22adcc6",
-      "summary": "更新のお知らせ(12/1)"
-    },
-    {
-      "date": "2026.11.29",
-      "badge": "MAINT",
-      "title": "[メンテナンス] モグステーション メンテナンス作業のお知らせ(12/1) -",
-      "url": "https://jp.finalfantasyxiv.com/lodestone/news/detail/e1fb15b5bf7ad46d4782ca268e4396f94354a1d0",
-      "summary": "モグステーション メンテナンス作業のお知らせ(12/1)"
-    },
-    {
-      "date": "2026.11.27",
-      "badge": "EVENT",
-      "title": "エオルゼアカフェで「星芒祭」「降神祭」イベント実施決定！",
-      "url": "https://jp.finalfantasyxiv.com/lodestone/topics/detail/06cab388bfecf85e8ee161c92e02e2bde10eb50e",
-      "summary": "エオルゼアカフェで「星芒祭」「降神祭」イベント実施決定！"
     }
   ]
 }
