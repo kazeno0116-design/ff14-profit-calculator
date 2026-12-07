@@ -1,7 +1,28 @@
 {
-  "updated_at": "2026-12-05T05:49:19+09:00",
+  "updated_at": "2026-12-07T22:21:29+09:00",
   "source": "https://jp.finalfantasyxiv.com/lodestone/news/",
   "items": [
+    {
+      "date": "2026.12.07",
+      "badge": "TOPIC",
+      "title": "「ファイナルファンタジーXIV: 白銀のワンダラー」ベンチマークソフト公開！",
+      "url": "https://jp.finalfantasyxiv.com/lodestone/topics/detail/c030a3f099fcd27a34997952d4b2d0b661f3d8b1",
+      "summary": "「ファイナルファンタジーXIV: 白銀のワンダラー」ベンチマークソフト公開！"
+    },
+    {
+      "date": "2026.12.07",
+      "badge": "NOTICE",
+      "title": "macOS Sonomaサポート終了のお知らせ(12/7) -",
+      "url": "https://jp.finalfantasyxiv.com/lodestone/news/detail/2a2860f94c4b832fe172ac1b02e96263597217e9",
+      "summary": "macOS Sonomaサポート終了のお知らせ(12/7)"
+    },
+    {
+      "date": "2026.12.07",
+      "badge": "NOTICE",
+      "title": "macOS Golden Gate サポート開始のお知らせ(12/7) -",
+      "url": "https://jp.finalfantasyxiv.com/lodestone/news/detail/af644b23311082573ae0e7e2e932b4b56d867074",
+      "summary": "macOS Golden Gate サポート開始のお知らせ(12/7)"
+    },
     {
       "date": "2026.12.04",
       "badge": "TOPIC",
@@ -36,27 +57,6 @@
       "title": "[メンテナンス] オセアニアデータセンター移設に伴う全ワールドメンテナンス作業のお知らせ(12/7-8) -",
       "url": "https://jp.finalfantasyxiv.com/lodestone/news/detail/64b410de466681913511d92615aa0ab8ca21339e",
       "summary": "オセアニアデータセンター移設に伴う全ワールドメンテナンス作業のお知らせ(12/7-8)"
-    },
-    {
-      "date": "2026.12.04",
-      "badge": "MAINT",
-      "title": "[メンテナンス] コンパニオンアプリ メンテナンス作業のお知らせ(12/7-8) -",
-      "url": "https://jp.finalfantasyxiv.com/lodestone/news/detail/cc3043e5cd485b19b19976734d4f8d13a549b106",
-      "summary": "コンパニオンアプリ メンテナンス作業のお知らせ(12/7-8)"
-    },
-    {
-      "date": "2026.12.04",
-      "badge": "ISSUE",
-      "title": "[復旧] オセアニアデータセンター コンテンツワールド 障害復旧作業完了のお知らせ(12/4) -",
-      "url": "https://jp.finalfantasyxiv.com/lodestone/news/detail/1d9b1a37970a09e52bb40e82bb72a93b2a84dca7",
-      "summary": "オセアニアデータセンター コンテンツワールド 障害復旧作業完了のお知らせ(12/4)"
-    },
-    {
-      "date": "2026.12.03",
-      "badge": "TOPIC",
-      "title": "「EVERCOLD 7-inch Vinyl Single」 予約開始！",
-      "url": "https://jp.finalfantasyxiv.com/lodestone/topics/detail/9217f5b00f38e8d091bfc1b191b5eb49c1320909",
-      "summary": "「EVERCOLD 7-inch Vinyl Single」 予約開始！"
     }
   ]
 }
