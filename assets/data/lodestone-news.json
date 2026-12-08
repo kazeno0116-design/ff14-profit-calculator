@@ -1,7 +1,21 @@
 {
-  "updated_at": "2026-12-07T22:21:29+09:00",
+  "updated_at": "2026-12-08T13:22:04+09:00",
   "source": "https://jp.finalfantasyxiv.com/lodestone/news/",
   "items": [
+    {
+      "date": "2026.12.08",
+      "badge": "NOTICE",
+      "title": "エターナルセレモニーの予約／実施ができない時間について -",
+      "url": "https://jp.finalfantasyxiv.com/lodestone/news/detail/f5b6b0d6f2bd9efdeb4dbd6b2ba90383b136673f",
+      "summary": "エターナルセレモニーの予約／実施ができない時間について"
+    },
+    {
+      "date": "2026.12.08",
+      "badge": "ISSUE",
+      "title": "オンラインストア 障害発生のお知らせ(12/7) -",
+      "url": "https://jp.finalfantasyxiv.com/lodestone/news/detail/c38a8c1f80a74f7dac4ca4493ba35245db6bd583",
+      "summary": "オンラインストア 障害発生のお知らせ(12/7)"
+    },
     {
       "date": "2026.12.07",
       "badge": "TOPIC",
@@ -39,24 +53,10 @@
     },
     {
       "date": "2026.12.04",
-      "badge": "NOTICE",
-      "title": "エターナルセレモニーの予約／実施ができない時間について -",
-      "url": "https://jp.finalfantasyxiv.com/lodestone/news/detail/f5b6b0d6f2bd9efdeb4dbd6b2ba90383b136673f",
-      "summary": "エターナルセレモニーの予約／実施ができない時間について"
-    },
-    {
-      "date": "2026.12.04",
       "badge": "MAINT",
       "title": "[メンテナンス] Lodestone メンテナンス作業のお知らせ(12/7-8) -",
       "url": "https://jp.finalfantasyxiv.com/lodestone/news/detail/93fbe17a7e2e58b7102a268c5c134ac05bf34d14",
       "summary": "Lodestone メンテナンス作業のお知らせ(12/7-8)"
-    },
-    {
-      "date": "2026.12.04",
-      "badge": "MAINT",
-      "title": "[メンテナンス] オセアニアデータセンター移設に伴う全ワールドメンテナンス作業のお知らせ(12/7-8) -",
-      "url": "https://jp.finalfantasyxiv.com/lodestone/news/detail/64b410de466681913511d92615aa0ab8ca21339e",
-      "summary": "オセアニアデータセンター移設に伴う全ワールドメンテナンス作業のお知らせ(12/7-8)"
     }
   ]
 }
