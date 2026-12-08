@@ -1,7 +1,14 @@
 {
-  "updated_at": "2026-12-08T13:22:04+09:00",
+  "updated_at": "2026-12-09T03:22:35+09:00",
   "source": "https://jp.finalfantasyxiv.com/lodestone/news/",
   "items": [
+    {
+      "date": "2026.12.08",
+      "badge": "EVENT",
+      "title": "「闘獣練ランキング」シーズン2開幕！",
+      "url": "https://jp.finalfantasyxiv.com/lodestone/topics/detail/67d84264c508966a45eff3f2a77ff6de8d60b03a",
+      "summary": "「闘獣練ランキング」シーズン2開幕！"
+    },
     {
       "date": "2026.12.08",
       "badge": "NOTICE",
@@ -11,52 +18,45 @@
     },
     {
       "date": "2026.12.08",
-      "badge": "ISSUE",
-      "title": "オンラインストア 障害発生のお知らせ(12/7) -",
-      "url": "https://jp.finalfantasyxiv.com/lodestone/news/detail/c38a8c1f80a74f7dac4ca4493ba35245db6bd583",
-      "summary": "オンラインストア 障害発生のお知らせ(12/7)"
-    },
-    {
-      "date": "2026.12.07",
-      "badge": "TOPIC",
-      "title": "「ファイナルファンタジーXIV: 白銀のワンダラー」ベンチマークソフト公開！",
-      "url": "https://jp.finalfantasyxiv.com/lodestone/topics/detail/c030a3f099fcd27a34997952d4b2d0b661f3d8b1",
-      "summary": "「ファイナルファンタジーXIV: 白銀のワンダラー」ベンチマークソフト公開！"
-    },
-    {
-      "date": "2026.12.07",
       "badge": "NOTICE",
-      "title": "macOS Sonomaサポート終了のお知らせ(12/7) -",
-      "url": "https://jp.finalfantasyxiv.com/lodestone/news/detail/2a2860f94c4b832fe172ac1b02e96263597217e9",
-      "summary": "macOS Sonomaサポート終了のお知らせ(12/7)"
+      "title": "ワールド間人口の平均化優遇施策の対象ワールド変更について(12/8) -",
+      "url": "https://jp.finalfantasyxiv.com/lodestone/news/detail/1aae9f1bb704f29c53bffcdb582fe8106f5fc272",
+      "summary": "ワールド間人口の平均化優遇施策の対象ワールド変更について(12/8)"
     },
     {
-      "date": "2026.12.07",
-      "badge": "NOTICE",
-      "title": "macOS Golden Gate サポート開始のお知らせ(12/7) -",
-      "url": "https://jp.finalfantasyxiv.com/lodestone/news/detail/af644b23311082573ae0e7e2e932b4b56d867074",
-      "summary": "macOS Golden Gate サポート開始のお知らせ(12/7)"
-    },
-    {
-      "date": "2026.12.04",
-      "badge": "TOPIC",
-      "title": "「FANTASIAN Neo Dimension」コラボレーションアイテム再販開始！",
-      "url": "https://jp.finalfantasyxiv.com/lodestone/topics/detail/93d11516a58bdf79d5f624c1c834cf2e08a3fccd",
-      "summary": "「FANTASIAN Neo Dimension」コラボレーションアイテム再販開始！"
-    },
-    {
-      "date": "2026.12.04",
-      "badge": "TOPIC",
-      "title": "ジャンプフェスタ2027 出展情報",
-      "url": "https://jp.finalfantasyxiv.com/lodestone/topics/detail/eaed09e82cbe3b287028b239b540eafde44352e7",
-      "summary": "ジャンプフェスタ2027 出展情報"
-    },
-    {
-      "date": "2026.12.04",
+      "date": "2026.12.08",
       "badge": "MAINT",
-      "title": "[メンテナンス] Lodestone メンテナンス作業のお知らせ(12/7-8) -",
-      "url": "https://jp.finalfantasyxiv.com/lodestone/news/detail/93fbe17a7e2e58b7102a268c5c134ac05bf34d14",
-      "summary": "Lodestone メンテナンス作業のお知らせ(12/7-8)"
+      "title": "[続報] コンパニオンアプリ メンテナンス作業 終了時間変更のお知らせ(12/7-8) -",
+      "url": "https://jp.finalfantasyxiv.com/lodestone/news/detail/278844aeb587e7a74503ab79cc93c75a350ddf55",
+      "summary": "コンパニオンアプリ メンテナンス作業 終了時間変更のお知らせ(12/7-8)"
+    },
+    {
+      "date": "2026.12.08",
+      "badge": "MAINT",
+      "title": "[続報] オセアニアデータセンター移設に伴う全ワールドメンテナンス作業 終了時間変更のお知らせ(12/7-8) -",
+      "url": "https://jp.finalfantasyxiv.com/lodestone/news/detail/bcb1fe242e2e6701b83e9d4fe14392e3fb320112",
+      "summary": "オセアニアデータセンター移設に伴う全ワールドメンテナンス作業 終了時間変更のお知らせ(12/7-8)"
+    },
+    {
+      "date": "2026.12.08",
+      "badge": "MAINT",
+      "title": "[続報] Lodestone メンテナンス作業 終了時間変更のお知らせ(12/7-8) -",
+      "url": "https://jp.finalfantasyxiv.com/lodestone/news/detail/c2ce0b3abe27e4f83c1ac749ae46f26544266257",
+      "summary": "Lodestone メンテナンス作業 終了時間変更のお知らせ(12/7-8)"
+    },
+    {
+      "date": "2026.12.08",
+      "badge": "MAINT",
+      "title": "[続報] Lodestone メンテナンス作業 延長のお知らせ(12/7-8) -",
+      "url": "https://jp.finalfantasyxiv.com/lodestone/news/detail/14af11af2cfee2eb2025e1c765156f30d4b00172",
+      "summary": "Lodestone メンテナンス作業 延長のお知らせ(12/7-8)"
+    },
+    {
+      "date": "2026.12.08",
+      "badge": "ISSUE",
+      "title": "[復旧] オンラインストア 障害復旧作業完了のお知らせ(12/8) -",
+      "url": "https://jp.finalfantasyxiv.com/lodestone/news/detail/8e4299c566a2e5e67b7b9ec592176cc3489dd7bf",
+      "summary": "オンラインストア 障害復旧作業完了のお知らせ(12/8)"
     }
   ]
 }
