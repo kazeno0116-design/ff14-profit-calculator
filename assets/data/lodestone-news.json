@@ -1,7 +1,14 @@
 {
-  "updated_at": "2026-12-10T18:34:32+09:00",
+  "updated_at": "2026-12-13T14:57:15+09:00",
   "source": "https://jp.finalfantasyxiv.com/lodestone/news/",
   "items": [
+    {
+      "date": "2026.12.13",
+      "badge": "MAINT",
+      "title": "[メンテナンス] コンパニオンアプリ メンテナンス作業のお知らせ(12/15) -",
+      "url": "https://jp.finalfantasyxiv.com/lodestone/news/detail/096c1c4c12b0d42cffd91e211402769efa8f754b",
+      "summary": "コンパニオンアプリ メンテナンス作業のお知らせ(12/15)"
+    },
     {
       "date": "2026.12.10",
       "badge": "EVENT",
@@ -50,13 +57,6 @@
       "title": "[続報] オセアニアデータセンター移設に伴う全ワールドメンテナンス作業 終了時間変更のお知らせ(12/7-8) -",
       "url": "https://jp.finalfantasyxiv.com/lodestone/news/detail/bcb1fe242e2e6701b83e9d4fe14392e3fb320112",
       "summary": "オセアニアデータセンター移設に伴う全ワールドメンテナンス作業 終了時間変更のお知らせ(12/7-8)"
-    },
-    {
-      "date": "2026.12.08",
-      "badge": "MAINT",
-      "title": "[続報] Lodestone メンテナンス作業 終了時間変更のお知らせ(12/7-8) -",
-      "url": "https://jp.finalfantasyxiv.com/lodestone/news/detail/c2ce0b3abe27e4f83c1ac749ae46f26544266257",
-      "summary": "Lodestone メンテナンス作業 終了時間変更のお知らせ(12/7-8)"
     }
   ]
 }
