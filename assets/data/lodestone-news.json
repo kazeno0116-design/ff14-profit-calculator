@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-16T14:56:14+09:00",
+  "updated_at": "2026-12-17T02:13:14+09:00",
   "source": "https://jp.finalfantasyxiv.com/lodestone/news/",
   "items": [
     {
@@ -8,6 +8,13 @@
       "title": "横浜・みなとみらいで先行販売中のオフィシャルグッズがe-STOREで予約開始！",
       "url": "https://jp.finalfantasyxiv.com/lodestone/topics/detail/d000e444e36ab09ec538dd67b46635df0a43ae5a",
       "summary": "横浜・みなとみらいで先行販売中のオフィシャルグッズがe-STOREで予約開始！"
+    },
+    {
+      "date": "2026.12.16",
+      "badge": "ISSUE",
+      "title": "コンパニオンアプリで確認されている不具合について(12/16) -",
+      "url": "https://jp.finalfantasyxiv.com/lodestone/news/detail/be3af5851563bbf08eb1088e041f108b63c34e90",
+      "summary": "コンパニオンアプリで確認されている不具合について(12/16)"
     },
     {
       "date": "2026.12.16",
@@ -50,13 +57,6 @@
       "title": "エターナルセレモニーの予約／実施ができない時間について -",
       "url": "https://jp.finalfantasyxiv.com/lodestone/news/detail/f5b6b0d6f2bd9efdeb4dbd6b2ba90383b136673f",
       "summary": "エターナルセレモニーの予約／実施ができない時間について"
-    },
-    {
-      "date": "2026.12.15",
-      "badge": "MAINT",
-      "title": "[メンテナンス] オンラインストア／モグステーション メンテナンス作業のお知らせ(12/17) -",
-      "url": "https://jp.finalfantasyxiv.com/lodestone/news/detail/d60a6fc4d46e3e3e70570f42b89724dbd48c4250",
-      "summary": "オンラインストア／モグステーション メンテナンス作業のお知らせ(12/17)"
     }
   ]
 }
