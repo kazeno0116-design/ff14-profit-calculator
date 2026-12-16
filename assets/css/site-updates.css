@@ -22,3 +22,24 @@
 @media(max-width:480px){
   .site-updates-archive-list .site-update-item{grid-template-columns:24px minmax(0,1fr) 16px;gap:8px;padding:10px}
 }
+
+@layer evergreen {
+ .site-updates-archive-list .site-update-item{
+  background:var(--surface)!important;border:1px solid #829488!important
+ }
+ .site-updates-archive-list .site-update-item p{color:var(--mist)!important}
+ .site-updates-archive-list .site-update-item:is(:hover,:focus-visible){border-color:var(--gold)!important;background:var(--raised)!important}
+}
+.site-updates-archive-list{padding:clamp(14px,2vw,28px);gap:16px}
+.site-updates-archive-list .site-update-item{padding:clamp(16px,2vw,26px);grid-template-columns:minmax(0,1fr) 22px}
+.site-updates-archive-list .recent-tool-icon,.site-updates-archive-list .recent-tool-badge{display:none}
+.site-updates-archive-list .recent-tool-meta{font-size:14px;font-weight:600}
+.site-updates-archive-list .recent-tool-arrow{color:var(--gold);font-size:20px}
+.site-updates-archive-list h2{margin:6px 0 8px;line-height:1.6}
+.site-updates-archive-list p{font-size:15px;line-height:1.8}
+@media(max-width:600px){
+ .site-updates-archive-list .site-update-item{display:block}
+ .site-updates-archive-list .recent-tool-arrow{display:none}
+ .site-updates-archive-list .recent-tool-meta:after{content:'→';margin-left:auto;color:var(--gold)}
+}
+.site-updates-archive-list h2{text-wrap:balance}

@@ -12,6 +12,8 @@
   let dots = [];
   let current = 0;
   let timer = null;
+  const pause = document.getElementById("newsPause");
+  let paused = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, c => ({
     "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
@@ -31,17 +33,19 @@
 
   function start() {
     window.clearInterval(timer);
-    if (slides.length > 1) timer = window.setInterval(() => show(current + 1), 5500);
+    if (pause) pause.textContent = paused ? "自動切替を再開" : "自動切替を停止";
+    if (paused || slides.length < 2 || viewport.matches(":hover, :focus-within")) return;
+    timer = window.setInterval(() => show(current + 1), 9000);
   }
 
   function bind() {
     prev.onclick = () => { show(current - 1); start(); };
     next.onclick = () => { show(current + 1); start(); };
     dots.forEach((d, i) => d.onclick = () => { show(i); start(); });
-    carousel.onmouseenter = () => window.clearInterval(timer);
-    carousel.onmouseleave = start;
-    carousel.onfocusin = () => window.clearInterval(timer);
-    carousel.onfocusout = start;
+    if (pause) pause.onclick = () => { paused = !paused; start(); };
+    viewport.onmouseenter = viewport.onfocusin = () => window.clearInterval(timer);
+    viewport.onmouseleave = start;
+    viewport.onfocusout = () => setTimeout(start, 0);
     start();
   }
 
@@ -58,6 +62,11 @@
         <a class="news-readmore" href="${esc(n.url)}" target="_blank" rel="noopener noreferrer">公式で続きを読む →</a>
       </article>
     `).join("");
+    // Lodestone sometimes provides the title again in place of a summary.
+    viewport.querySelectorAll(".news-summary").forEach((node,i) => {
+      const title = data.items[i].title || "";
+      if (data.items[i].summary && title.includes(node.textContent.trim())) node.remove();
+    });
     dotsWrap.innerHTML = data.items.map((_, i) =>
       `<button class="news-dot ${i===0 ? "is-active" : ""}" type="button" data-slide="${i}" aria-label="${i+1}件目"></button>`
     ).join("");
