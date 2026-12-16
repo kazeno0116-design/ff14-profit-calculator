@@ -1,7 +1,28 @@
 {
-  "updated_at": "2026-12-15T20:59:49+09:00",
+  "updated_at": "2026-12-16T14:56:14+09:00",
   "source": "https://jp.finalfantasyxiv.com/lodestone/news/",
   "items": [
+    {
+      "date": "2026.12.16",
+      "badge": "TOPIC",
+      "title": "横浜・みなとみらいで先行販売中のオフィシャルグッズがe-STOREで予約開始！",
+      "url": "https://jp.finalfantasyxiv.com/lodestone/topics/detail/d000e444e36ab09ec538dd67b46635df0a43ae5a",
+      "summary": "横浜・みなとみらいで先行販売中のオフィシャルグッズがe-STOREで予約開始！"
+    },
+    {
+      "date": "2026.12.16",
+      "badge": "ISSUE",
+      "title": "[復旧] [Gaia] Ridillワールド 障害復旧作業完了のお知らせ(12/16) -",
+      "url": "https://jp.finalfantasyxiv.com/lodestone/news/detail/b78b2f3a06a2ddf49687918bc0b53c9b3be672b2",
+      "summary": "[Gaia] Ridillワールド 障害復旧作業完了のお知らせ(12/16)"
+    },
+    {
+      "date": "2026.12.16",
+      "badge": "ISSUE",
+      "title": "[Gaia] Ridillワールド 障害発生のお知らせ(12/16) -",
+      "url": "https://jp.finalfantasyxiv.com/lodestone/news/detail/02e775935edfb127925611e3695d904cb64b5f17",
+      "summary": "[Gaia] Ridillワールド 障害発生のお知らせ(12/16)"
+    },
     {
       "date": "2026.12.15",
       "badge": "EVENT",
@@ -36,27 +57,6 @@
       "title": "[メンテナンス] オンラインストア／モグステーション メンテナンス作業のお知らせ(12/17) -",
       "url": "https://jp.finalfantasyxiv.com/lodestone/news/detail/d60a6fc4d46e3e3e70570f42b89724dbd48c4250",
       "summary": "オンラインストア／モグステーション メンテナンス作業のお知らせ(12/17)"
-    },
-    {
-      "date": "2026.12.15",
-      "badge": "MAINT",
-      "title": "[続報] コンパニオンアプリ メンテナンス作業 終了時間変更のお知らせ(12/15) -",
-      "url": "https://jp.finalfantasyxiv.com/lodestone/news/detail/4a2a28a4f4f4763de362cd6da2ffe24fb012701a",
-      "summary": "コンパニオンアプリ メンテナンス作業 終了時間変更のお知らせ(12/15)"
-    },
-    {
-      "date": "2026.12.15",
-      "badge": "UPDATE",
-      "title": "コンパニオンアプリ 更新のお知らせ(12/15) -",
-      "url": "https://jp.finalfantasyxiv.com/lodestone/news/detail/e8034b7063e990ff770eb32dbd1d32c86dde7a4a",
-      "summary": "コンパニオンアプリ 更新のお知らせ(12/15)"
-    },
-    {
-      "date": "2026.12.14",
-      "badge": "ISSUE",
-      "title": "アカウント管理システム 障害発生のお知らせ(12/14) -",
-      "url": "https://jp.finalfantasyxiv.com/lodestone/news/detail/8fd8589f930749fa7320d4537d3b2fcb38bd4a02",
-      "summary": "アカウント管理システム 障害発生のお知らせ(12/14)"
     }
   ]
 }
