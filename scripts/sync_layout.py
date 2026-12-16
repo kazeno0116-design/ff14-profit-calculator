@@ -33,7 +33,7 @@ for page in root.rglob('*.html'):
     s=re.sub('<div class="site-rights".*?</div></div>',(parts/'footer.part').read_text(),s,flags=re.S)
     s=s.replace('assets/js/portal.js"', 'assets/js/portal.js?v=renewal1"')
     s=re.sub(r'(assets/css/portal.css)(?:\?v=[^"]*)?"', r'\1?v=renewal1"',s)
-    s=re.sub(r'(assets/js/pages/(?:crafter-gil|battle-reverse|battle-dungeons|battle-high-end|battle-normal-raid|gatherer-fishing|gatherer-timed-nodes)\.js)(?:\?v=[^"]*)?"',r'\1?v=renewal1"',s)
+    s=re.sub(r'(assets/js/pages/(?:battle-dungeons|battle-high-end|battle-normal-raid|gatherer-fishing|gatherer-timed-nodes)\.js)(?:\?v=[^"]*)?"',r'\1?v=renewal1"',s)
     page.write_text(s)
 (root/'assets/css/portal.css').write_text(''.join(p.read_text() for p in sorted(parts.glob('*.css'))))
 

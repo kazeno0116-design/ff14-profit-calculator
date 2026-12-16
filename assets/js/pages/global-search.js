@@ -36,17 +36,29 @@
   function variant(r){return r.variant?' '+PortalRecipes.conditions(r):''}
   if(craft){
    const {items,byItem,byRecipe,uses}=craft;
-   const hits=[];
+   const hits=[],fishGroups=new Map();
+   const fishIds=new Set((fish||[]).map(row=>row.id));
    for(const [id,name] of items.values()){
     const key=normalize(name);
+    if(fishIds.has(id)&&!byItem.has(id)&&!uses.has(id)){
+     if(fishGroups.has(name)){fishGroups.get(name).push(id);continue}
+     fishGroups.set(name,[id]);
+    }
     if(key.includes(q))hits.push([id,name,key===q?0:key.startsWith(q)?1:2]);
    }
    hits.sort((a,b)=>a[2]-b[2]||a[1].length-b[1].length);
    group('アイテム・製作',hits,(section,[id,name])=>{
     const row=node('div','','portal-hit');
     row.append(node('strong',name));
+    if(craft.duplicateNames.has(name))row.append(node('small','アイテムID '+id));
     action(row,'入手先','battle/reverse/',{q:name});
-    action(row,'詳細','battle/item/',{id,name});
+    const group=fishGroups.get(name);
+    if(group?.length>1&&group.includes(id)){
+     const variants=node('details','');
+     variants.append(node('summary','アイテム詳細（'+group.length+'種類）'));
+     for(const itemId of group)action(variants,'ID '+itemId,'battle/item/',{id:itemId,name});
+     row.append(variants);
+    }else action(row,'詳細','battle/item/',{id,name});
     for(const r of byItem.get(id)||[])action(row,PortalRecipes.jobs[r.job]+'で製作'+variant(r),'crafter/materials/',{recipe:r.id});
     const nodes=FF14Catalog.nodes.filter(n=>n.itemId===id);
     if(nodes.length)action(row,'採集場所・時間','gatherer/timed-nodes/',{item:id});
@@ -65,13 +77,13 @@
     section.append(row);
    });
   }
-  group('魚・釣り場',(fish||[]).filter(x=>match([x.name,x.area,x.spot].join(' '))),(s,x)=>action(s,x.name,'gatherer/fishing/',{q:x.name}));
+  group('魚・釣り場',PortalState.fishRows(fish||[]).filter(x=>match([x.name,x.area,x.spot].join(' '))),(s,x)=>action(s,x.name,'gatherer/fishing/',{q:x.name}));
   if(results.some(r=>r.status==='rejected'))found.append(node('p','一部のデータを読み込めませんでした。再検索してください。'));
   if(!found.childNodes.length)found.append(node('p','該当するものがありません。短い言葉で試してください。'));
   out.replaceChildren(found);
  }
  function queue(delay){
-  clearTimeout(timer);const token=++rev;
+  clearTimeout(timer);out.replaceChildren();const token=++rev;
   timer=setTimeout(()=>search(token).catch(()=>{if(token===rev)out.textContent='検索できませんでした。もう一度お試しください。'}),delay);
  }
  input.form.onsubmit=e=>{e.preventDefault();queue(0)};
