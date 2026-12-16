@@ -109,3 +109,15 @@ with sync_playwright() as w:
   assert p.evaluate('document.documentElement.scrollWidth<=innerWidth')
  print('global OK')
  assert not errors,errors
+ go('crafter/macro')
+ p.select_option('#recipeLevel','100')
+ for s,v in zip(['craftsmanship','control','cp','durability','difficulty','maxQuality','initialQuality'],[5778,5514,633,80,9000,23000,0]):p.fill('#'+s,str(v))
+ p.click('#run')
+ p.click('#cancelMacro')
+ assert '中止' in p.inner_text('#result') and p.is_enabled('#run')
+ p.select_option('#recipeLevel','50');p.fill('#difficulty','100');p.fill('#maxQuality','1000');p.fill('#initialQuality','1000')
+ p.click('#macroInspector summary');p.fill('#macroInspectionInput','/ac "作業" <wait.3>')
+ p.click('#macroInspectionCheck');p.wait_for_function('!document.querySelector("#macroInspectionCheck").disabled')
+ assert 'できませんでした' not in p.inner_text('#macroInspectionStatus'),p.inner_text('#macroInspectionStatus')
+ print('worker OK',p.inner_text('#macroInspectionStatus')[:110])
+ assert not errors,errors

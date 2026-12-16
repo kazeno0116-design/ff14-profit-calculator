@@ -16,3 +16,4 @@ a.portal-action,button.portal-action{display:inline-flex;align-items:center;just
 .portal-hit strong{display:block;color:#171717!important}
 .portal-hit summary{cursor:pointer;padding:10px 0}
 .timed-node-card:focus{outline:3px solid #777;outline-offset:3px}
+.portal-action[hidden]{display:none!important}
