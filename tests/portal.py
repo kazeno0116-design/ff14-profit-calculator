@@ -49,9 +49,9 @@ with sync_playwright() as w:
  print('profit OK')
  for f,selector in [('high-end',''),('normal-raid','.raid-series-card'),('alliance-raid','.alliance-card'),('dungeons','')]:
   go('battle/'+f)
-  names=p.evaluate("""s=>{let names=[];function read(){names.push(...[...document.querySelectorAll('.battle-reward-toggle')].map(x=>x.dataset.battleReward))}if(s)document.querySelectorAll(s).forEach(x=>{x.click();read()});else if(window.DUNGEON_DATA)return Object.values(DUNGEON_DATA).flatMap(x=>x.items.map(y=>y[1]));else read();return names}""",selector)
+  names=p.evaluate("""s=>{let names=[];function read(){names.push(...[...document.querySelectorAll('.battle-reward-toggle')].map(x=>x.dataset.battleReward))}if(s)document.querySelectorAll(s).forEach(x=>{x.click();read()});else if(location.pathname.includes('/dungeons/'))return Object.values(DUNGEON_DATA).flatMap(x=>x.items.map(y=>y[1]));else read();return names}""",selector)
   data=json.load(open('assets/data/'+('dungeon-drops' if f=='dungeons' else 'battle-duty-rewards')+'.json'))
-  assert names and set(names)<=set(data)
+  assert names and set(names)<=set(data),(f,set(names)-set(data),errors)
   p.goto(base+'battle/'+f+'/?wishlistDuty='+names[0]+'#wishlist-source')
   p.locator('.wishlist-star').first.click();p.wait_for_timeout(150);print('width',p.evaluate('document.documentElement.scrollWidth'))
  go('battle/wishlist');print(p.inner_text('#wishlistCount'));p.locator('.wishlist-check input').first.click();print(p.inner_text("#wishlistCount"),p.inner_text("#wishlistFeedback"));p.reload();p.wait_for_timeout(500);print(p.inner_text('#wishlistCount'))
@@ -102,3 +102,10 @@ with sync_playwright() as w:
  p.wait_for_function("document.querySelector('#difficulty').value==='9'")
  assert p.input_value('#maxQuality')=='80' and p.input_value('#durability')=='40'
  print('links OK')
+ p.goto(base)
+ for term,label in [('サスタシャ','天然要害'),('メープル材','木工師で製作'),('海島綿','採集場所・時間'),('マルムケルプ','魚・釣り場'),('マクロ','ページ・ガイド')]:
+  p.fill('#portalQuery',term);p.press('#portalQuery','Enter')
+  p.wait_for_function('t=>document.querySelector("#portalMatches").innerText.includes(t)',arg=label)
+  assert p.evaluate('document.documentElement.scrollWidth<=innerWidth')
+ print('global OK')
+ assert not errors,errors

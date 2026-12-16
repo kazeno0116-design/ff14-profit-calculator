@@ -7,3 +7,12 @@ a.portal-action,button.portal-action{display:inline-flex;align-items:center;just
 .shopping-line label{display:flex;align-items:center;gap:10px;min-height:48px;cursor:pointer;flex:1}
 .shopping-line input[type=checkbox]{width:21px;height:21px;accent-color:#222;flex:none}
 .shopping-line input:checked+span{text-decoration:line-through;opacity:.6}
+#portalSearch{position:relative;z-index:1}
+#portalSearch label{font-weight:700;font-size:1rem}
+.portal-query-line{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:6px}
+#portalQuery{flex:1 1 220px;min-width:0;border:1px solid #888;border-radius:10px;padding:10px;background:#fff;color:#171717;font:inherit;font-size:16px;min-height:46px}
+#portalMatches h3{margin:1rem 0 .4rem;font-size:1rem}
+.portal-hit{border-top:1px solid #ddd;padding:10px 0;color:#191919}
+.portal-hit strong{display:block;color:#171717!important}
+.portal-hit summary{cursor:pointer;padding:10px 0}
+.timed-node-card:focus{outline:3px solid #777;outline-offset:3px}

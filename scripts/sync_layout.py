@@ -34,3 +34,17 @@ for page in root.rglob('*.html'):
     s=s.replace('assets/js/portal.js"', 'assets/js/portal.js?v=renewal1"')
     page.write_text(s)
 (root/'assets/css/portal.css').write_text(''.join(p.read_text() for p in sorted(parts.glob('*.css'))))
+
+# Regenerate searchable destinations from published titles and guide headings.
+import json, html
+pages=[]
+for page in sorted(root.rglob('*.html')):
+    source=page.read_text()
+    path=page.relative_to(root).as_posix()
+    if '<aside class="sidebar"' not in source or path in ('404.html','index.html','battle/item/index.html'):continue
+    title=html.unescape(re.search('<title>(.*?)</title>',source,re.S)[1].split('|')[0].strip())
+    terms=[]
+    if path.startswith('beginner/'):
+        terms=[html.unescape(re.sub('<[^>]+>','',s)).strip() for s in re.findall(r'<(?:h[23]|summary)\b[^>]*>(.*?)</(?:h[23]|summary)>',source,re.S)]
+    pages.append([path,title,' '.join(terms)])
+(root/'assets/data/pages.json').write_text(json.dumps(pages,ensure_ascii=False,indent=1)+'\n')

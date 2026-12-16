@@ -1,6 +1,6 @@
 # データ
 item-index.json の列はID、日本語名、分類、IL、装備Lv。reward-index.json のdropsはアイテムIDからdutiesの添字を引く。公式DBのハッシュはlodestone-item-id.txtのID番目の行を使う。重複名は統合しない。自動更新の範囲はAGENTS.mdを参照。
 
-assets/data/dungeons.jsのFF14Catalogを戦闘一覧と時間指定採集の共通ソースとする。旧DUNGEON_DATAは同一オブジェクトを参照する。PortalDB.loadはページ内のJSON読み込みを共有し、失敗時は再試行できる。報酬と開放条件の更新元は異なるため、掲載名の変更時には両方の照合を行う。
+assets/data/dungeons.jsのFF14Catalogを戦闘一覧と時間指定採集の共通ソースとする。ID画面ではDUNGEON_DATAが同一オブジェクトを参照する。PortalDB.loadはページ内のJSON読み込みを共有し、失敗時は再試行できる。報酬と開放条件の更新元は異なるため、掲載名の変更時には両方の照合を行う。
 
 scripts/build_recipes.pyは日本語RecipeとRecipeLevelTableを照合する。recipes.jsonのキーはレシピID、値は完成品ID、製作クラス番号、完成数、Lv、星、工数、品質、耐久、高難度フラグ、可変Lv上限、素材IDと数量の交互配列。固定値は基準値×補正率を100で割り小数部を切り捨てる。名前は共通アイテム索引から取得する。引数にCSVのあるフォルダを指定するとローカル検証できる。
