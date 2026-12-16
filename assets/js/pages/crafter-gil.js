@@ -7,20 +7,24 @@ function fmtDuration(sec){sec=Math.max(0,Math.round(sec||0));const m=Math.floor(
 function rowTemplate(v={}){return `<div class="profit-material-row"><input class="pm-name" type="text" placeholder="素材名" value="${esc(v.name||'')}"><input class="pm-qty" type="number" min="0" step="1" value="${esc(v.qty??1)}"><input class="pm-price" type="number" min="0" step="1" value="${esc(v.price??0)}"><button class="icon-remove" type="button" aria-label="削除">×</button></div>`}
 function bindRows(){document.querySelectorAll('.profit-material-row .icon-remove').forEach(b=>b.onclick=()=>{b.closest('.profit-material-row').remove();invalidateProfit();saveProfitInputs()});document.querySelectorAll('#materialRows input').forEach(i=>i.addEventListener('change',saveProfitInputs))}
 function addRow(v={}){materialRows.insertAdjacentHTML('beforeend',rowTemplate(v));bindRows()}
-function getMaterials(){return [...document.querySelectorAll('.profit-material-row')].map(r=>({name:r.querySelector('.pm-name').value.trim()||'素材',qty:Math.max(0,+r.querySelector('.pm-qty').value||0),price:Math.max(0,+r.querySelector('.pm-price').value||0)})).filter(x=>x.qty>0)}
-function saveProfitInputs(){FF14Tools.save('profitCalculatorInputs',{sell:num('sellPrice'),yield:num('craftYield')||1,tax:num('marketTax'),craftTimeSeconds:num('craftSeconds'),target:num('targetProfit'),materials:getMaterials()})}
-function restoreProfitInputs(){const s=FF14Tools.load('profitCalculatorInputs',null);if(!s){for(let i=0;i<DEFAULT_ROWS;i++)addRow();return}sellPrice.value=s.sell??0;craftYield.value=s.yield??1;marketTax.value=s.tax??5;craftSeconds.value=s.craftTimeSeconds??((s.craftTime??1)*60);targetProfit.value=s.target??100000;(s.materials?.length?s.materials:Array(DEFAULT_ROWS).fill({})).forEach(addRow)}
+function materialInputs(){return [...document.querySelectorAll('.profit-material-row')].map(r=>({name:r.querySelector('.pm-name').value.trim(),qty:Math.max(0,+r.querySelector('.pm-qty').value||0),price:Math.max(0,+r.querySelector('.pm-price').value||0)}))}
+function getMaterials(){return materialInputs().filter(x=>x.qty>0).map(x=>({...x,name:x.name||'素材'}))}
+function saveProfitInputs(){
+ if([...profitForm.querySelectorAll('input[type=number]')].some(f=>!f.validity.valid))return;
+ const data={sell:num('sellPrice'),yield:num('craftYield')||1,tax:num('marketTax'),craftTimeSeconds:num('craftSeconds'),target:num('targetProfit'),materials:materialInputs()};
+ if(PortalState.validProfit(data))FF14Tools.save('profitCalculatorInputs',data);
+}
+function restoreProfitInputs(){const s=FF14Tools.load('profitCalculatorInputs',null);if(!PortalState.validProfit(s)){for(let i=0;i<DEFAULT_ROWS;i++)addRow();return}sellPrice.value=s.sell??0;craftYield.value=s.yield??1;marketTax.value=s.tax??5;craftSeconds.value=s.craftTimeSeconds??((s.craftTime??1)*60);targetProfit.value=s.target??100000;(Array.isArray(s.materials)?s.materials:Array(DEFAULT_ROWS).fill({})).forEach(addRow)}
 function calcResult(materials,sell,yld,tax,craftSec,target){const netMilli=sell*yld*(1000-Math.round(tax*10));const netRevenue=netMilli/1000;const materialCost=materials.reduce((a,x)=>a+x.qty*x.price,0);const profitMilli=netMilli-materialCost*1000;const profit=profitMilli/1000;const crafts=profit>0?Math.ceil(target*1000/profitMilli):null;const totalCraftSec=crafts==null?null:crafts*craftSec;const hourly=craftSec>0?profit/(craftSec/3600):null;const totalCost=crafts==null?null:crafts*materialCost;return{netRevenue,materialCost,profit,crafts,totalCraftSec,hourly,totalCost,itemCount:crafts==null?null:crafts*yld}}
 function materialsHtml(materials,crafts){if(crafts==null)return '';return materials.map(x=>`<div class="result-item"><strong>${esc(x.name)} × ${fmt(x.qty*crafts)}</strong><span>購入額 ${fmt(x.qty*crafts*x.price)}ギル</span></div>`).join('')}
 function invalidateProfit(){
- if(currentResult){
+ if(currentResult||profitResult.querySelector('h3')||profitResult.textContent.includes('入力してください')){
    currentResult=null;
    profitResult.textContent='条件が変更されました。もう一度計算してください。';
  }
 }
 const profitForm=calcProfit.closest('.article-card');
-profitForm.addEventListener('input',invalidateProfit);
-profitForm.addEventListener('change',invalidateProfit);
+PortalState.watch([profitForm],invalidateProfit);
 function calc(){
  invalidateProfit();
  for(const field of profitForm.querySelectorAll('input[type=number]')){

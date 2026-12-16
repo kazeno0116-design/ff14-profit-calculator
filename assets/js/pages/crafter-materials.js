@@ -33,11 +33,13 @@ for(const field of [recipeCraft,recipeDepth,recipeItemQty,recipeItemQuery]){
  field.addEventListener(field.tagName==='SELECT'?'change':'input',invalidateRecipe);
 }
 async function searchItems(q){
- const {items,byItem}=await PortalRecipes.load(),needle=norm(q);
+ const {items,byItem,duplicateNames}=await PortalRecipes.load(),needle=norm(q);
  const results=[];
  for(const id of byItem.keys()){
   const name=items.get(id)?.[1],key=norm(name);
-  if(name&&key.includes(needle))results.push({row_id:id,fields:{Name:name},rank:key===needle?0:key.startsWith(needle)?1:2});
+  if(name&&key.includes(needle))results.push({row_id:id,fields:{Name:name},
+   hint:duplicateNames.has(name)?'アイテムID '+id+' / '+byItem.get(id).map(r=>PortalRecipes.jobs[r.job]+' '+PortalRecipes.conditions(r)).join('、'):'',
+   rank:key===needle?0:key.startsWith(needle)?1:2});
  }
  return results.sort((a,b)=>a.rank-b.rank||a.fields.Name.length-b.fields.Name.length||a.fields.Name.localeCompare(b.fields.Name,'ja'));
 }
@@ -147,7 +149,7 @@ function renderCandidates(page=1){
   revealResult(recipeSearchResult);recipeSearchResult.innerHTML=`<div class="lookup-summary"><strong>検索結果 ${candidates.length}件</strong><span>${candidatePage} / ${pages} ページ</span></div>`+
   '<div class="recipe-candidates">'+rows.map((x,i)=>{
     const nm=x.fields?.Name||'',nn=norm(nm),tag=nn===nq?'完全一致':nn.startsWith(nq)?'前方一致':'部分一致';
-    return `<button class="recipe-candidate" data-i="${start+i}"><span><strong>${FF14Tools.esc(nm)} <span class="lookup-match">${tag}</span></strong></span><span>選択 →</span></button>`;
+    return `<button class="recipe-candidate" data-i="${start+i}"><span><strong>${FF14Tools.esc(nm)} <span class="lookup-match">${tag}</span></strong>${x.hint?'<small>'+FF14Tools.esc(x.hint)+'</small>':''}</span><span>選択 →</span></button>`;
   }).join('')+'</div>'+`<div class="lookup-pagination">${pagination(pages,candidatePage)}</div>`;
   recipeSearchResult.querySelectorAll('.recipe-candidate').forEach(b=>b.onclick=()=>calculate(candidates[+b.dataset.i]));
   recipeSearchResult.querySelectorAll('.lookup-page-btn[data-page]').forEach(b=>{if(!b.disabled)b.onclick=()=>renderCandidates(+b.dataset.page)});

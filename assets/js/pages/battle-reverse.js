@@ -41,8 +41,10 @@ function itemHtml(x){
   </div></article>`;
 }
 function renderLookupPage(page=1){const pages=Math.max(1,Math.ceil(lookupRows.length/PAGE_SIZE));lookupPage=Math.min(Math.max(1,page),pages);const begin=(lookupPage-1)*PAGE_SIZE,rows=lookupRows.slice(begin,begin+PAGE_SIZE);dropResult.innerHTML=`<div class="lookup-summary"><strong>「${FF14Tools.esc(lookupQuery)}」：${lookupRows.length}件</strong><span>${lookupPage} / ${pages} ページ</span></div><div class="acquisition-items">${rows.map(itemHtml).join('')}</div><div class="lookup-pagination">${pageButtons(lookupPage,pages)}</div>`;dropResult.querySelectorAll('[data-page]').forEach(b=>{if(!b.disabled)b.onclick=()=>renderLookupPage(+b.dataset.page)})}
-dropSearch.onclick=async()=>{const q=dropItemName.value.trim();if(!q){dropResult.textContent='アイテム名または名前の一部を入力してください。';return}dropSearch.disabled=true;dropSearch.textContent='検索中…';dropResult.textContent='日本語ゲームデータから検索しています…';try{const [idx]=await Promise.all([loadItemIndex(),loadRewards()]),nq=normalize(q);lookupRows=idx.filter(x=>normalize(x[1]).includes(nq)).sort((a,b)=>{const an=normalize(a[1]),bn=normalize(b[1]),ae=an===nq?0:an.startsWith(nq)?1:2,be=bn===nq?0:bn.startsWith(nq)?1:2;return ae-be||an.length-bn.length||an.localeCompare(bn,'ja')});if(!lookupRows.length)throw new Error('一致するアイテムが見つかりませんでした');lookupQuery=q;lookupPage=1;renderLookupPage(1)}catch(e){lookupRows=[];dropResult.innerHTML=`<h3>検索できませんでした</h3><p>${FF14Tools.esc(e.message)}</p><div class="tool-actions"><a class="tool-btn secondary" target="_blank" rel="noopener" href="${OFFICIAL_DB+encodeURIComponent(q)}">日本語公式DBで検索</a></div>`}finally{dropSearch.disabled=false;dropSearch.textContent='入手方法を検索'}};
-dropItemName.addEventListener('keydown',e=>{if(e.key==='Enter')dropSearch.click()});
-
-const initialQuery=new URLSearchParams(location.search).get('q');
-if(initialQuery){dropItemName.value=initialQuery;dropSearch.click()}
+PortalState.lookup(dropItemName,dropSearch,dropResult,async(q,current)=>{
+ const [idx]=await Promise.all([loadItemIndex(),loadRewards()]),nq=normalize(q);
+ if(!current())return;
+ lookupRows=idx.filter(x=>normalize(x[1]).includes(nq)).sort((a,b)=>{const an=normalize(a[1]),bn=normalize(b[1]),ae=an===nq?0:an.startsWith(nq)?1:2,be=bn===nq?0:bn.startsWith(nq)?1:2;return ae-be||an.length-bn.length||an.localeCompare(bn,'ja')});if(!lookupRows.length)throw new Error('一致するアイテムが見つかりませんでした');lookupQuery=q;lookupPage=1;renderLookupPage(1)
+},(q,e)=>{
+ lookupRows=[];dropResult.innerHTML=`<h3>検索できませんでした</h3><p>${FF14Tools.esc(e.message)}</p><div class="tool-actions"><a class="tool-btn secondary" target="_blank" rel="noopener" href="${OFFICIAL_DB+encodeURIComponent(q)}">日本語公式DBで検索</a></div>`
+});

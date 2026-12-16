@@ -17,7 +17,14 @@ function getStats(){
 let parts=[];function validate(s){
  if(s.resolutionError)return s.resolutionError;
  if(!Number.isInteger(s.lv)||s.lv<1||s.lv>100)return'クラフターレベルは1～100で入力してください。';
- if($('cp').value.trim()===''||!$('cp').validity.valid||!Number.isSafeInteger(s.cp))return 'CPは0以上の整数で入力してください。';
+ if(!PortalState.statusField('cp',$('cp').value)||$('cp').value.trim()===''||!$('cp').validity.valid||!Number.isSafeInteger(s.cp))return 'CPは0以上の整数で入力してください。';
+ for(const id of ['craftsmanship','control','durability','difficulty','maxQuality','initialQuality']){
+  const field=$(id);
+  if(id==='initialQuality'&&$('initialQualityToggle').getAttribute('aria-pressed')!=='true')continue;
+  if(field.validity.badInput||field.value!==''&&!PortalState.integer(field.value,Number(field.min)||0)){
+   return field.labels[0].textContent+'は'+(field.min||0)+'以上の整数で入力してください。';
+  }
+ }
  if(!s.craft||!s.control||!s.dur||!s.diff||!s.target)return'全ステータス、耐久、工数、目標品質を入力してください。';
  if(!s.rlvl||!s.pd||!s.pm||!s.qd||!s.qm)return'レシピ計算係数を特定できません。';
  if(s.initial>s.target)return'初期品質は目標品質以下にしてください。';
@@ -68,6 +75,7 @@ function checkSettings(key){
 function invalidateChangedResult(){
  if(activeTask)activeTask.cancel();
  if(displayedSettings)checkSettings(displayedSettings.key);
+ else if($('result').querySelector('.error'))clearMacroOutput();
  invalidateInspection();
 }
 // Paste inspection shares the existing simulator, not the generator's output state.
@@ -139,8 +147,16 @@ function simulateInspectedMacro(actions,s){
 const inspectorFields=['macroInspectionInput','macroInspectionCheck','macroInspectionStatus','macroInspectionIssues','macroInspectionImprovement','macroInspectionDelta','macroInspectionCandidate','macroInspectionCopies'];
 let inspection=null,inspectionSearchRunning=false;
 function invalidateInspection(){
- if(!inspection||!$('macroInspectionInput'))return;
+ if(!$('macroInspectionInput'))return;
+ if(!inspection){
+  if(!$('macroInspectionIssues').hidden){
+   inspectionIssues([]);
+   $('macroInspectionStatus').textContent='入力または設定が変更されました。もう一度点検してください。';
+  }
+  return;
+ }
  if(inspection.key===settingsKey(getStats())&&inspection.text===$('macroInspectionInput').value)return;
+ inspectionIssues([]);
  if(activeTask?.inspect){activeTask.cancel();return}
  inspection=null;
  $('macroInspectionImprovement').hidden=true;$('macroInspectionIssues').hidden=true;
@@ -386,11 +402,11 @@ function renderSkills(){
 function saveSkillSettings(){try{localStorage.setItem(SKILL_STORAGE_KEY,JSON.stringify({enabled:[...enabledSkills],cosmicSteady:!!$('cosmicSteadyToggle')?.checked,cosmicMiracle:!!$('cosmicMiracleToggle')?.checked,cosmicSteadyUses:Math.max(1,Math.min(3,num('cosmicSteadyUses')||1))}))}catch(_){}}
 function restoreSkillSettings(){try{
  const raw=localStorage.getItem(SKILL_STORAGE_KEY);if(!raw)return;
- const d=JSON.parse(raw);
+ const d=PortalState.skills(JSON.parse(raw));
  if(Array.isArray(d.enabled))enabledSkills=new Set(d.enabled.filter(id=>A[id]&&id!=='contentAction2'));
  // v68 single-selection setting is migrated when present.
- if($('cosmicSteadyToggle'))$('cosmicSteadyToggle').checked=!!d.cosmicSteady||d.cosmic==='steady';
- if($('cosmicMiracleToggle'))$('cosmicMiracleToggle').checked=!!d.cosmicMiracle||d.cosmic==='miracle';
+ if($('cosmicSteadyToggle'))$('cosmicSteadyToggle').checked=d.cosmicSteady;
+ if($('cosmicMiracleToggle'))$('cosmicMiracleToggle').checked=d.cosmicMiracle;
  if($('cosmicSteadyUses')&&d.cosmicSteadyUses!=null)$('cosmicSteadyUses').value=String(Math.max(1,Math.min(3,Number(d.cosmicSteadyUses)||1)));
 }catch(_){}}
 function getSelectedCosmicAction(){
@@ -408,8 +424,19 @@ function syncCosmicActionVisibility(){
 }
 function setSkillsByLevel(level){enabledSkills=new Set(Object.entries(A).filter(([id,a])=>id!=='contentAction2'&&a.lv<=level).map(([id])=>id));renderSkills();saveSkillSettings()}
 const STATUS_STORAGE_KEY='ff14CrafterMacroGenerator.playerStatus.v2',STATUS_FIELDS=['craftsmanship','control','cp'];
-function savePlayerStatus(){try{const data={};for(const id of STATUS_FIELDS)data[id]=$(id).value;localStorage.setItem(STATUS_STORAGE_KEY,JSON.stringify(data))}catch(_){}}
-function restorePlayerStatus(){try{const raw=localStorage.getItem(STATUS_STORAGE_KEY);if(!raw)return;const data=JSON.parse(raw);for(const id of STATUS_FIELDS){if(data&&Object.prototype.hasOwnProperty.call(data,id)&&data[id]!==null&&data[id]!==undefined)$(id).value=String(data[id])}}catch(_){}}
+function savePlayerStatus(){
+ try{
+  const data=Object.fromEntries(STATUS_FIELDS.map(id=>[id,$(id).value]));
+  if(PortalState.validStatus(data)&&STATUS_FIELDS.every(id=>!$(id).validity.badInput))
+   localStorage.setItem(STATUS_STORAGE_KEY,JSON.stringify(data));
+ }catch{}
+}
+function restorePlayerStatus(){
+ try{
+  const data=JSON.parse(localStorage.getItem(STATUS_STORAGE_KEY));
+  for(const id of STATUS_FIELDS)if(PortalState.statusField(id,data?.[id]))$(id).value=data[id];
+ }catch{}
+}
 function enableReplaceOnFocus(){for(const input of document.querySelectorAll('input[type=\"number\"]')){input.addEventListener('focus',()=>input.select());input.addEventListener('pointerup',e=>{e.preventDefault();input.select()})}}
 $('run').addEventListener('click',run);
 $('run').addEventListener('pointerleave',()=>{const b=$('run');if(b.classList.contains('success'))resetRun(b)});
@@ -427,7 +454,13 @@ $('clearAllSkills').addEventListener('click',()=>{enabledSkills.clear();renderSk
 $('selectByLevel').addEventListener('click',()=>{setSkillsByLevel(Math.max(1,Math.min(100,num('skillLevelLimit'))));invalidateChangedResult()});
 $('selectCurrentLevel').addEventListener('click',()=>{setSkillsByLevel(Math.max(1,Math.min(100,num('crafterLevel'))));invalidateChangedResult()});
 $('normalSkillList').addEventListener('change',e=>{const c=e.target.closest('[data-skill]');if(!c)return;c.checked?enabledSkills.add(c.dataset.skill):enabledSkills.delete(c.dataset.skill);onSkillSettingChange()});
-for(const id of ['cosmicSteadyToggle','cosmicMiracleToggle','cosmicSteadyUses'])$(id)?.addEventListener('change',onSkillSettingChange);
+for(const [id,other] of [['cosmicSteadyToggle','cosmicMiracleToggle'],['cosmicMiracleToggle','cosmicSteadyToggle']]){
+ $(id).addEventListener('change',()=>{
+  if($(id).checked)$(other).checked=false;
+  onSkillSettingChange();
+ });
+}
+$('cosmicSteadyUses').addEventListener('change',onSkillSettingChange);
 $('recipeLevel').addEventListener('change',syncCosmicActionVisibility);
 restorePlayerStatus();restoreSkillSettings();renderSkills();syncCosmicActionVisibility();enableReplaceOnFocus();
 for(const id of STATUS_FIELDS)$(id).addEventListener('input',savePlayerStatus);

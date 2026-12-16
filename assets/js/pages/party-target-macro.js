@@ -12,6 +12,14 @@
 
   if (!actionRows || !addActionRowButton || !generateButton || !results || !slotInputs.length) return;
 
+  function invalidate(){
+    if(results.childElementCount||message.dataset.generated){
+      results.replaceChildren();
+      message.textContent='設定が変更されました。もう一度生成してください。';
+      delete message.dataset.generated;
+    }
+  }
+  PortalState.watch([actionRows,includeIcon,includeErrorOff,...slotInputs],invalidate);
   let rowId = 0;
 
   const cleanActionName = (value) => String(value || '')
@@ -54,6 +62,7 @@
       <button class="party-action-remove" type="button" aria-label="このアクションを削除">削除</button>
     `;
     row.querySelector('.party-action-remove').addEventListener('click', () => {
+      invalidate();
       if (actionRows.children.length <= 1) {
         row.querySelector('.action-name-input').value = '';
         return;
@@ -111,8 +120,9 @@
       area.style.opacity = '0';
       document.body.appendChild(area);
       area.select();
-      document.execCommand('copy');
-      area.remove();
+      let copied=false;
+      try{copied=document.execCommand('copy')}catch{}finally{area.remove()}
+      if(!copied){button.textContent='コピーできませんでした';return}
     }
     const original = button.textContent;
     button.textContent = 'コピー済み';
@@ -124,6 +134,7 @@
   };
 
   const generate = () => {
+    message.dataset.generated="1";
     const actions = getActions();
     const slots = slotInputs.filter((input) => input.checked).map((input) => input.value);
 
@@ -164,20 +175,21 @@
 
     results.querySelectorAll('[data-copy-slot]').forEach((button) => {
       button.addEventListener('click', () => {
-        const slot = button.getAttribute('data-copy-slot');
-        copyText(buildMacro(actions, slot), button);
+        if(results.contains(button))copyText(button.closest('article').querySelector('code').textContent, button);
       });
     });
 
     message.textContent = `${actions.length}種類のアクションを使ったマクロを${outputSlots.length}個生成しました。`;
   };
 
-  addActionRowButton.addEventListener('click', () => createRow({ target: 'self' }));
+  addActionRowButton.addEventListener('click', () => {invalidate();createRow({ target: 'self' })});
   generateButton.addEventListener('click', generate);
   selectAllButton.addEventListener('click', () => {
+    invalidate();
     slotInputs.forEach((input) => { input.checked = true; });
   });
   clearButton.addEventListener('click', () => {
+    invalidate();
     slotInputs.forEach((input) => { input.checked = false; });
   });
 

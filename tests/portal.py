@@ -188,3 +188,6 @@ with sync_playwright() as w:
  go('battle/wishlist');assert '3件' in p.inner_text('#wishlistCount')
  print('backup OK')
  assert not errors,errors
+ from edits import check_edits
+ check_edits(p,base)
+ assert not errors,errors

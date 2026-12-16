@@ -22,10 +22,16 @@ window.PortalRecipes=(()=>{
     if(!byItem.has(item))byItem.set(item,[]);
     byItem.get(item).push(record);
    }
-   for(const rows of byItem.values()){
-    for(const r of rows)r.variant=rows.some(other=>other.job===r.job&&other.id!==r.id);
+   const duplicateNames=new Set(),names=new Set();
+   for(const item of byItem.keys()){
+    const name=items.get(item)[1];
+    if(names.has(name))duplicateNames.add(name);
+    names.add(name);
    }
-   return {items,byItem,byRecipe,uses};
+   for(const rows of byItem.values()){
+    for(const r of rows)r.variant=duplicateNames.has(items.get(r.item)[1])||rows.some(other=>other.job===r.job&&other.id!==r.id);
+   }
+   return {items,byItem,byRecipe,uses,duplicateNames};
   }).catch(e=>{ready=null;throw e});
  }
  return {jobs,load,conditions};

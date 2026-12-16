@@ -3,14 +3,12 @@
  const status=get('backupStatus'),apply=get('restoreBackup');
  const object=x=>x&&typeof x==='object'&&!Array.isArray(x);
  const number=x=>Number.isFinite(x)&&x>=0;
- const material=x=>object(x)&&typeof x.name==='string'&&number(x.qty)&&number(x.price);
  const list=(x,check)=>Array.isArray(x)&&x.every(check);
- const numeric=x=>typeof x==='string'&&/^\d*$/.test(x)||number(x);
  const validators=new Map([
   ['ff14-portal:dungeon-wishlist:v1',['ほしいアイテム',x=>list(x,r=>object(r)&&/^[a-f0-9]{11}$/.test(r.hash)&&typeof r.name==='string'&&list(r.sources,k=>typeof k==='string'))]],
-  ['ff14CrafterMacroGenerator.playerStatus.v2',['製作ステータス',x=>object(x)&&['craftsmanship','control','cp'].every(k=>numeric(x[k]))]],
+  ['ff14CrafterMacroGenerator.playerStatus.v2',['製作ステータス',PortalState.validStatus]],
   ['ff14CrafterMacroGenerator.skills.v1',['スキル設定',x=>object(x)&&list(x.enabled,k=>typeof k==='string')]],
-  ['profitCalculatorInputs',['利益計算の入力',x=>object(x)&&list(x.materials,material)&&number(x.sell)&&number(x.yield)]],
+  ['profitCalculatorInputs',['利益計算の入力',PortalState.validProfit]],
   ['profitComparisons',['利益の比較',x=>list(x,r=>object(r)&&number(r.sell)&&number(r.target)&&(object(r.buy)||object(r.result)&&Number.isFinite(r.result.profit)))]],
   ['ff14:shopping:v1',['買い物リスト',x=>object(x)&&Number.isSafeInteger(x.recipe)&&number(x.qty)&&typeof x.sig==='string'&&Array.isArray(x.checked)]]
  ]);
@@ -18,14 +16,27 @@
   if(doc?.format!=='ff14-portal/1'||!object(doc.data))throw Error();
   const entries=Object.entries(doc.data);
   if(!entries.length||!entries.every(([k,v])=>validators.has(k)&&validators.get(k)[1](v)))throw Error();
-  return entries;
+  return entries.map(([key,value])=>[key,key==='ff14CrafterMacroGenerator.skills.v1'?PortalState.skills(value):value]);
  }
  function current(){
-  const data={};
-  for(const k of validators.keys()){
-   const str=localStorage.getItem(k);if(str!==null)data[k]=JSON.parse(str);
+  const data={},warnings=[];
+  for(const [key,[name,valid]] of validators){
+   const raw=localStorage.getItem(key);
+   if(raw===null)continue;
+   try{
+    let value=JSON.parse(raw);
+    if(key==='ff14CrafterMacroGenerator.playerStatus.v2'&&object(value)&&!valid(value)){
+     const fields=['craftsmanship','control','cp'];
+     const bad=fields.filter(k=>!PortalState.statusField(k,value[k]));
+     if(bad.length===fields.length)throw Error();
+     for(const k of bad)value[k]='';
+     warnings.push('製作ステータスの不正な値は空欄にしました。');
+    }
+    if(!valid(value))throw Error();
+    data[key]=key==='ff14CrafterMacroGenerator.skills.v1'?PortalState.skills(value):value;
+   }catch{warnings.push(name+'は読み取れないため除外しました。')}
   }
-  return {format:'ff14-portal/1',data};
+  return {doc:{format:'ff14-portal/1',data},warning:warnings.join(' ')};
  }
  function download(doc){
   const url=URL.createObjectURL(new Blob([JSON.stringify(doc,null,2)],{type:'application/json'}));
@@ -34,9 +45,9 @@
  }
  get('saveBackup').onclick=()=>{
   try{
-   const doc=current();
-   if(!Object.keys(doc.data).length){status.textContent='保存済みデータがありません。';return}
-   validate(doc);download(doc);status.textContent='バックアップのダウンロードを開始しました。';
+   const {doc,warning}=current();
+   if(!Object.keys(doc.data).length){status.textContent=warning||'保存済みデータがありません。';return}
+   validate(doc);download(doc);status.textContent='バックアップのダウンロードを開始しました。'+warning;
   }catch{status.textContent='保存データを読み取れません。ブラウザの設定と各ツールの保存内容を確認してください。'}
  };
  let pending=null,rev=0;
