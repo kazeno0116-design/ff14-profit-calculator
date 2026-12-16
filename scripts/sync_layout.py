@@ -35,7 +35,7 @@ for page in root.rglob('*.html'):
     s=re.sub(r'(assets/css/portal.css)(?:\?v=[^"]*)?"', r'\1?v=renewal1"',s)
     s=re.sub(r'(assets/js/pages/(?:battle-dungeons|battle-high-end|battle-normal-raid|gatherer-fishing|gatherer-timed-nodes)\.js)(?:\?v=[^"]*)?"',r'\1?v=renewal1"',s)
     theme_prefix='/ff14-profit-calculator/' if page.name=='404.html' else '../'*page.relative_to(root).as_posix().count('/') or './'
-    theme=f'<link rel="stylesheet" href="{theme_prefix}assets/css/evergreen.css?v=contrast3"/>'
+    theme=f'<link rel="stylesheet" href="{theme_prefix}assets/css/evergreen.css?v=panels4"/>'
     if 'assets/css/evergreen.css' in s:
         s=re.sub(r'<link rel="stylesheet" href="[^"]*assets/css/evergreen[.]css[^"]*"/>',theme,s)
     else:

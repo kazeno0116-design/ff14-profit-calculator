@@ -93,7 +93,15 @@ with sync_playwright() as w:
  assert '× 9' in p.inner_text('.base-material-grid'),p.inner_text('#recipeSearchResult')
  print('local recipes OK')
  assert not errors,errors
- assert p.locator('.shopping-line a').first.evaluate("el=>getComputedStyle(el).color")=='rgb(25, 25, 25)'
+ assert p.locator('.shopping-line a').first.evaluate(r"""el => {
+   const luminance = color => color.match(/\d+/g).slice(0,3).reduce((sum, channel, i) => {
+     const v = Number(channel)/255;
+     return sum + [0.2126,0.7152,0.0722][i]*(v<=0.04045 ? v/12.92 : ((v+0.055)/1.055)**2.4);
+   },0);
+   const style = getComputedStyle(el);
+   const values = [style.color,style.backgroundColor].map(luminance);
+   return (Math.max(...values)+0.05)/(Math.min(...values)+0.05) >= 4.5;
+ }""")
  p.click('.shopping-line input >> nth=0')
  # Keep the saved quantity, expansion depth and checkbox in sync without reloading.
  resume=p.get_by_text('前回の買い物リストを開く',exact=True)
@@ -131,6 +139,10 @@ with sync_playwright() as w:
   p.locator('.portal-hit summary').first.click()
   prism=p.locator('.portal-hit details a').filter(has_text='ミラージュプリズム（')
   prism.first.wait_for()
+  assert p.locator('.portal-hit details a').evaluate_all("""links => links.slice(1).every((el,i) => {
+    const prev = links[i].getBoundingClientRect(), next = el.getBoundingClientRect();
+    return next.top - prev.bottom >= 8 || next.left - prev.right >= 8;
+  })"""), width
   assert prism.all_inner_texts()==['ミラージュプリズム（革細工師）']
   assert prism.first.get_attribute('href').endswith('recipe=30333')
   lookup('統一規格の金属板')
