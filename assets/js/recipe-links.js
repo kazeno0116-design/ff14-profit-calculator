@@ -1,0 +1,113 @@
+(()=>{
+ const db=PortalDB;
+ const {jobs,load}=PortalRecipes;
+ const params=new URLSearchParams(location.search);
+ const el=(tag,text,cls)=>{
+  const node=document.createElement(tag);node.textContent=text;
+  if(cls)node.className=cls;
+  return node;
+ };
+ const link=(text,path,query)=>{
+  const a=el('a',text,'portal-action');a.href=db.href(path,query);return a;
+ };
+ const box=()=>el('section','','portal-box');
+ const button=text=>{const b=el('button',text,'portal-action');b.type='button';return b};
+ function mode(r){
+  if(r.scaling||!r.level||!r.difficulty||!r.quality||!r.durability)return '';
+  if(r.expert)return r.level===100?'100expert':'';
+  if(r.level===100&&r.stars)return '100s'+r.stars;
+  return String(Math.max(50,r.level));
+ }
+ function shopping(container,id,entries){
+  const key='ff14:shopping:v1';
+  const panel=box(),head=el('h3','買い物リスト'),status=el('p','');
+  const sig=JSON.stringify([id,entries]);
+  let saved;
+  try{saved=JSON.parse(localStorage.getItem(key))}catch{}
+  const checked=new Set(saved?.sig===sig&&Array.isArray(saved.checked)?saved.checked:[]);
+  function save(){
+   status.textContent=checked.size+' / '+entries.length+' 種類を用意しました';
+   try{localStorage.setItem(key,JSON.stringify({sig,checked:[...checked],url:location.pathname,name:recipeItemQuery.value,recipe:id,qty:Number(recipeItemQty.value),depth:recipeDepth.value}))}
+   catch{status.textContent+='（保存できませんでした）'}
+  }
+  panel.append(head,status);
+  for(const [iid,name,qty] of entries){
+   const line=el('div','','shopping-line'),label=el('label',''),input=el('input','');
+   input.type='checkbox';input.checked=checked.has(iid);
+   input.onchange=()=>{if(input.checked)checked.add(iid);else checked.delete(iid);save()};
+   label.append(input,el('span',name+' × '+qty));
+   line.append(label,link('入手先','battle/reverse/',{q:name}));panel.append(line);
+  }
+  const reset=button('チェックをすべて外す');
+  reset.onclick=()=>{checked.clear();panel.querySelectorAll('input').forEach(x=>x.checked=false);save()};
+  panel.append(reset);container.append(panel);
+  status.textContent=checked.size+' / '+entries.length+' 種類を用意しました';
+ }
+ window.showRecipeLinks=function(container,r,base,totals){
+  const panel=box();
+  panel.append(el('h3',jobs[r.job]+'・1回で'+r.yieldQty+'個'));
+  panel.append(link('製作利益を計算','crafter/gil/',{recipe:r.id}));
+  if(mode(r))panel.append(link('マクロを生成','crafter/macro/',{recipe:r.id}));
+  else panel.append(el('p','レベル可変または未対応のレシピです。マクロの条件はゲーム内でご確認ください。'));
+  container.prepend(panel);
+  const entries=[...base].map(([iid,x])=>[iid,x.name,x.qty]);
+  for(const [name,n] of Object.entries(totals))entries.push([name,name,n]);
+  shopping(container,r.id,entries);
+ };
+ async function start(){
+  if(document.getElementById('recipeItemQuery')){
+   try{
+    const previous=JSON.parse(localStorage.getItem('ff14:shopping:v1'));
+    if(previous?.recipe){
+     const a=link('前回の買い物リストを開く','crafter/materials/',{recipe:previous.recipe,qty:previous.qty,depth:previous.depth});
+     recipeItemSearch.after(a);
+    }
+   }catch{}
+  }
+  const id=Number(params.get('recipe'));
+  if(!id)return;
+  const target=document.querySelector('#generatorPanel,#recipeSearchResult,#profitResult');
+  if(!target)return;
+  const note=box();target.before(note);
+  note.textContent='製作条件を読み込んでいます…';
+  let changed=false;
+  const mark=e=>{if(e.isTrusted)changed=true};
+  document.addEventListener('input',mark);
+  try{
+   const {items,byRecipe,byItem}=await load(),r=byRecipe.get(id);
+   if(!r)throw Error();
+   const name=items.get(r.item)[1];
+   note.textContent=name+'　'+jobs[r.job]+'　Lv'+r.level+'★'.repeat(r.stars);
+   if(changed){note.append(el('p','入力を開始したため、自動入力を中止しました。'));return}
+   if(target.id==='recipeSearchResult'){
+    recipeItemQuery.value=name;recipeCraft.value=r.job;
+    if(/^[1-9]\d{0,6}$/.test(params.get('qty')))recipeItemQty.value=params.get('qty');
+    if(['2','4','8'].includes(params.get('depth')))recipeDepth.value=params.get('depth');
+    recipeChoice.set(r.item,byItem.get(r.item).filter(x=>x.job===r.job).indexOf(r));
+    await calculate({row_id:r.item,fields:{Name:name}});note.remove();
+   }else if(target.id==='profitResult'){
+    const apply=button('このレシピの素材を入力');
+    note.append(el('p','1回分の直接素材と完成個数を反映し、売価と素材単価を0に戻します。'),apply);
+    apply.onclick=()=>{
+     invalidateProfit();materialRows.replaceChildren();craftYield.value=r.yieldQty;sellPrice.value=0;
+     r.fields.Ingredient.forEach((iid,i)=>addRow({name:items.get(iid)[1],qty:r.fields.AmountIngredient[i],price:0}));
+     saveProfitInputs();apply.remove();note.textContent=name+'　売価と各素材の単価を入力してください。';
+     sellPrice.focus();
+    };
+    document.querySelector('#sellPrice').closest('.article-card').prepend(note);
+   }else{
+    const level=mode(r);
+    if(!level||![...recipeLevel.options].some(x=>x.value===level)){
+     note.append(el('p','このレシピは自動設定の対象外です。ゲーム内の数値を確認してください。'));return;
+    }
+    for(const [key,value] of Object.entries({recipeLevel:level,difficulty:r.difficulty,maxQuality:r.quality,durability:r.durability,initialQuality:0})){
+     const field=document.getElementById(key);field.value=value;
+     field.dispatchEvent(new Event('input'));field.dispatchEvent(new Event('change'));
+    }
+    note.append(el('p','初期品質は0です。HQ素材を使う場合は調整してください。'));
+   }
+  }catch{note.textContent='レシピを読み込めませんでした。条件を手動で入力してください。'}
+  finally{document.removeEventListener('input',mark)}
+ }
+ start();
+})();

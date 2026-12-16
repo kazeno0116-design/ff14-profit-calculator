@@ -93,3 +93,12 @@ with sync_playwright() as w:
  assert '× 9' in p.inner_text('.base-material-grid'),p.inner_text('#recipeSearchResult')
  print('local recipes OK')
  assert not errors,errors
+ p.click('.shopping-line input >> nth=0')
+ p.reload();p.click('text=前回の買い物リストを開く')
+ p.wait_for_selector('.shopping-line input');assert p.locator('.shopping-line input').first.is_checked()
+ p.click('text=製作利益を計算');p.click('text=このレシピの素材を入力')
+ assert p.locator('.pm-qty').first.input_value()=='3'
+ p.goto(base+'crafter/macro/?recipe=1008')
+ p.wait_for_function("document.querySelector('#difficulty').value==='9'")
+ assert p.input_value('#maxQuality')=='80' and p.input_value('#durability')=='40'
+ print('links OK')

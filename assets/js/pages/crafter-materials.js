@@ -178,6 +178,7 @@ async function calculate(c){
   const base=new Map(),steps=[],crystalTotals={};await expandStructured(c.row_id,name,qty,max,base,steps,crystalTotals);
   if(token!==revision)return;
   recipeSearchResult.innerHTML=`<div class="lookup-summary"><strong>${FF14Tools.esc(name)} × ${qty}</strong><span>${steps.length}工程</span></div><h3>製作の流れ</h3><div class="recipe-step-grid">${steps.map(x=>stepCard(x,max)).join('')}</div>${Object.keys(crystalTotals).length?`<h3 class="recipe-section-title">クリスタル合計</h3><div class="crystal-total-row">${Object.entries(crystalTotals).map(([n,q])=>`<span><strong>${FF14Tools.esc(n)}</strong> × ${q}</span>`).join('')}</div>`:''}<h3 class="recipe-section-title">用意する基礎素材</h3><div class="base-material-grid">${[...base.values()].map(({name:n,qty:q})=>`<div class="result-item"><strong>${FF14Tools.esc(n)}</strong><span>× ${q}</span></div>`).join('')}</div>`;
+  showRecipeLinks(recipeSearchResult,rec,base,crystalTotals);
  }catch(e){
    if(token!==revision)return;
    if(e instanceof RootRecipeUnavailable){
