@@ -1,0 +1,82 @@
+"""Run from the repository root. Network requests stay on the local test server."""
+import json, os, threading
+from pathlib import Path
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from urllib.parse import urlparse, unquote
+from playwright.sync_api import sync_playwright
+
+class Handler(SimpleHTTPRequestHandler):
+    def log_message(self,*args): pass
+    def translate_path(self,path):
+        return super().translate_path(path.removeprefix('/ff14-profit-calculator'))
+
+server=ThreadingHTTPServer(('127.0.0.1',0),Handler)
+threading.Thread(target=server.serve_forever,daemon=True).start()
+base=f'http://127.0.0.1:{server.server_port}/ff14-profit-calculator/'
+errors=[]
+with sync_playwright() as w:
+ b=w.chromium.launch(executable_path=os.getenv('CHROME'))
+ p=b.new_page()
+ p.set_default_timeout(12000)
+ p.context.route('**/*',lambda r:r.continue_() if r.request.url.startswith(base) else r.abort())
+ p.on('pageerror', lambda e:errors.append(str(e)))
+ p.on('response',lambda r:errors.append(r.url) if r.status>=400 else None)
+ def go(f):p.goto(base+f+'/')
+ for width in [320,375,1440]:
+  p.set_viewport_size({'width':width,'height':840})
+  for path in sorted(Path('.').rglob('*.html')):
+   p.goto(base+str(path).removesuffix('index.html'))
+   p.wait_for_timeout(50)
+   assert p.evaluate('document.documentElement.scrollWidth<=innerWidth'),(path,width)
+   for link in p.evaluate('[...document.links].map(x=>x.href)'):
+    if link.startswith(base):
+     dest=unquote(urlparse(link[len(base):]).path)
+     assert Path(dest or '.').exists(),(path,link)
+   if p.locator('.sidebar').count():
+    assert p.locator('.sidebar .portal-wishlist-nav').count()==1,path
+  print('layout',width,flush=True)
+ go('crafter/gil')
+ for s,v in [('#sellPrice','1000'),('.pm-price','100'),('#targetProfit','10000')]:p.locator(s).first.fill(v)
+ p.click('#calcProfit');assert '850' in p.inner_text('#profitResult')
+ p.fill('#sellPrice','100');assert not p.query_selector('#addComparison')
+ p.click('#calcProfit');assert '利益が出ません' in p.inner_text('#profitResult')
+ p.fill('#craftYield','1.5');p.click('#calcProfit');assert '整数' in p.inner_text('#profitResult')
+ p.fill('#craftYield','2');p.fill('#craftSeconds','0');p.click('#calcProfit');p.click('#addComparison');assert '1位' not in p.inner_text('#profitComparisons')
+ p.click('#addMaterial');assert not p.query_selector('#addComparison')
+ p.click('#calcProfit');p.locator('#materialRows .icon-remove').first.click();assert not p.query_selector('#addComparison')
+ print('profit OK')
+ for f,selector in [('high-end',''),('normal-raid','.raid-series-card'),('alliance-raid','.alliance-card'),('dungeons','')]:
+  go('battle/'+f)
+  names=p.evaluate("""s=>{let names=[];function read(){names.push(...[...document.querySelectorAll('.battle-reward-toggle')].map(x=>x.dataset.battleReward))}if(s)document.querySelectorAll(s).forEach(x=>{x.click();read()});else if(window.DUNGEON_DATA)return Object.values(DUNGEON_DATA).flatMap(x=>x.items.map(y=>y[1]));else read();return names}""",selector)
+  data=json.load(open('assets/data/'+('dungeon-drops' if f=='dungeons' else 'battle-duty-rewards')+'.json'))
+  assert names and set(names)<=set(data)
+  p.goto(base+'battle/'+f+'/?wishlistDuty='+names[0]+'#wishlist-source')
+  p.locator('.wishlist-star').first.click();p.wait_for_timeout(150);print('width',p.evaluate('document.documentElement.scrollWidth'))
+ go('battle/wishlist');print(p.inner_text('#wishlistCount'));p.locator('.wishlist-check input').first.click();print(p.inner_text("#wishlistCount"),p.inner_text("#wishlistFeedback"));p.reload();p.wait_for_timeout(500);print(p.inner_text('#wishlistCount'))
+ assert p.inner_text('#wishlistAcquiredCount')=='1件'
+ go('crafter/macro');p.click('#macroSkillsTab');print(p.is_visible('#skillsPanel'));p.click('#macroGeneratorTab');p.select_option('#recipeLevel','50')
+ for s,v in zip(['craftsmanship','control','cp','durability','difficulty','maxQuality'],[5778,5514,0,80,100,1000]):p.fill('#'+s,str(v))
+ p.fill("#initialQuality","1000");p.click("#run");p.wait_for_timeout(350);print(p.inner_text("body")[-380:])
+ p.wait_for_function("document.querySelector('#result').textContent.includes('作業')")
+ p.fill('#difficulty','9000')
+ assert '再生成' in p.inner_text('#result')
+ p.click('#macroInspector summary')
+ p.fill('#macroInspectionInput','/ac "作業" <wait.1>\n/ac "作業" <wait.3>')
+ p.click('#macroInspectionCheck')
+ assert 'waitが不足' in p.inner_text('body')
+ for width in [320,375,1440]:
+  p.set_viewport_size({'width':width,'height':840})
+  p.goto(base);cards=p.locator('.site-update-item')
+  print(width,cards.count(),[c.is_visible() for c in cards.all()])
+  assert cards.count()==3 and all(x.is_visible() for x in cards.all())
+  go('battle/reverse')
+  for name,needle in [('古ぼけた地図S5','44349'),('†グラディウス','旧FF14引継ぎ'),('ウェザードツールベルト','現在の通常入手先'),('アコライトローブ','サスタシャ')]:
+   p.fill('#dropItemName',name);p.click('#dropSearch')
+   p.wait_for_selector('.acquisition-item');assert needle in p.inner_text('#dropResult'),p.inner_text('#dropResult')
+   assert p.evaluate('document.documentElement.scrollWidth')<=width
+  detail=p.locator('.item-detail-link').first.get_attribute('href')
+  p.click('#dropResult a[href*="dungeons"]');p.wait_for_selector('.wishlist-star');assert 'サスタシャ' in p.inner_text('#dungeonDetail')
+  p.goto(base+'battle/item/?id=3035');p.wait_for_selector('.item-detail-head');assert 'アコライトローブ' in p.inner_text('#itemDetail')
+  assert p.evaluate('document.documentElement.scrollWidth')<=width
+  print(width,detail,'OK')
+ assert not errors,errors
