@@ -93,6 +93,7 @@ with sync_playwright() as w:
  assert '× 9' in p.inner_text('.base-material-grid'),p.inner_text('#recipeSearchResult')
  print('local recipes OK')
  assert not errors,errors
+ assert p.locator('.shopping-line a').first.evaluate("el=>getComputedStyle(el).color")=='rgb(25, 25, 25)'
  p.click('.shopping-line input >> nth=0')
  p.reload();p.click('text=前回の買い物リストを開く')
  p.wait_for_selector('.shopping-line input');assert p.locator('.shopping-line input').first.is_checked()
@@ -106,6 +107,7 @@ with sync_playwright() as w:
  for term,label in [('サスタシャ','天然要害'),('メープル材','木工師で製作'),('海島綿','採集場所・時間'),('マルムケルプ','魚・釣り場'),('マクロ','ページ・ガイド')]:
   p.fill('#portalQuery',term);p.press('#portalQuery','Enter')
   p.wait_for_function('t=>document.querySelector("#portalMatches").innerText.includes(t)',arg=label)
+  if term=='メープル材':assert p.locator('.portal-hit strong').first.inner_text()==term
   assert p.evaluate('document.documentElement.scrollWidth<=innerWidth')
  print('global OK')
  assert not errors,errors
@@ -120,4 +122,20 @@ with sync_playwright() as w:
  p.click('#macroInspectionCheck');p.wait_for_function('!document.querySelector("#macroInspectionCheck").disabled')
  assert 'できませんでした' not in p.inner_text('#macroInspectionStatus'),p.inner_text('#macroInspectionStatus')
  print('worker OK',p.inner_text('#macroInspectionStatus')[:110])
+ assert not errors,errors
+ go('other')
+ with p.expect_download() as event:p.click('#saveBackup')
+ doc=json.loads(event.value.path().read_text())
+ assert doc['format']=='ff14-portal/1'
+ p.click('#backup summary')
+ p.set_input_files('#readBackup',{'name':'bad.json','mimeType':'application/json','buffer':b'{}'})
+ p.wait_for_function("document.querySelector('#backupStatus').textContent.includes('復元できません')")
+ assert p.is_disabled('#restoreBackup')
+ p.evaluate("localStorage.removeItem('ff14-portal:dungeon-wishlist:v1')")
+ p.set_input_files('#readBackup',{'name':'good.json','mimeType':'application/json','buffer':json.dumps(doc).encode()})
+ p.once('dialog',lambda d:d.accept())
+ p.click('#restoreBackup')
+ assert '復元しました' in p.inner_text('#backupStatus')
+ go('battle/wishlist');assert '3件' in p.inner_text('#wishlistCount')
+ print('backup OK')
  assert not errors,errors

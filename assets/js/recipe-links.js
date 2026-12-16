@@ -27,7 +27,7 @@
   const checked=new Set(saved?.sig===sig&&Array.isArray(saved.checked)?saved.checked:[]);
   function save(){
    status.textContent=checked.size+' / '+entries.length+' 種類を用意しました';
-   try{localStorage.setItem(key,JSON.stringify({sig,checked:[...checked],url:location.pathname,name:recipeItemQuery.value,recipe:id,qty:Number(recipeItemQty.value),depth:recipeDepth.value}))}
+   try{localStorage.setItem(key,JSON.stringify({sig,checked:[...checked],url:location.pathname,name:recipeItemQuery.value,recipe:id,qty:Number(recipeItemQty.value),depth:recipeDepth.value,choices:[...recipeChoice]}))}
    catch{status.textContent+='（保存できませんでした）'}
   }
   panel.append(head,status);
@@ -59,7 +59,7 @@
    try{
     const previous=JSON.parse(localStorage.getItem('ff14:shopping:v1'));
     if(previous?.recipe){
-     const a=link('前回の買い物リストを開く','crafter/materials/',{recipe:previous.recipe,qty:previous.qty,depth:previous.depth});
+     const a=link('前回の買い物リストを開く','crafter/materials/',{recipe:previous.recipe,qty:previous.qty,depth:previous.depth,resume:1});
      recipeItemSearch.after(a);
     }
    }catch{}
@@ -83,6 +83,14 @@
     recipeItemQuery.value=name;recipeCraft.value=r.job;
     if(/^[1-9]\d{0,6}$/.test(params.get('qty')))recipeItemQty.value=params.get('qty');
     if(['2','4','8'].includes(params.get('depth')))recipeDepth.value=params.get('depth');
+    if(params.get('resume')==='1'){
+     try{
+      const previous=JSON.parse(localStorage.getItem('ff14:shopping:v1'));
+      if(previous?.recipe===id&&Array.isArray(previous.choices)){
+       for(const pair of previous.choices)if(Array.isArray(pair)&&pair.length===2&&pair.every(Number.isSafeInteger))recipeChoice.set(...pair);
+      }
+     }catch{}
+    }
     recipeChoice.set(r.item,byItem.get(r.item).filter(x=>x.job===r.job).indexOf(r));
     await calculate({row_id:r.item,fields:{Name:name}});note.remove();
    }else if(target.id==='profitResult'){

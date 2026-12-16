@@ -17,3 +17,28 @@ a.portal-action,button.portal-action{display:inline-flex;align-items:center;just
 .portal-hit summary{cursor:pointer;padding:10px 0}
 .timed-node-card:focus{outline:3px solid #777;outline-offset:3px}
 .portal-action[hidden]{display:none!important}
+#backup input{display:block;max-width:100%;padding:12px 0;color:#191919}
+#backup summary{cursor:pointer;padding-block:14px;font-weight:700}
+#backup button:disabled{opacity:.45;cursor:not-allowed}
+@media(max-width:640px){
+ .portal-box{padding:14px;border-radius:12px}
+ #portalSearch .portal-query-line{display:grid;grid-template-columns:1fr 1fr}
+ #portalQuery{grid-column:1/-1;width:100%}
+ .portal-query-line button.portal-action{margin:0}
+ #portalMatches a.portal-action,.shopping-line a.portal-action{font-size:14px}
+ #portalMatches a.portal-action{white-space:normal;text-align:left}
+ .shopping-line label{padding:7px 0}
+ .shopping-line a.portal-action{margin-right:0;flex:none}
+ .wishlist-star,.lookup-page-btn,.wishlist-action{min-height:44px;min-width:44px}
+ #recipeSearchResult .portal-action,#backup button{white-space:normal}
+ #portalMatches summary,#backup summary{min-height:44px}
+ .tool-field input:not([type=checkbox]),.tool-field select,.profit-material-row input,#macroGeneratorInline input[type=number]{font-size:16px!important}
+ #backup{scroll-margin-top:72px}
+}
+body.section-dark-ui main.main .portal-box,
+body.section-dark-ui main.main .portal-box :is(h2,h3,p,label,span,summary,strong),
+body.section-dark-ui main.main .portal-box a.portal-action:not(:hover):not(:focus-visible),
+body.section-dark-ui main.main a.portal-action:not(:hover):not(:focus-visible){color:#191919!important}
+body.section-dark-ui main.main a.portal-action:is(:hover,:focus-visible){color:#fff!important;background:#191919}
+#portalSearch{box-sizing:border-box;max-width:100%}
+#portalQuery{box-sizing:border-box}

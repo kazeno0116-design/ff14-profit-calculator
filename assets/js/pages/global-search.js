@@ -36,7 +36,7 @@
   if(craft){
    const {items,byItem,uses}=craft;
    const hits=[];
-   for(const [id,name] of items){
+   for(const [id,name] of items.values()){
     const key=normalize(name);
     if(key.includes(q))hits.push([id,name,key===q?0:key.startsWith(q)?1:2]);
    }

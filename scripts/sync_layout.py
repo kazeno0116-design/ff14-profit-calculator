@@ -32,12 +32,14 @@ for page in root.rglob('*.html'):
     s=re.sub('<aside class="sidebar".*?</aside>',sidebar(page.relative_to(root).as_posix()),s,flags=re.S)
     s=re.sub('<div class="site-rights".*?</div></div>',(parts/'footer.part').read_text(),s,flags=re.S)
     s=s.replace('assets/js/portal.js"', 'assets/js/portal.js?v=renewal1"')
+    s=re.sub(r'(assets/css/portal.css)(?:\?v=[^"]*)?"', r'\1?v=renewal1"',s)
+    s=re.sub(r'(assets/js/pages/(?:crafter-gil|battle-reverse|battle-dungeons|battle-high-end|battle-normal-raid|gatherer-fishing|gatherer-timed-nodes)\.js)(?:\?v=[^"]*)?"',r'\1?v=renewal1"',s)
     page.write_text(s)
 (root/'assets/css/portal.css').write_text(''.join(p.read_text() for p in sorted(parts.glob('*.css'))))
 
 # Regenerate searchable destinations from published titles and guide headings.
 import json, html
-pages=[]
+pages=[['other/index.html#backup','保存データの引き継ぎ','バックアップ 復元 機種変更']]
 for page in sorted(root.rglob('*.html')):
     source=page.read_text()
     path=page.relative_to(root).as_posix()
@@ -48,3 +50,4 @@ for page in sorted(root.rglob('*.html')):
         terms=[html.unescape(re.sub('<[^>]+>','',s)).strip() for s in re.findall(r'<(?:h[23]|summary)\b[^>]*>(.*?)</(?:h[23]|summary)>',source,re.S)]
     pages.append([path,title,' '.join(terms)])
 (root/'assets/data/pages.json').write_text(json.dumps(pages,ensure_ascii=False,indent=1)+'\n')
+(root/'assets/css/portal-search.css').write_text((parts/'06-portal.css').read_text())

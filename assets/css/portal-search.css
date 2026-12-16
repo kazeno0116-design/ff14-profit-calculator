@@ -1,0 +1,44 @@
+.portal-box{background:#fff;color:#191919;padding:clamp(12px,2vw,22px);border:1px solid #d3d3d3;border-radius:16px;margin-block:14px;min-width:0;overflow-wrap:anywhere;text-align:left}
+.portal-box :is(h2,h3,p,label,span){color:#191919!important}
+.portal-box p{font-size:.9rem;line-height:1.7;margin:8px 0}
+a.portal-action,button.portal-action{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:9px 14px;border-radius:10px;border:1px solid #aaa;background:#fff;color:#171717!important;font:inherit;font-weight:650;font-size:.88rem;margin:4px 6px 4px 0;text-decoration:none;cursor:pointer;transition:background .18s,color .18s;max-width:100%}
+.portal-action:is(:hover,:focus-visible){background:#191919;color:white!important}
+.shopping-line{display:flex;align-items:center;justify-content:space-between;gap:8px;border-bottom:1px solid #eee}
+.shopping-line label{display:flex;align-items:center;gap:10px;min-height:48px;cursor:pointer;flex:1}
+.shopping-line input[type=checkbox]{width:21px;height:21px;accent-color:#222;flex:none}
+.shopping-line input:checked+span{text-decoration:line-through;opacity:.6}
+#portalSearch{position:relative;z-index:1}
+#portalSearch label{font-weight:700;font-size:1rem}
+.portal-query-line{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:6px}
+#portalQuery{flex:1 1 220px;min-width:0;border:1px solid #888;border-radius:10px;padding:10px;background:#fff;color:#171717;font:inherit;font-size:16px;min-height:46px}
+#portalMatches h3{margin:1rem 0 .4rem;font-size:1rem}
+.portal-hit{border-top:1px solid #ddd;padding:10px 0;color:#191919}
+.portal-hit strong{display:block;color:#171717!important}
+.portal-hit summary{cursor:pointer;padding:10px 0}
+.timed-node-card:focus{outline:3px solid #777;outline-offset:3px}
+.portal-action[hidden]{display:none!important}
+#backup input{display:block;max-width:100%;padding:12px 0;color:#191919}
+#backup summary{cursor:pointer;padding-block:14px;font-weight:700}
+#backup button:disabled{opacity:.45;cursor:not-allowed}
+@media(max-width:640px){
+ .portal-box{padding:14px;border-radius:12px}
+ #portalSearch .portal-query-line{display:grid;grid-template-columns:1fr 1fr}
+ #portalQuery{grid-column:1/-1;width:100%}
+ .portal-query-line button.portal-action{margin:0}
+ #portalMatches a.portal-action,.shopping-line a.portal-action{font-size:14px}
+ #portalMatches a.portal-action{white-space:normal;text-align:left}
+ .shopping-line label{padding:7px 0}
+ .shopping-line a.portal-action{margin-right:0;flex:none}
+ .wishlist-star,.lookup-page-btn,.wishlist-action{min-height:44px;min-width:44px}
+ #recipeSearchResult .portal-action,#backup button{white-space:normal}
+ #portalMatches summary,#backup summary{min-height:44px}
+ .tool-field input:not([type=checkbox]),.tool-field select,.profit-material-row input,#macroGeneratorInline input[type=number]{font-size:16px!important}
+ #backup{scroll-margin-top:72px}
+}
+body.section-dark-ui main.main .portal-box,
+body.section-dark-ui main.main .portal-box :is(h2,h3,p,label,span,summary,strong),
+body.section-dark-ui main.main .portal-box a.portal-action:not(:hover):not(:focus-visible),
+body.section-dark-ui main.main a.portal-action:not(:hover):not(:focus-visible){color:#191919!important}
+body.section-dark-ui main.main a.portal-action:is(:hover,:focus-visible){color:#fff!important;background:#191919}
+#portalSearch{box-sizing:border-box;max-width:100%}
+#portalQuery{box-sizing:border-box}
