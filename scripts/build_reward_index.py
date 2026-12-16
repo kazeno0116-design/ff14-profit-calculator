@@ -1,6 +1,5 @@
 """Build direct links to the portal's reward lists from stable item IDs."""
 import json
-import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -11,10 +10,6 @@ def read(name):
 
 def data(name):
     return json.loads(read('assets/data/' + name + '.json'))
-
-def assignment(path, variable):
-    source = read(path).split('const ' + variable + '=', 1)[1]
-    return json.JSONDecoder().raw_decode(source)[0]
 
 def build():
     items = {row[0]: row for row in data('item-index')}
@@ -31,10 +26,11 @@ def build():
             if name in routes:
                 raise ValueError('入手先の重複 ' + name)
             routes[name] = kind
-    normal = assignment('assets/js/pages/battle-normal-raid.js', 'raidData')
-    alliance = assignment('battle/alliance-raid/index.html', 'ALLIANCE_SERIES')
-    high = read('assets/js/pages/battle-high-end.js').splitlines()[0].split('=', 1)[1].rstrip(';')
-    high = json.loads(re.sub(r'([,{])(extreme|savage|ultimate):', r'\1"\2":', high))
+    catalog = json.JSONDecoder().raw_decode(read('assets/data/dungeons.js').split('=',1)[1])[0]
+    normal, alliance, high = catalog['normal'], catalog['alliance'], catalog['high']
+    for node in catalog['nodes']:
+        if node['itemId'] not in items:
+            raise ValueError(node)
     register('normal-raid', (name for group in normal.values() for name in group['items']))
     register('alliance-raid', (name for group in alliance.values() for name in group))
     register('high-end', (name for tier in high.values() for group in tier.values() for name in group))
@@ -42,7 +38,7 @@ def build():
     if set(routes) != set(raids):
         raise ValueError(set(routes) ^ set(raids))
     dungeons = data('dungeon-drops')
-    groups = json.loads(read('assets/data/dungeons.js').split('=', 1)[1].strip().rstrip(';'))
+    groups = catalog['dungeons']
     register('dungeons', (row[1] for group in groups.values() for row in group['items']))
     rewards = {**dungeons, **raids}
     if set(routes) != set(rewards):

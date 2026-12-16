@@ -31,5 +31,6 @@ for page in root.rglob('*.html'):
     if '<aside class="sidebar"' not in s:continue
     s=re.sub('<aside class="sidebar".*?</aside>',sidebar(page.relative_to(root).as_posix()),s,flags=re.S)
     s=re.sub('<div class="site-rights".*?</div></div>',(parts/'footer.part').read_text(),s,flags=re.S)
+    s=s.replace('assets/js/portal.js"', 'assets/js/portal.js?v=renewal1"')
     page.write_text(s)
 (root/'assets/css/portal.css').write_text(''.join(p.read_text() for p in sorted(parts.glob('*.css'))))

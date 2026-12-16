@@ -1,3 +1,24 @@
+// One request per dataset and page. Failed requests may be retried.
+window.PortalDB=(()=>{
+ const root=new URL('../../',document.currentScript.src),cache=new Map();
+ function load(dataset){
+  if(!cache.has(dataset)){
+   cache.set(dataset,fetch(new URL('assets/data/'+dataset+'.json',root),{signal:AbortSignal.timeout?.(18000)})
+    .then(r=>{if(!r.ok)throw Error('データを読み込めませんでした。');return r.json()})
+    .catch(e=>{cache.delete(dataset);throw e}));
+  }
+  return cache.get(dataset);
+ }
+ const normalize=s=>String(s??'').normalize('NFKC').toLowerCase().trim();
+ const href=(path,params={})=>{
+  const u=new URL(path,root);
+  for(const [key,value] of Object.entries(params))u.searchParams.set(key,value);
+  return u.href;
+ };
+ let ids;
+ async function items(){return ids??=new Map((await load('item-index')).map(row=>[row[0],row]))}
+ return {load,normalize,href,items};
+})();
 /* V163: real page navigations start at the top. Same-document tabs/accordions are untouched.
    Cross-page hash links keep their intentional section target (e.g. glossary term links). */
 if ("scrollRestoration" in history) history.scrollRestoration="manual";
@@ -7,32 +28,6 @@ window.addEventListener("pageshow",()=>{
 
 document.addEventListener("focusin",e=>{const t=e.target;if(t.matches("input[type=number],input[type=text],textarea")) requestAnimationFrame(()=>t.select?.());});
 
-(() => {
-  const script=document.currentScript;
-  if(!script?.src)return;
-  const wishlist=new URL("../../battle/wishlist/",script.src);
-  document.addEventListener("DOMContentLoaded",()=>{
-    const nav=document.querySelector(".sidebar .nav");
-    if(!nav||nav.querySelector(".portal-wishlist-nav"))return;
-    const link=document.createElement("a");
-    link.className="portal-wishlist-nav";
-    link.href=wishlist.href;
-    const icon=document.createElement("span");
-    icon.className="nav-icon";
-    icon.setAttribute("aria-hidden","true");
-    icon.textContent="☆";
-    const label=document.createElement("span");
-    label.textContent="ほしいアイテムリスト";
-    link.append(icon,label);
-    if(location.pathname===wishlist.pathname||location.pathname===wishlist.pathname+"index.html"){
-      link.classList.add("active","is-selected");
-      link.setAttribute("aria-current","page");
-    }
-    const tools=[...nav.querySelectorAll("a[href]")].find(item=>/\/tools\/(?:index\.html)?$/.test(item.pathname));
-    if(tools)tools.after(link);
-    else nav.append(link);
-  });
-})();
 document.addEventListener("DOMContentLoaded",()=>{
   /* V176: turn the existing hierarchy text into an accessible breadcrumb.
      Parent levels use the already-defined sidebar destinations, so installed
