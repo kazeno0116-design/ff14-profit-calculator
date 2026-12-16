@@ -1,0 +1,1127 @@
+/* ===== V122 Monochrome UI + Beginner Guide ===== */
+:root{--v122-black:#0b0b0b;--v122-ink:#151515;--v122-gray:#666666;--v122-line:#d7d7d7;--v122-soft:#f2f2f2;--v122-white:#ffffff}
+body{background:#f1f1f1;color:var(--v122-ink)}
+.sidebar{background:#0b0b0b!important;color:#ffffff!important}.sidebar .nav a{color:#d9d9d9!important}.sidebar .nav a:hover,.sidebar .nav a.active{background:#ffffff!important;color:#111111!important}.sidebar .nav-label,.sidebar-note{color:#888888!important}.brand{border-color:#2b2b2b!important}
+.main{background:#f4f4f4}.hero,.article-card,.panel,.goal-card,.feature-box,.quick-guide,.official-link-card{border-color:var(--v122-line)!important;box-shadow:none!important}.eyebrow,.article-kicker,.goal-label,.quick-label{color:#5d5d5d!important}.tool-btn.primary,.tool-btn{background:#111111!important;color:#ffffff!important}.panel-link,.nav-choice a,.goal-card.linked-card::after{color:#111111!important}
+.v122-page-hero{min-height:380px;background:#111111 center/cover no-repeat;display:flex;align-items:flex-end;border:1px solid #111111;margin-bottom:24px;position:relative;overflow:hidden}.v122-page-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.12),rgba(0,0,0,.02))}.v122-page-hero-copy{position:relative;z-index:1;padding:48px;color:#ffffff;max-width:800px}.v122-page-hero-copy .eyebrow{color:#d6d6d6!important;letter-spacing:.14em}.v122-page-hero h1{font-family:Georgia,"Yu Mincho",serif;font-size:clamp(2.2rem,4vw,4rem);margin:.2em 0 .25em;color:#ffffff}.v122-page-hero p{font-size:1rem;line-height:1.9;color:#e7e7e7;max-width:720px}
+.v122-intro{background:#ffffff}.v122-toc-panel{background:#0d0d0d;padding:30px;border:1px solid #000000}.v122-panel-title{text-align:center;color:#ffffff;margin-bottom:20px}.v122-panel-title small{font-size:.67rem;letter-spacing:.18em;color:#aaaaaa}.v122-panel-title h2{margin:5px 0 0;font-family:Georgia,"Yu Mincho",serif;font-size:1.7rem}.v122-toc-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px}.v122-toc-item{display:grid;grid-template-columns:52px 1fr 20px;gap:10px;align-items:center;min-height:78px;background:#ffffff;color:#111111;text-decoration:none;border:1px solid #d8d8d8;padding:11px 16px;transition:.15s}.v122-toc-item:hover{transform:translateY(-1px);border-color:#888888}.v122-toc-thumb{width:42px;height:42px;border-radius:50%;background:#111111;display:grid;place-items:center;overflow:hidden}.v122-toc-thumb img{width:30px;height:30px;object-fit:contain}.v122-toc-item strong{display:block;font-size:.95rem}.v122-toc-item small{display:block;margin-top:4px;color:#747474;line-height:1.4}.v122-arrow{font-size:1.5rem;color:#777777}
+.v122-guide-section{margin-top:24px}.v122-panel-title-dark{color:#111111}.v122-panel-title-dark small{color:#777777}.v122-guide-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.v122-guide-card{background:#ffffff;border:1px solid var(--v122-line);color:#111111;text-decoration:none;overflow:hidden;display:flex;flex-direction:column;min-height:300px}.v122-guide-image{height:142px;background:#e7e7e7;overflow:hidden}.v122-guide-image img{width:100%;height:100%;object-fit:cover;filter:saturate(.72) contrast(1.02)}.v122-guide-card-copy{padding:17px;display:flex;flex-direction:column;flex:1}.v122-guide-card-copy strong{font-size:.98rem}.v122-guide-card-copy span{font-size:.78rem;line-height:1.6;color:#686868;margin-top:7px}.v122-guide-card-copy em{margin-top:auto;padding-top:14px;font-style:normal;font-size:.74rem;font-weight:800}.v122-guide-card:hover{border-color:#888888}
+.v122-content-section{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,.75fr);gap:28px;align-items:center}.v122-content-section.v122-section-reverse .v122-content-copy{order:2}.v122-content-section.v122-section-reverse .v122-content-media{order:1}.v122-content-section.v122-text-only{grid-template-columns:1fr}.v122-content-media{min-height:260px;background:#111111;overflow:hidden;border:1px solid #cccccc}.v122-content-media img{width:100%;height:100%;max-height:420px;min-height:260px;object-fit:cover;display:block;filter:saturate(.85)}.v122-content-copy h2{font-family:Georgia,"Yu Mincho",serif;font-size:1.55rem}.v122-content-copy h3{margin-top:1.5em}.v122-content-copy code{background:#efefef;border:1px solid #dddddd;padding:2px 6px;border-radius:4px}.v122-note{margin-top:18px;border-left:4px solid #111111;background:#f0f0f0;padding:16px 18px}.v122-note strong{display:block;margin-bottom:4px}.v122-note p{margin:0}.v122-inline-link,.v122-term-link{color:#111111;text-decoration:underline;text-underline-offset:3px;font-weight:800}.v122-definition-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:15px 0}.v122-definition-grid>div{border:1px solid #dddddd;background:#fafafa;padding:14px}.v122-definition-grid b{display:block;margin-bottom:5px}.v122-definition-grid span{display:block;color:#666666;line-height:1.6;font-size:.9rem}.v122-definition-wide{grid-template-columns:repeat(3,minmax(0,1fr))}
+.v122-quest-grid{display:grid;gap:12px;margin-top:18px}.v122-quest-type{display:grid;grid-template-columns:72px 1fr;gap:16px;align-items:start;border:1px solid #dddddd;background:#fafafa;padding:16px}.v122-quest-type img{width:64px;height:64px;object-fit:contain}.v122-plain-quest-icon{width:64px;height:64px;background:#111111;color:#ffffff;display:grid;place-items:center;font-size:2rem;border-radius:10px}.v122-quest-type h3{margin:0 0 7px}.v122-quest-type p{margin:.25em 0}.v122-tip-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.v122-tip-list>div{display:grid;grid-template-columns:24px 1fr;gap:8px;border-bottom:1px solid #dddddd;padding:11px 0}.v122-tip-list p{margin:0}.v122-faq details{border-top:1px solid #d6d6d6;padding:0}.v122-faq details:last-child{border-bottom:1px solid #d6d6d6}.v122-faq summary{cursor:pointer;padding:18px 4px;font-weight:800}.v122-faq details>div{padding:0 4px 18px}.v122-faq details p{margin:.5em 0 0}
+.term-row[id]{scroll-margin-top:24px}.term-row:target{outline:2px solid #111111;background:#f3f3f3}
+@media(max-width:1000px){.v122-guide-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.v122-content-section,.v122-content-section.v122-section-reverse{grid-template-columns:1fr}.v122-content-section.v122-section-reverse .v122-content-copy,.v122-content-section.v122-section-reverse .v122-content-media{order:initial}.v122-definition-wide{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.v122-page-hero{min-height:310px}.v122-page-hero-copy{padding:28px 22px}.v122-toc-panel{padding:18px 12px}.v122-toc-grid,.v122-guide-grid,.v122-definition-grid,.v122-definition-wide,.v122-tip-list{grid-template-columns:1fr}.v122-guide-card{min-height:0}.v122-content-media img{min-height:220px}.v122-quest-type{grid-template-columns:58px 1fr}.v122-quest-type img,.v122-plain-quest-icon{width:52px;height:52px}}
+
+
+/* v123 beginner/category UI refinement */
+.v122-toc-item{grid-template-columns:minmax(0,1fr) 20px;gap:12px;min-height:76px}
+.v122-toc-item strong{white-space:nowrap;word-break:keep-all;overflow-wrap:normal}
+.v122-toc-thumb{display:none!important}
+.v122-guide-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:13px}
+.v122-guide-card{min-height:330px}
+.v122-guide-image{height:170px;background:#151515;display:flex;align-items:center;justify-content:center;padding:8px}
+.v122-guide-image img{width:100%;height:100%;object-fit:contain!important;filter:saturate(.82) contrast(1.02)}
+.v122-guide-card[href="start.html"] .v122-guide-image img,
+.v122-guide-card[href="quest-content.html"] .v122-guide-image img,
+.v122-guide-card[href="jobs.html"] .v122-guide-image img,
+.v122-guide-card[href="inventory.html"] .v122-guide-image img,
+.v122-guide-card[href="ui.html"] .v122-guide-image img{
+ width:auto!important;height:auto!important;max-width:78px!important;max-height:78px!important;object-fit:contain!important;filter:none!important;
+}
+.v122-guide-card-copy strong{word-break:keep-all;overflow-wrap:normal;line-height:1.45}
+.v123-category-hero{min-height:300px!important;background-size:cover!important;background-position:center!important;color:#fff!important;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;position:relative;overflow:hidden}
+.v123-category-hero .eyebrow,.v123-category-hero h1,.v123-category-hero p{position:relative;z-index:1;color:#fff!important}
+.v123-category-hero .eyebrow{color:#d5d5d5!important}
+.v123-category-hero p{max-width:760px;color:#ededed!important}
+/* Dark-on-dark readability fixes */
+.news-panel,.recent-tools-panel,.tools-panel{color:#111}
+.news-panel .panel-head,.recent-tools-panel .panel-head,.tools-panel .panel-head{color:#111}
+.news-panel .panel-title,.recent-tools-panel .panel-title,.tools-panel .panel-title{color:#111!important}
+.panel-link{color:#111!important;background:#fff!important;border-color:#bbb!important}
+/* if a panel is explicitly dark, force light text */
+.panel[style*="background:#0"],.panel[style*="background: #0"],.panel.dark,.dark-panel{color:#fff!important}
+.panel[style*="background:#0"] *, .panel[style*="background: #0"] *, .panel.dark *, .dark-panel *{color:inherit}
+@media(max-width:1200px){.v122-guide-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:1000px){.v122-guide-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.v122-guide-grid{grid-template-columns:1fr}.v122-toc-item strong{white-space:normal}.v123-category-hero{min-height:260px!important}}
+
+
+/* ===== V124: restored classic sidebar behavior + mild charcoal ===== */
+:root{--v124-sidebar:#1c1c1c;--v124-sidebar-top:#242424;--v124-sidebar-bottom:#181818}
+.layout{transition:grid-template-columns .28s ease!important}
+.sidebar{
+  position:sticky!important;top:0!important;height:100vh!important;min-width:0!important;
+  padding:18px 18px 28px!important;overflow-y:auto!important;overflow-x:hidden!important;
+  overscroll-behavior:contain;scrollbar-width:thin;z-index:20!important;
+  background:linear-gradient(180deg,var(--v124-sidebar-top),var(--v124-sidebar-bottom))!important;
+  border-right:1px solid rgba(255,255,255,.08)!important;
+  box-shadow:20px 0 55px rgba(0,0,0,.24),inset -1px 0 0 rgba(255,255,255,.025)!important;
+  transition:transform .28s ease,opacity .22s ease!important;
+}
+.sidebar::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.32;background:linear-gradient(135deg,rgba(255,255,255,.022) 25%,transparent 25%) 0 0/30px 30px,linear-gradient(315deg,rgba(255,255,255,.014) 25%,transparent 25%) 0 0/30px 30px,radial-gradient(circle at 85% 8%,rgba(255,255,255,.04),transparent 30%)}
+.sidebar>*{position:relative;z-index:1}
+.sidebar .brand{padding:0 10px 24px 0!important;border-bottom:1px solid rgba(255,255,255,.11)!important}
+.sidebar .brand strong{color:#f4f4f4!important}.sidebar .brand span{color:#aaa!important}
+.sidebar .nav-label,.sidebar-note{color:#9a9a9a!important}
+.sidebar .nav a{color:#dedede!important}
+.sidebar .nav a:hover,.sidebar .nav a.active,.sidebar .nav a.is-selected{background:rgba(255,255,255,.075)!important;color:#fff!important;transform:translateX(2px)!important;box-shadow:none!important}
+.sidebar::-webkit-scrollbar{width:7px}.sidebar::-webkit-scrollbar-track{background:transparent}.sidebar::-webkit-scrollbar-thumb{background:#505050;border-radius:999px}
+
+.portal-brand-toggle,.portal-reopen-sidebar{
+  appearance:none;padding:0;margin:0;box-sizing:border-box;width:46px;height:46px;display:grid;place-items:center;
+  border:1px solid #555;background:linear-gradient(145deg,rgba(255,255,255,.07),rgba(255,255,255,.025)),#222;
+  box-shadow:0 0 20px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.04);cursor:pointer;position:relative;
+}
+.portal-brand-toggle{margin:0 0 28px 0}
+.portal-brand-toggle::before,.portal-brand-toggle::after,.portal-reopen-sidebar::before,.portal-reopen-sidebar::after{content:"";position:absolute;transform:rotate(45deg);transform-origin:center}
+.portal-brand-toggle::before,.portal-reopen-sidebar::before{width:20px;height:20px;border:1px solid #c8c8c8;background:rgba(255,255,255,.025)}
+.portal-brand-toggle::after,.portal-reopen-sidebar::after{width:7px;height:7px;background:#f2f2f2;box-shadow:0 0 14px rgba(255,255,255,.35)}
+.portal-reopen-sidebar{display:none;position:fixed;left:18px;top:18px;z-index:2400}
+.portal-brand-toggle:hover,.portal-reopen-sidebar:hover{border-color:#777;box-shadow:0 0 24px rgba(255,255,255,.07),inset 0 1px 0 rgba(255,255,255,.05)}
+body.portal-sidebar-collapsed .layout{grid-template-columns:0 minmax(0,1fr)!important}
+body.portal-sidebar-collapsed .sidebar{transform:translateX(-100%)!important;opacity:0!important;pointer-events:none!important}
+body.portal-sidebar-collapsed .portal-reopen-sidebar{display:grid!important}
+body.portal-sidebar-collapsed .main{padding-left:clamp(76px,5vw,92px)!important}
+.portal-desktop-sidebar-toggle,.sidebar-mobile-close{display:none!important}
+
+/* V124 beginner cards: use available width for 6/7 columns; never upscale small icons past native size */
+.v122-guide-grid{grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:11px!important}
+.v122-guide-card{min-height:342px!important}
+.v122-guide-image{height:190px!important;padding:6px!important;background:#181818!important}
+.v122-guide-image img{width:100%!important;height:100%!important;object-fit:contain!important}
+.v122-guide-card[href="start.html"] .v122-guide-image img{width:auto!important;height:auto!important;max-width:155px!important;max-height:180px!important;filter:none!important}
+.v122-guide-card[href="quest-content.html"] .v122-guide-image img{width:auto!important;height:auto!important;max-width:180px!important;max-height:165px!important;filter:none!important}
+.v122-guide-card[href="jobs.html"] .v122-guide-image img{width:auto!important;height:auto!important;max-width:76px!important;max-height:76px!important;filter:none!important}
+.v122-guide-card[href="inventory.html"] .v122-guide-image img,.v122-guide-card[href="ui.html"] .v122-guide-image img{width:auto!important;height:auto!important;max-width:114px!important;max-height:111px!important;filter:none!important}
+@media(min-width:1800px){.v122-guide-grid{grid-template-columns:repeat(7,minmax(0,1fr))!important}}
+@media(max-width:1350px){.v122-guide-grid{grid-template-columns:repeat(5,minmax(0,1fr))!important}}
+@media(max-width:1120px){.v122-guide-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important}}
+@media(max-width:900px){
+  .layout{display:block!important}.main{padding:24px 16px 45px!important}
+  .sidebar{position:fixed!important;left:0!important;top:0!important;width:min(84vw,310px)!important;height:100dvh!important;transform:translateX(-105%)!important;opacity:1!important;pointer-events:auto!important;z-index:1002!important;box-shadow:20px 0 55px rgba(0,0,0,.35)!important}
+  body.mobile-nav-open .sidebar{transform:translateX(0)!important}
+  .portal-brand-toggle{display:grid!important}.portal-reopen-sidebar{display:none!important}
+  .mobile-menu-toggle{display:grid!important}
+  .v122-guide-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+@media(max-width:600px){.v122-guide-grid{grid-template-columns:1fr!important}}
+
+
+/* V125: restore legacy sidebar nav hover / selected / click effects only */
+.sidebar .nav a{
+  position:relative;
+  border:1px solid transparent;
+  overflow:hidden;
+}
+.sidebar .nav a::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(90deg,rgba(226,198,125,.12),rgba(121,216,255,.05));
+  transform:translateX(-102%);
+  transition:transform .22s ease;
+  pointer-events:none;
+}
+.sidebar .nav a:hover::before,
+.sidebar .nav a.active::before{
+  transform:translateX(0);
+}
+.sidebar .nav a:hover,
+.sidebar .nav a.active{
+  color:#fff!important;
+  background:transparent!important;
+  border-color:rgba(226,198,125,.24)!important;
+  box-shadow:inset 3px 0 0 #e2c67d!important;
+  transform:none!important;
+}
+.sidebar .nav a.is-selected{
+  color:#fff!important;
+  border-color:rgba(121,216,255,.34)!important;
+  background:linear-gradient(90deg,rgba(121,216,255,.14),rgba(156,140,255,.07))!important;
+  box-shadow:
+    inset 3px 0 0 #79d8ff,
+    inset 0 0 28px rgba(121,216,255,.06),
+    0 0 20px rgba(121,216,255,.08)!important;
+  transform:none!important;
+}
+.sidebar .nav a.is-selected .nav-icon{
+  color:#fff!important;
+  text-shadow:
+    0 0 8px rgba(255,255,255,.9),
+    0 0 18px rgba(121,216,255,.85)!important;
+  transform:scale(1.08);
+}
+.sidebar .nav a:active{
+  transform:translateX(3px) scale(.985)!important;
+  border-color:rgba(255,255,255,.28)!important;
+  box-shadow:
+    inset 5px 0 0 #e2c67d,
+    inset 0 0 30px rgba(226,198,125,.1)!important;
+}
+.sidebar .nav-ripple{
+  position:absolute;
+  width:12px;
+  height:12px;
+  border-radius:50%;
+  pointer-events:none;
+  background:radial-gradient(circle,
+    rgba(255,255,255,.95) 0 8%,
+    rgba(121,216,255,.7) 10% 32%,
+    rgba(156,140,255,.28) 33% 56%,
+    transparent 58%);
+  transform:translate(-50%,-50%) scale(0);
+  animation:navRippleLegacy .62s ease-out forwards;
+  mix-blend-mode:screen;
+  z-index:3;
+}
+.sidebar .nav a.click-flash::after{
+  content:"";
+  position:absolute;
+  top:0;
+  bottom:0;
+  width:48%;
+  left:-55%;
+  pointer-events:none;
+  z-index:2;
+  background:linear-gradient(90deg,
+    transparent,
+    rgba(255,255,255,.34),
+    rgba(121,216,255,.22),
+    transparent);
+  transform:skewX(-18deg);
+  animation:navSweepLegacy .52s ease-out forwards;
+}
+@keyframes navRippleLegacy{
+  0%{opacity:.95;transform:translate(-50%,-50%) scale(.2)}
+  100%{opacity:0;transform:translate(-50%,-50%) scale(14)}
+}
+@keyframes navSweepLegacy{
+  from{left:-55%;opacity:0}
+  25%{opacity:1}
+  to{left:120%;opacity:0}
+}
+.sidebar .nav a > span{
+  position:relative;
+  z-index:1;
+}
+
+
+/* V128 requested beginner TOC charcoal alignment */
+.v122-toc-panel{
+  background:linear-gradient(160deg,#2b2b2b 0%,#222 100%)!important;
+  border-color:#3d3d3d!important;
+}
+
+/* ===== V129: unify non-home sidebar interaction to the home-page effect ===== */
+.sidebar .nav a{
+  position:relative;
+  border:1px solid transparent;
+  overflow:hidden;
+}
+.sidebar .nav a::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(90deg,rgba(226,198,125,.12),rgba(121,216,255,.05));
+  transform:translateX(-102%);
+  transition:transform .22s ease;
+  pointer-events:none;
+}
+.sidebar .nav a:hover::before,
+.sidebar .nav a.active::before{
+  transform:translateX(0);
+}
+.sidebar .nav a:hover,
+.sidebar .nav a.active{
+  color:#fff!important;
+  background:transparent!important;
+  border-color:rgba(226,198,125,.24)!important;
+  box-shadow:inset 3px 0 0 #e2c67d!important;
+  transform:none!important;
+}
+.sidebar .nav a.is-selected{
+  color:#fff!important;
+  border-color:rgba(121,216,255,.34)!important;
+  background:linear-gradient(90deg,rgba(121,216,255,.14),rgba(156,140,255,.07))!important;
+  box-shadow:inset 3px 0 0 #79d8ff,inset 0 0 28px rgba(121,216,255,.06),0 0 20px rgba(121,216,255,.08)!important;
+  transform:none!important;
+}
+.sidebar .nav a.is-selected .nav-icon{
+  color:#fff!important;
+  text-shadow:0 0 8px rgba(255,255,255,.9),0 0 18px rgba(121,216,255,.85)!important;
+  transform:scale(1.08);
+}
+.sidebar .nav a:active{
+  transform:translateX(3px) scale(.985)!important;
+  border-color:rgba(255,255,255,.28)!important;
+  box-shadow:inset 5px 0 0 #e2c67d,inset 0 0 30px rgba(226,198,125,.1)!important;
+}
+.sidebar .nav-ripple{
+  position:absolute;
+  width:10px;
+  height:10px;
+  border-radius:50%;
+  background:rgba(255,255,255,.22);
+  transform:translate(-50%,-50%) scale(0);
+  animation:v129-home-nav-ripple .65s ease-out forwards;
+  pointer-events:none;
+  mix-blend-mode:normal;
+  z-index:auto;
+}
+.sidebar .nav a.click-flash::after{content:none!important;display:none!important}
+@keyframes v129-home-nav-ripple{
+  to{transform:translate(-50%,-50%) scale(18);opacity:0}
+}
+
+/* ===== V129: common soft interaction feedback outside the sidebar ===== */
+.main a[href],
+.main button:not(:disabled),
+.main [role="button"]{
+  transition:filter .18s ease,opacity .18s ease,box-shadow .18s ease,border-color .18s ease,transform .18s ease;
+}
+.main a[href]:not(.v122-home-beginner):not(.v122-guide-card):not(.v122-toc-item):hover,
+.main button:not(:disabled):hover,
+.main [role="button"]:hover{
+  filter:brightness(1.07) drop-shadow(0 0 7px rgba(255,255,255,.28));
+}
+.main a[href]:active,
+.main button:not(:disabled):active,
+.main [role="button"]:active{
+  filter:brightness(1.09) drop-shadow(0 0 5px rgba(255,255,255,.22));
+  opacity:.92;
+  transition-duration:.07s;
+}
+
+/* ===== V130: match non-home sidebar item shape to the square home sidebar ===== */
+.sidebar .nav a{
+  border-radius:0!important;
+}
+
+/* v136 beginner content: NPC quest marks + mobile overflow hardening */
+.v122-quest-type img.v136-npc-quest-mark{width:92px;height:92px;max-width:none;justify-self:center}.v122-quest-type.v136-quest-type-mark{grid-template-columns:104px minmax(0,1fr);align-items:center}.v122-content-copy,.v122-content-copy>*{min-width:0;max-width:100%}
+@media(max-width:700px){.v122-content-section,.v122-content-copy,.article-card{min-width:0;max-width:100%}.v122-content-copy h2,.v122-content-copy h3,.article-card h2,.article-card h3{word-break:normal!important;overflow-wrap:anywhere!important;text-wrap:pretty!important;white-space:normal!important}.v122-content-copy p,.v122-content-copy li,.v122-content-copy a,.v122-definition-grid span,.v122-quest-type p{overflow-wrap:anywhere;word-break:normal;max-width:100%}.v122-content-copy h2{font-size:clamp(1.18rem,6vw,1.38rem);line-height:1.4}.v122-quest-type.v136-quest-type-mark{grid-template-columns:76px minmax(0,1fr);gap:12px}.v122-quest-type img.v136-npc-quest-mark{width:72px;height:72px}}
+@media(max-width:390px){.article-card{padding-left:14px!important;padding-right:14px!important}.v122-content-copy h2{font-size:1.2rem}}
+
+/* V140: アイテム検索で同名別IDを識別する補助情報 */
+.item-result-meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}
+.item-result-meta-chip{display:inline-flex;align-items:center;min-height:24px;padding:3px 8px;border:1px solid rgba(255,255,255,.14);border-radius:999px;background:rgba(255,255,255,.055);color:#cfcfcf;font-size:.72rem;line-height:1.3}
+@media(max-width:520px){.item-result-meta{gap:5px}.item-result-meta-chip{font-size:.68rem;padding:3px 7px}}
+
+
+/* v148 candidate — beginner detail readability/layout only */
+body.v148-beginner-detail .content{max-width:1120px;width:100%;margin-inline:auto}
+body.v148-beginner-detail .article-card p,
+body.v148-beginner-detail .article-card li,
+body.v148-beginner-detail .v122-content-copy p,
+body.v148-beginner-detail .v122-content-copy li{color:#333!important}
+body.v148-beginner-detail .v122-definition-grid span,
+body.v148-beginner-detail .v122-guide-card-copy span{color:#454545!important}
+body.v148-beginner-detail .article-card.v122-text-only,
+body.v148-beginner-detail .article-card:not(.v122-content-section){width:min(100%,980px);margin-inline:auto}
+body.v148-beginner-detail .v122-content-section{grid-template-columns:minmax(0,1fr) minmax(300px,420px)}
+body.v148-beginner-detail .v122-content-section.v122-text-only{grid-template-columns:1fr}
+
+/* Quest marks: same visual box, size and vertical alignment */
+.v122-quest-type.v148-quest-type{grid-template-columns:100px minmax(0,1fr)!important;align-items:center!important;gap:16px}
+.v122-quest-type.v148-quest-type img.v148-quest-icon{width:88px!important;height:88px!important;max-width:88px!important;max-height:88px!important;object-fit:contain!important;justify-self:center!important;align-self:center!important;filter:none!important}
+
+/* Start-page compact accordions */
+.v148-info-accordion{background:#fff;border:1px solid #d6d6d6;margin:0;padding:0}
+.v148-info-accordion>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:19px 22px;font-family:Georgia,"Yu Mincho",serif;font-weight:800;font-size:1.18rem;color:#191919}
+.v148-info-accordion>summary::-webkit-details-marker{display:none}
+.v148-accordion-mark{font-family:system-ui,sans-serif;font-size:1.25rem;color:#555;line-height:1}
+.v148-info-accordion[open] .v148-accordion-mark{font-size:0}
+.v148-info-accordion[open] .v148-accordion-mark::after{content:"−";font-size:1.25rem}
+.v148-accordion-body{border-top:1px solid #e1e1e1;padding:22px;display:grid;grid-template-columns:1fr;gap:24px;align-items:center}
+.v148-accordion-body.has-media{grid-template-columns:minmax(0,1fr) minmax(280px,400px)}
+.v148-accordion-body.v148-reverse .v122-content-copy{order:2}
+.v148-accordion-body.v148-reverse .v122-content-media{order:1}
+.v148-accordion-body p,.v148-accordion-body li{color:#333!important;line-height:1.85}
+
+@media(max-width:1000px){
+ body.v148-beginner-detail .v122-content-section{grid-template-columns:1fr}
+ .v148-accordion-body.has-media{grid-template-columns:1fr}
+ .v148-accordion-body.v148-reverse .v122-content-copy,.v148-accordion-body.v148-reverse .v122-content-media{order:initial}
+}
+@media(max-width:700px){
+ .v122-quest-type.v148-quest-type{grid-template-columns:76px minmax(0,1fr)!important;gap:12px}
+ .v122-quest-type.v148-quest-type img.v148-quest-icon{width:68px!important;height:68px!important;max-width:68px!important;max-height:68px!important}
+ .v148-info-accordion>summary{padding:16px 16px;font-size:1.05rem}
+ .v148-accordion-body{padding:16px}
+}
+
+
+/* V148 candidate r2 — beginner readability and information hierarchy */
+body.v148-beginner-detail .content{max-width:1180px!important}
+body.v148-beginner-detail .v122-content-copy p,
+body.v148-beginner-detail .v122-content-copy li,
+body.v148-beginner-detail .v122-definition-grid span{font-size:1rem;line-height:1.9;color:#2b2b2b!important}
+body.v148-beginner-detail .v122-content-copy h2{font-size:1.48rem;line-height:1.45;margin-bottom:12px}
+body.v148-beginner-detail .v122-content-copy h3{font-size:1.12rem;line-height:1.5;margin-top:18px}
+
+/* short cards use available width instead of leaving a large empty right side */
+.v148-card-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:stretch}
+.v148-card-grid>.article-card{width:100%!important;margin:0!important;height:100%}
+.v148-card-grid>.article-card .v122-content-copy{height:100%}
+
+/* start page accordions */
+.v148-info-accordion>summary{font-size:1.28rem!important;padding:21px 24px!important}
+.v148-accordion-body{padding:26px!important}
+.v148-accordion-body p,.v148-accordion-body li{font-size:1.02rem!important;line-height:1.95!important}
+.v148-quest-type{min-height:128px}
+.v148-quest-type p{font-size:.98rem!important;line-height:1.75!important}
+
+/* aetheryte + home point in one accordion; preserve whole image */
+.v148-aetheryte-stack{display:grid;gap:26px}
+.v148-aetheryte-block,.v148-homepoint-block{display:grid;grid-template-columns:minmax(0,1fr) minmax(340px,470px);gap:28px;align-items:center}
+.v148-aetheryte-media{display:flex;justify-content:center;align-items:center;min-height:520px;background:#171717;overflow:hidden}
+.v148-aetheryte-media img{display:block;width:100%;height:520px;object-fit:contain!important;object-position:center!important;background:#171717}
+.v148-homepoint-block{border-top:1px solid #ddd;padding-top:24px}
+.v148-homepoint-block .v122-content-media img{width:100%;height:auto;max-height:430px;object-fit:contain;background:#171717}
+
+/* enriched class/job sampler */
+.v148-job-sampler{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:16px 0}
+.v148-job-sampler>div{border:1px solid #ddd;background:#f7f7f7;padding:13px 14px;display:grid;gap:4px}
+.v148-job-sampler b{color:#191919}
+.v148-job-sampler span{color:#3f3f3f;line-height:1.65}
+
+@media(max-width:900px){
+ .v148-aetheryte-block,.v148-homepoint-block{grid-template-columns:1fr}
+ .v148-aetheryte-media{min-height:440px}
+ .v148-aetheryte-media img{height:440px}
+}
+@media(max-width:700px){
+ .v148-card-grid,.v148-job-sampler{grid-template-columns:1fr}
+ .v148-info-accordion>summary{font-size:1.12rem!important;padding:17px 16px!important}
+ .v148-accordion-body{padding:18px!important}
+ .v148-aetheryte-media{min-height:360px}
+ .v148-aetheryte-media img{height:360px}
+ body.v148-beginner-detail .v122-content-copy p,
+ body.v148-beginner-detail .v122-content-copy li{font-size:.98rem}
+}
+
+/* V148 candidate r4 — beginner detail alignment, typography and responsive polish */
+body.v148-beginner-detail .content > .article-card,
+body.v148-beginner-detail .content > .v148-info-accordion,
+body.v148-beginner-detail .content > .v148-card-grid{
+  width:min(100%,1080px)!important;
+  margin-left:auto!important;
+  margin-right:auto!important;
+}
+body.v148-beginner-detail .content > .article-card + .article-card,
+body.v148-beginner-detail .content > .v148-info-accordion + .article-card,
+body.v148-beginner-detail .content > .article-card + .v148-info-accordion,
+body.v148-beginner-detail .content > .v148-card-grid + .article-card,
+body.v148-beginner-detail .content > .article-card + .v148-card-grid,
+body.v148-beginner-detail .content > .v148-info-accordion + .v148-info-accordion{
+  margin-top:16px!important;
+}
+body.v148-beginner-detail .v148-card-grid{
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  align-items:stretch;
+}
+body.v148-beginner-detail .v148-card-grid > .article-card{
+  width:100%!important;
+  max-width:none!important;
+  margin:0!important;
+}
+body.v148-beginner-detail .v122-content-copy h1,
+body.v148-beginner-detail .v122-content-copy h2,
+body.v148-beginner-detail .v122-content-copy h3,
+body.v148-beginner-detail .article-card h1,
+body.v148-beginner-detail .article-card h2,
+body.v148-beginner-detail .article-card h3,
+body.v148-beginner-detail .v148-info-accordion summary{
+  overflow-wrap:normal!important;
+  word-break:normal!important;
+  line-break:strict;
+  text-wrap:balance;
+}
+body.v148-beginner-detail .v122-content-copy p,
+body.v148-beginner-detail .v122-content-copy li,
+body.v148-beginner-detail .v122-definition-grid span,
+body.v148-beginner-detail .v122-faq summary,
+body.v148-beginner-detail .v122-faq p{
+  overflow-wrap:break-word!important;
+  word-break:normal!important;
+  line-break:strict;
+}
+.v148-ui-latin{font-family:"Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,system-ui,sans-serif;letter-spacing:.01em}
+.v148-contain-media{display:flex;align-items:center;justify-content:center;min-height:560px;background:#171717}
+.v148-contain-media img{width:100%!important;height:560px!important;max-height:none!important;min-height:0!important;object-fit:contain!important;object-position:center!important;background:#171717;filter:none!important}
+
+@media(max-width:1000px){
+  body.v148-beginner-detail .content > .article-card,
+  body.v148-beginner-detail .content > .v148-info-accordion,
+  body.v148-beginner-detail .content > .v148-card-grid{width:100%!important}
+  .v148-contain-media{min-height:0}
+  .v148-contain-media img{height:auto!important;max-height:760px!important}
+}
+@media(max-width:760px){
+  body.v148-beginner-detail .v148-card-grid{grid-template-columns:1fr!important}
+  body.v148-beginner-detail .content > .article-card,
+  body.v148-beginner-detail .content > .v148-info-accordion,
+  body.v148-beginner-detail .content > .v148-card-grid{max-width:100%!important}
+  body.v148-beginner-detail .v122-content-copy h2{font-size:clamp(1.2rem,5.4vw,1.42rem)!important;line-height:1.45!important}
+  body.v148-beginner-detail .v122-content-copy h3{font-size:clamp(1.03rem,4.7vw,1.16rem)!important;line-height:1.5!important}
+  body.v148-beginner-detail .v122-content-copy p,
+  body.v148-beginner-detail .v122-content-copy li,
+  body.v148-beginner-detail .v122-definition-grid span,
+  body.v148-beginner-detail .v122-faq p{font-size:.98rem!important;line-height:1.82!important}
+  .v148-contain-media img{width:100%!important;height:auto!important;max-height:none!important;object-fit:contain!important}
+}
+
+/* V148 candidate: beginner glossary links and detailed glossary rows */
+.beginner-glossary-block{margin:22px 0 28px;padding-top:4px}
+.beginner-glossary-block h3{margin:6px 0 8px;font-size:1.12rem}
+.beginner-term-list{margin-top:14px}
+.term-row-detailed{align-items:start}
+.term-row-detailed span b{display:block;color:#2f2f2f;font-size:.88rem;line-height:1.6;margin-bottom:4px}
+.term-row-detailed span small{display:block;color:#5e5e5e;font-size:.82rem;line-height:1.75}
+.v122-term-link{font-weight:800;color:inherit;text-decoration:none;border-bottom:1px dotted #787878;text-underline-offset:3px}
+.v122-term-link:hover{border-bottom-style:solid;color:#111111}
+@media(max-width:760px){.term-row-detailed span b{font-size:.9rem}.term-row-detailed span small{font-size:.85rem;line-height:1.7}.v122-term-link{overflow-wrap:anywhere}}
+
+/* ===== V150 candidate: category directory cards aligned with Home tools ===== */
+body.category-index .goal-card{
+  background:#242424!important;
+  color:#f2f2f2!important;
+  border:2px solid rgba(255,255,255,.52)!important;
+  box-shadow:none!important;
+  position:relative;
+  overflow:hidden;
+  transition:transform .18s ease,border-color .18s ease,background-color .18s ease,box-shadow .18s ease,filter .18s ease!important;
+}
+body.category-index .goal-card::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  opacity:.18;
+  background:
+    linear-gradient(135deg,rgba(255,255,255,.022) 25%,transparent 25%) 0 0/30px 30px,
+    linear-gradient(315deg,rgba(255,255,255,.014) 25%,transparent 25%) 0 0/30px 30px;
+}
+body.category-index .goal-card>*{
+  position:relative;
+  z-index:1;
+}
+body.category-index .goal-card:hover{
+  background:#2b2b2b!important;
+  border-color:rgba(255,255,255,.86)!important;
+  transform:translateY(-3px)!important;
+  box-shadow:0 8px 22px rgba(0,0,0,.16)!important;
+  filter:none!important;
+}
+body.category-index .goal-card .goal-label{
+  color:#b8b8b8!important;
+}
+body.category-index .goal-card h3{
+  color:#ffffff!important;
+  word-break:normal;
+  overflow-wrap:anywhere;
+  white-space:normal;
+}
+body.category-index .goal-card p{
+  color:#c6c6c6!important;
+}
+body.category-index .goal-kind{
+  background:#eeeeee!important;
+  color:#202020!important;
+  border-color:#eeeeee!important;
+  font-weight:900;
+  box-shadow:none!important;
+}
+body.category-index .goal-kind-guide{
+  background:#d8d8d8!important;
+  border-color:#d8d8d8!important;
+  color:#202020!important;
+}
+body.category-index .goal-kind-tool{
+  background:#f2f2f2!important;
+  border-color:#f2f2f2!important;
+  color:#181818!important;
+}
+@media(max-width:760px){
+  body.category-index .goal-card{
+    border-width:2px!important;
+  }
+  body.category-index .goal-card:hover{
+    transform:none!important;
+  }
+}
+
+/* ===== V151 candidate: unified charcoal surfaces for non-beginner content ===== */
+body.section-dark-ui .article-card,
+body.section-dark-ui .toolbox,
+body.section-dark-ui .quick-guide,
+body.section-dark-ui .expansion-panel,
+body.section-dark-ui .raid-series-card,
+body.section-dark-ui .alliance-card,
+body.section-dark-ui .highend-row,
+body.section-dark-ui .special-card,
+body.section-dark-ui .official-link-card,
+body.section-dark-ui .utility-command-card,
+body.section-dark-ui .fish-info,
+body.section-dark-ui .fish-direct-item,
+body.section-dark-ui .item-detail-card,
+body.section-dark-ui .dungeon-detail,
+body.section-dark-ui .drop-item,
+body.section-dark-ui .recipe-candidate,
+body.section-dark-ui .content-intro-band,
+body.section-dark-ui .timed-expansion,
+body.section-dark-ui .tool-result{
+  background:#242424!important;
+  border-color:rgba(255,255,255,.52)!important;
+  color:#f2f2f2!important;
+  box-shadow:none!important;
+}
+body.section-dark-ui .article-card:hover,
+body.section-dark-ui .quick-guide:hover,
+body.section-dark-ui .raid-series-card:hover,
+body.section-dark-ui .alliance-card:hover,
+body.section-dark-ui .special-card:hover,
+body.section-dark-ui .official-link-card:hover,
+body.section-dark-ui .utility-command-card:hover,
+body.section-dark-ui .fish-direct-item:hover,
+body.section-dark-ui .recipe-candidate:hover{
+  border-color:rgba(255,255,255,.86)!important;
+}
+body.section-dark-ui .article-card h2,
+body.section-dark-ui .article-card h3,
+body.section-dark-ui .article-card strong,
+body.section-dark-ui .toolbox h2,
+body.section-dark-ui .toolbox h3,
+body.section-dark-ui .quick-guide h3,
+body.section-dark-ui .raid-series-card strong,
+body.section-dark-ui .alliance-card strong,
+body.section-dark-ui .highend-row strong,
+body.section-dark-ui .special-card h3,
+body.section-dark-ui .official-link-card strong,
+body.section-dark-ui .utility-command-card h3,
+body.section-dark-ui .fish-info strong,
+body.section-dark-ui .fish-direct-item h3,
+body.section-dark-ui .dungeon-detail h3,
+body.section-dark-ui .content-intro-band h2,
+body.section-dark-ui .timed-expansion-title strong,
+body.section-dark-ui .timed-expansion-summary strong,
+body.section-dark-ui .tool-result h3{
+  color:#ffffff!important;
+}
+body.section-dark-ui .article-card p,
+body.section-dark-ui .article-card li,
+body.section-dark-ui .toolbox>p,
+body.section-dark-ui .quick-guide p,
+body.section-dark-ui .quick-guide li,
+body.section-dark-ui .raid-series-card span,
+body.section-dark-ui .raid-series-card p,
+body.section-dark-ui .highend-row span,
+body.section-dark-ui .special-card p,
+body.section-dark-ui .official-link-card span,
+body.section-dark-ui .utility-command-card p,
+body.section-dark-ui .fish-info small,
+body.section-dark-ui .fish-direct-item p,
+body.section-dark-ui .dungeon-detail p,
+body.section-dark-ui .content-intro-band p,
+body.section-dark-ui .tool-result p,
+body.section-dark-ui .tool-note,
+body.section-dark-ui .term-row span,
+body.section-dark-ui .term-row small{
+  color:#c6c6c6!important;
+}
+body.section-dark-ui .article-kicker,
+body.section-dark-ui .quick-label,
+body.section-dark-ui .raid-series-card small,
+body.section-dark-ui .special-card small,
+body.section-dark-ui .official-link-card b,
+body.section-dark-ui .fish-direct-head a,
+body.section-dark-ui .dungeon-quest,
+body.section-dark-ui .timed-expansion-title small,
+body.section-dark-ui .timed-expansion-open,
+body.section-dark-ui .timed-expansion-summary{
+  color:#b8b8b8!important;
+}
+body.section-dark-ui .expansion-toggle,
+body.section-dark-ui .timed-expansion>summary{
+  background:#242424!important;
+  color:#f2f2f2!important;
+}
+body.section-dark-ui .expansion-toggle:hover,
+body.section-dark-ui .timed-expansion>summary:hover{
+  background:#2b2b2b!important;
+}
+body.section-dark-ui .expansion-toggle span{color:#b8b8b8!important}
+body.section-dark-ui .dungeon-list,
+body.section-dark-ui .timed-expansion-body{border-top-color:#454545!important}
+body.section-dark-ui .dungeon-row{border-bottom-color:#3c3c3c!important}
+body.section-dark-ui .dungeon-name-btn{color:#f0f0f0!important}
+body.section-dark-ui .dungeon-name-btn:hover{color:#ffffff!important}
+body.section-dark-ui .dungeon-level{background:#eeeeee!important;color:#202020!important}
+body.section-dark-ui .dungeon-reward-box{background:#ffffff!important;border-color:#d5d5d5!important;color:#1f1f1f!important}
+body.section-dark-ui .dungeon-reward-box h3{color:#111111!important}
+body.section-dark-ui .dungeon-reward-box small{color:#5f5f5f!important}
+body.section-dark-ui .dungeon-reward-link{color:#242424!important;border-bottom-color:#dddddd!important}
+body.section-dark-ui .dungeon-reward-link:hover{color:#000000!important}
+body.section-dark-ui .timed-control-panel{
+  padding:16px;border:2px solid rgba(255,255,255,.52);border-radius:14px;background:#242424;
+}
+body.section-dark-ui .timed-control-panel strong,
+body.section-dark-ui .timed-control-panel label{color:#f2f2f2!important}
+body.section-dark-ui .timed-control-panel small,
+body.section-dark-ui .timed-control-panel span{color:#c6c6c6}
+body.section-dark-ui .tool-field label,
+body.section-dark-ui .tool-field>span,
+body.section-dark-ui .tool-form label,
+body.section-dark-ui .tool-form legend{color:#e9e9e9!important}
+body.section-dark-ui input:not([type="checkbox"]):not([type="radio"]),
+body.section-dark-ui select,
+body.section-dark-ui textarea{background:#ffffff;color:#1f1f1f;border-color:#bcbcbc}
+body.section-dark-ui input::placeholder,
+body.section-dark-ui textarea::placeholder{color:#777777}
+body.section-dark-ui .utility-command-line{background:#2d2d2d!important;border-color:#4b4b4b!important;color:#e8e8e8!important}
+body.section-dark-ui .utility-command-line code{color:#f2f2f2!important}
+body.section-dark-ui .term-row{border-bottom-color:#454545!important}
+body.section-dark-ui .term-row strong,
+body.section-dark-ui .term-row b{color:#ffffff!important}
+body.section-dark-ui .article-card a:not(.tool-btn),
+body.section-dark-ui .toolbox a:not(.tool-btn),
+body.section-dark-ui .special-card a,
+body.section-dark-ui .official-link-card,
+body.section-dark-ui .fish-direct-head a,
+body.section-dark-ui .drop-item-link{color:#f3f3f3!important}
+body.section-dark-ui .article-card a:not(.tool-btn):hover,
+body.section-dark-ui .toolbox a:not(.tool-btn):hover,
+body.section-dark-ui .official-link-card:hover,
+body.section-dark-ui .fish-direct-head a:hover{color:#ffffff!important}
+body.section-dark-ui .article-card .dungeon-reward-box a.dungeon-reward-link:not(.tool-btn){color:#242424!important}
+body.section-dark-ui .article-card .dungeon-reward-box a.dungeon-reward-link:not(.tool-btn):hover{color:#000000!important}
+@media(max-width:760px){
+  body.section-dark-ui .timed-control-panel{padding:13px}
+  body.section-dark-ui .article-card,
+  body.section-dark-ui .toolbox{border-width:2px!important}
+}
+
+
+
+/* ===== V151 readability pass: dark-surface contrast and white actions ===== */
+
+/* Remaining information surfaces inside the charcoal sections.
+   These inherit light text from the dark section, so keep their surfaces dark too. */
+body.section-dark-ui .route-item,
+body.section-dark-ui .result-item,
+body.section-dark-ui .check-item,
+body.section-dark-ui .recipe-line,
+body.section-dark-ui .nav-choice,
+body.section-dark-ui .lookup-source,
+body.section-dark-ui .lookup-candidate,
+body.section-dark-ui .compare-card,
+body.section-dark-ui .profit-mode-card,
+body.section-dark-ui .saved-profit,
+body.section-dark-ui .profit-best-reason,
+body.section-dark-ui .timed-node-card,
+body.section-dark-ui .recipe-step-card,
+body.section-dark-ui .highend-entry{
+  background:#2b2b2b!important;
+  border-color:#4d4d4d!important;
+  color:#f2f2f2!important;
+}
+body.section-dark-ui .route-item strong,
+body.section-dark-ui .result-item strong,
+body.section-dark-ui .check-item strong,
+body.section-dark-ui .recipe-line strong,
+body.section-dark-ui .nav-choice strong,
+body.section-dark-ui .lookup-source strong,
+body.section-dark-ui .lookup-candidate strong,
+body.section-dark-ui .compare-card strong,
+body.section-dark-ui .profit-mode-card strong,
+body.section-dark-ui .saved-profit strong,
+body.section-dark-ui .profit-best-reason strong,
+body.section-dark-ui .timed-node-card strong,
+body.section-dark-ui .recipe-step-card strong,
+body.section-dark-ui .highend-entry strong{
+  color:#ffffff!important;
+}
+body.section-dark-ui .route-item span,
+body.section-dark-ui .result-item span,
+body.section-dark-ui .check-item span,
+body.section-dark-ui .recipe-line span,
+body.section-dark-ui .nav-choice span,
+body.section-dark-ui .lookup-source span,
+body.section-dark-ui .lookup-candidate span,
+body.section-dark-ui .compare-card span,
+body.section-dark-ui .profit-mode-card span,
+body.section-dark-ui .saved-profit p,
+body.section-dark-ui .saved-profit small,
+body.section-dark-ui .profit-best-reason p,
+body.section-dark-ui .timed-node-card small,
+body.section-dark-ui .timed-node-top,
+body.section-dark-ui .recipe-step-card small,
+body.section-dark-ui .recipe-step-head h3 span,
+body.section-dark-ui .highend-entry span{
+  color:#cfcfcf!important;
+}
+
+/* Generic primary actions on dark surfaces: white button / black text.
+   Cards used as selectors keep their own charcoal card styling. */
+body.section-dark-ui .tool-btn,
+body.section-dark-ui .tool-btn.primary,
+body.section-dark-ui button.primary,
+body.section-dark-ui .run,
+body.section-dark-ui .execute-btn,
+body.section-dark-ui #run,
+body.section-dark-ui #recipeItemSearch,
+body.section-dark-ui #fishSearch,
+body.section-dark-ui #practiceRun,
+body.section-dark-ui #reverseSearch,
+body.section-dark-ui #chatGenerate,
+body.section-dark-ui #greetingGenerate,
+body.section-dark-ui .fake-button{
+  background:#ffffff!important;
+  color:#171717!important;
+  border:1px solid #ffffff!important;
+  box-shadow:0 0 0 1px rgba(255,255,255,.12)!important;
+  filter:none!important;
+}
+body.section-dark-ui .tool-btn:hover,
+body.section-dark-ui .tool-btn.primary:hover,
+body.section-dark-ui button.primary:hover,
+body.section-dark-ui .run:hover,
+body.section-dark-ui .execute-btn:hover,
+body.section-dark-ui #run:hover,
+body.section-dark-ui #recipeItemSearch:hover,
+body.section-dark-ui #fishSearch:hover,
+body.section-dark-ui #practiceRun:hover,
+body.section-dark-ui #reverseSearch:hover,
+body.section-dark-ui #chatGenerate:hover,
+body.section-dark-ui #greetingGenerate:hover,
+body.section-dark-ui .fake-button:hover{
+  background:#ffffff!important;
+  color:#000000!important;
+  border-color:#ffffff!important;
+  box-shadow:0 0 0 2px rgba(255,255,255,.32),0 0 20px rgba(255,255,255,.45)!important;
+  filter:none!important;
+  transform:translateY(-1px);
+}
+
+/* Secondary buttons remain light, with a clearly visible hover. */
+body.section-dark-ui .tool-btn.secondary,
+body.section-dark-ui button.secondary,
+body.section-dark-ui .secondary-btn{
+  background:#eeeeee!important;
+  color:#202020!important;
+  border-color:#d6d6d6!important;
+}
+body.section-dark-ui .tool-btn.secondary:hover,
+body.section-dark-ui button.secondary:hover,
+body.section-dark-ui .secondary-btn:hover{
+  background:#ffffff!important;
+  color:#000000!important;
+  border-color:#ffffff!important;
+  box-shadow:0 0 16px rgba(255,255,255,.34)!important;
+}
+
+/* Alliance raid: readable explanation and official-detail controls. */
+body.section-dark-ui .route-item span{
+  font-size:.98rem!important;
+  line-height:1.75!important;
+}
+body.section-dark-ui .official-duty-link{
+  background:#ffffff!important;
+  color:#202020!important;
+  border-color:#d6d6d6!important;
+}
+body.section-dark-ui .official-duty-link span{
+  color:#505050!important;
+  font-size:.82rem!important;
+  font-weight:900!important;
+}
+body.section-dark-ui .official-duty-link:hover{
+  background:#ffffff!important;
+  color:#000000!important;
+  border-color:#ffffff!important;
+  box-shadow:0 0 18px rgba(255,255,255,.32)!important;
+}
+body.section-dark-ui .official-duty-link.is-disabled{
+  background:#e9e9e9!important;
+  color:#666666!important;
+}
+
+/* Dungeon expansion selector: expansion/patch name must read as a heading. */
+body.section-dark-ui .expansion-toggle{
+  min-height:64px;
+  padding:17px 19px!important;
+}
+body.section-dark-ui .expansion-toggle strong{
+  color:#ffffff!important;
+  font-size:1.08rem!important;
+  line-height:1.45!important;
+  letter-spacing:.01em;
+}
+body.section-dark-ui .expansion-toggle span{
+  color:#d0d0d0!important;
+  font-size:.84rem!important;
+  line-height:1.5!important;
+}
+
+/* Timed-node and recipe chips remain legible after their cards are darkened. */
+body.section-dark-ui .timed-type,
+body.section-dark-ui .timed-type.ephemeral,
+body.section-dark-ui .recipe-crystal-row span,
+body.section-dark-ui .crystal-total-row span{
+  background:#eeeeee!important;
+  color:#202020!important;
+}
+body.section-dark-ui .timed-node-meta strong{
+  color:#ffffff!important;
+}
+body.section-dark-ui .recipe-ingredient-list>div{
+  border-top-color:#444444!important;
+}
+body.section-dark-ui .recipe-ingredient-list>div>span{
+  color:#c4c4c4!important;
+}
+
+/* White form controls always use dark text, even when nested in dark cards. */
+body.section-dark-ui input:not([type="checkbox"]):not([type="radio"]),
+body.section-dark-ui select,
+body.section-dark-ui textarea{
+  color:#1b1b1b!important;
+}
+body.section-dark-ui input:not([type="checkbox"]):not([type="radio"])::placeholder,
+body.section-dark-ui textarea::placeholder{
+  color:#6b6b6b!important;
+}
+
+/* Mobile: no hover movement and keep large enough action labels. */
+@media(max-width:760px){
+  body.section-dark-ui .tool-btn:hover,
+  body.section-dark-ui button.primary:hover,
+  body.section-dark-ui .run:hover,
+  body.section-dark-ui .execute-btn:hover{
+    transform:none!important;
+  }
+  body.section-dark-ui .expansion-toggle strong{
+    font-size:1rem!important;
+  }
+  body.section-dark-ui .route-item span{
+    font-size:.94rem!important;
+  }
+}
+
+/* ===== V151 r3: alliance official duty names readability ===== */
+body.section-dark-ui .official-duty-link{
+  color:#111111!important;
+  font-size:1rem!important;
+  font-weight:900!important;
+  line-height:1.55!important;
+  opacity:1!important;
+  text-shadow:none!important;
+}
+body.section-dark-ui .official-duty-link span{
+  color:#343434!important;
+  font-size:.82rem!important;
+  font-weight:900!important;
+  opacity:1!important;
+}
+@media(max-width:760px){
+  body.section-dark-ui .official-duty-link{
+    font-size:.96rem!important;
+  }
+}
+
+/* ===== V153 search-result hierarchy: searched entity name is primary ===== */
+.acquisition-item-head h3,
+.fish-direct-head h3,
+.recipe-candidate strong{
+  font-size:1.45rem!important;
+  line-height:1.35!important;
+  font-weight:900!important;
+}
+
+/* ===== V154 fishing search: fish name must dominate fishing-spot name ===== */
+.fish-direct-head h3 > a.external-name-link{
+  font-size:1.52rem!important;
+  line-height:1.25!important;
+  font-weight:900!important;
+}
+
+/* ===== V156 regression repair: nested surfaces inside section-dark-ui =====
+   Fix only contrast/readability regressions introduced by the charcoal UI pass. */
+
+/* Timed nodes: inner control cards had remained white while headings were forced light. */
+body.section-dark-ui .timed-control-block{
+  background:#2b2b2b!important;
+  border-color:#4d4d4d!important;
+}
+body.section-dark-ui .timed-control-heading>span{
+  background:#181818!important;
+  color:#ffffff!important;
+}
+body.section-dark-ui .timed-control-heading strong,
+body.section-dark-ui .timed-guide strong{
+  color:#ffffff!important;
+}
+body.section-dark-ui .timed-control-heading small,
+body.section-dark-ui .timed-guide span{
+  color:#c6c6c6!important;
+}
+
+/* High-end accordion headers: keep the nested accordion on the same charcoal surface. */
+body.section-dark-ui .highend-expansion{
+  background:#242424!important;
+  border-color:rgba(255,255,255,.52)!important;
+}
+body.section-dark-ui .highend-expansion>summary:hover{
+  background:#2b2b2b!important;
+}
+body.section-dark-ui .highend-expansion>summary strong{
+  color:#ffffff!important;
+}
+body.section-dark-ui .highend-expansion>summary small,
+body.section-dark-ui .highend-expansion-open{
+  color:#c6c6c6!important;
+}
+body.section-dark-ui .highend-expansion-body{
+  border-top-color:#454545!important;
+}
+
+/* Chat role-count cells: labels inherited light text but retained a light background. */
+body.section-dark-ui .chat-role-count-grid>label{
+  background:#2b2b2b!important;
+  border-color:#4d4d4d!important;
+  color:#f2f2f2!important;
+}
+body.section-dark-ui .chat-role-count-grid>label>span{
+  color:#f2f2f2!important;
+}
+body.section-dark-ui .field-help{
+  color:#c6c6c6!important;
+}
+
+/* Profit calculator: nested KPI/chip surfaces must not stay light under light inherited text. */
+body.section-dark-ui .profit-material-head{
+  color:#c6c6c6!important;
+}
+body.section-dark-ui .profit-kpis>div,
+body.section-dark-ui .profit-detail span,
+body.section-dark-ui .saved-profit-metrics span{
+  background:#353535!important;
+  color:#e8e8e8!important;
+}
+body.section-dark-ui .profit-kpis small{
+  color:#c6c6c6!important;
+}
+body.section-dark-ui .profit-kpis strong,
+body.section-dark-ui .saved-profit-metrics strong{
+  color:#ffffff!important;
+}
+body.section-dark-ui .muted-copy{
+  color:#c6c6c6!important;
+}
+
+/* Reverse lookup: dynamically generated result cards and source rows follow the dark surface. */
+body.section-dark-ui .lookup-loading,
+body.section-dark-ui .acquisition-item,
+body.section-dark-ui .acquisition-source,
+body.section-dark-ui .acquisition-none{
+  background:#2b2b2b!important;
+  border-color:#4d4d4d!important;
+  color:#f2f2f2!important;
+}
+body.section-dark-ui .acquisition-item-head{
+  border-bottom-color:#454545!important;
+}
+body.section-dark-ui .acquisition-item-head small,
+body.section-dark-ui .acquisition-method,
+body.section-dark-ui .acquisition-none{
+  color:#c6c6c6!important;
+}
+body.section-dark-ui .acquisition-source-head strong{
+  color:#ffffff!important;
+}
+body.section-dark-ui .acquisition-source>a{
+  color:#f3f3f3!important;
+}
+body.section-dark-ui .lookup-summary,
+body.section-dark-ui .lookup-page-ellipsis{
+  color:#c6c6c6!important;
+}
+
+/* Item detail: dynamically generated fact/stat cells remain readable on charcoal cards. */
+body.section-dark-ui .item-fact,
+body.section-dark-ui .item-stat-grid>div{
+  background:#2b2b2b!important;
+  border-color:#4d4d4d!important;
+  color:#f2f2f2!important;
+}
+body.section-dark-ui .item-fact small{
+  color:#c6c6c6!important;
+}
+body.section-dark-ui .item-fact strong,
+body.section-dark-ui .item-stat-grid strong{
+  color:#ffffff!important;
+}
+
+/* ===== V157: alliance official duty name hard readability fix ===== */
+body.section-dark-ui .official-duty-link .official-duty-name{
+  flex:1 1 auto!important;
+  min-width:0!important;
+  color:#111111!important;
+  font-size:1rem!important;
+  font-weight:900!important;
+  line-height:1.55!important;
+  white-space:normal!important;
+  opacity:1!important;
+  text-shadow:none!important;
+}
+@media(max-width:760px){
+  body.section-dark-ui .official-duty-link .official-duty-name{
+    font-size:.96rem!important;
+  }
+}
+
+
+/* v159: high-end action hover readability */
+body.section-dark-ui .highend-actions a{
+  background:#2b2b2b!important;
+  color:#f4f4f4!important;
+  border-color:#d0d0d0!important;
+}
+body.section-dark-ui .highend-actions a:hover,
+body.section-dark-ui .highend-actions a:focus-visible,
+body.section-dark-ui .highend-actions .battle-reward-toggle:hover,
+body.section-dark-ui .highend-actions .battle-reward-toggle:focus-visible{
+  background:#3b3b3b!important;
+  color:#ffffff!important;
+  border-color:#ffffff!important;
+  filter:none!important;
+  box-shadow:0 0 12px rgba(255,255,255,.16)!important;
+}
+
+/* ===== V163 readability audit: glossary and remaining dark-surface cards ===== */
+/* Detailed glossary rows live inside the charcoal UI. Keep the row itself dark so
+   inherited light text cannot become white-on-white on mobile or desktop. */
+body.section-dark-ui .term-row,
+body.section-dark-ui .term-row-detailed{
+  background:#2b2b2b!important;
+  border-color:#4d4d4d!important;
+  color:#f2f2f2!important;
+}
+body.section-dark-ui .term-row strong,
+body.section-dark-ui .term-row-detailed strong{
+  color:#ffffff!important;
+}
+body.section-dark-ui .term-row-detailed span b{
+  color:#f0f0f0!important;
+}
+body.section-dark-ui .term-row span,
+body.section-dark-ui .term-row small,
+body.section-dark-ui .term-row-detailed span small{
+  color:#cfcfcf!important;
+}
+body.section-dark-ui .term-row:target{
+  background:#343434!important;
+  outline-color:#f2f2f2!important;
+}
+
+

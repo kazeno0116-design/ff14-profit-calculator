@@ -26,7 +26,9 @@ with sync_playwright() as w:
   p.set_viewport_size({'width':width,'height':840})
   for path in sorted(Path('.').rglob('*.html')):
    p.goto(base+str(path).removesuffix('index.html'))
-   p.wait_for_timeout(50)
+   if 'http-equiv="refresh"' in path.read_text():
+    p.wait_for_url(lambda u:not u.endswith(str(path)))
+   p.wait_for_timeout(65)
    assert p.evaluate('document.documentElement.scrollWidth<=innerWidth'),(path,width)
    for link in p.evaluate('[...document.links].map(x=>x.href)'):
     if link.startswith(base):

@@ -1,0 +1,1444 @@
+/* v34 home "Other" category icon */
+.home-category-symbol{
+  width:58px;
+  height:58px;
+  flex:0 0 58px;
+  display:grid;
+  place-items:center;
+  border-radius:14px;
+  background:#1a1a1a;
+  color:#cecece;
+  font-size:2rem;
+  line-height:1;
+  font-weight:900;
+}
+@media(max-width:560px){
+  .home-category-symbol{
+    width:44px;
+    height:44px;
+    flex-basis:44px;
+    font-size:1.6rem;
+  }
+}
+
+/* v36 acquisition-method item reverse lookup */
+.item-source-example{
+  display:grid;gap:5px;padding:14px 16px;border:1px solid #cbcbcb;
+  border-radius:11px;background:#f9f9f9;margin:12px 0;
+}
+.item-source-example span{font-size:.82rem;color:#676767}
+.lookup-loading{padding:18px;border:1px solid var(--line);border-radius:12px;background:#fbfbfb}
+.acquisition-items{display:grid;gap:14px;margin-top:12px}
+.acquisition-item{
+  padding:17px;border:1px solid var(--line);border-radius:14px;background:#ffffff;
+}
+.acquisition-item-head{
+  display:flex;align-items:start;justify-content:space-between;gap:14px;
+  padding-bottom:12px;border-bottom:1px solid #ebebeb;
+}
+.acquisition-item-head small{font-size:.65rem;letter-spacing:.12em;font-weight:900;color:#7c7c7c}
+.acquisition-item-head h3{margin:3px 0 0;font-size:1rem}
+.official-item-link{
+  flex:0 0 auto;padding:7px 10px;border-radius:8px;background:#1a1a1a;
+  color:#ffffff;text-decoration:none;font-size:.74rem;font-weight:800;
+}
+.acquisition-list{display:grid;gap:9px;margin-top:12px}
+.acquisition-source{
+  display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;
+  padding:12px 13px;border:1px solid #e5e5e5;border-radius:10px;background:#f9f9f9;
+}
+.acquisition-source-head{display:flex;flex-wrap:wrap;align-items:center;gap:7px}
+.acquisition-category{
+  display:inline-flex;padding:4px 7px;border-radius:999px;background:#1a1a1a;
+  color:#ffffff;font-size:.65rem;font-weight:900;
+}
+.acquisition-source-head strong{font-size:.86rem}
+.acquisition-method{grid-column:1;font-size:.78rem;color:#727272}
+.acquisition-source>a{
+  grid-column:2;grid-row:1/3;align-self:center;color:#6d6d6d;
+  font-size:.72rem;font-weight:800;text-decoration:none;
+}
+.acquisition-none{margin-top:12px;padding:12px;border-radius:9px;background:#f9f9f9;color:#727272;font-size:.82rem}
+@media(max-width:700px){
+  .acquisition-item{padding:14px}
+  .acquisition-item-head{display:grid}
+  .official-item-link{justify-self:start}
+  .acquisition-source{grid-template-columns:1fr}
+  .acquisition-source>a{grid-column:1;grid-row:auto;margin-top:5px}
+}
+
+/* v37 direct-result fishing lookup */
+.fish-direct-list{display:grid;gap:14px;margin-top:12px}
+.fish-direct-item{padding:16px;border:1px solid var(--line);border-radius:13px;background:#ffffff}
+.fish-direct-head{display:flex;align-items:start;justify-content:space-between;gap:12px;margin-bottom:12px}
+.fish-direct-head h3{margin:0;font-size:1rem}
+.fish-direct-head a{flex:0 0 auto;color:#6d6d6d;font-size:.72rem;font-weight:800;text-decoration:none}
+@media(max-width:700px){
+ .fish-direct-head{display:grid}
+ .fish-direct-head a{justify-self:start}
+}
+
+/* v41 dungeon list readability */
+.dungeon-row{
+  display:grid!important;
+  grid-template-columns:minmax(250px,1.2fr) minmax(300px,1.5fr) auto!important;
+  gap:16px!important;
+  align-items:center!important;
+  padding:14px 16px!important;
+}
+.dungeon-quest{
+  display:grid!important;
+  gap:3px!important;
+  color:#262626!important;
+  line-height:1.45!important;
+}
+.dungeon-quest-label,
+.dungeon-name-label{
+  display:block;
+  font-size:.66rem!important;
+  letter-spacing:.08em!important;
+  font-weight:900!important;
+  color:#727272!important;
+}
+.dungeon-quest strong{
+  font-size:.9rem!important;
+  color:#1a1a1a!important;
+  font-weight:800!important;
+}
+.dungeon-name-btn{
+  display:grid!important;
+  gap:3px!important;
+  justify-items:start!important;
+  text-align:left!important;
+  color:#181818!important;
+  font-weight:800!important;
+}
+.dungeon-name-btn strong{
+  color:#181818!important;
+  font-size:.94rem!important;
+}
+.dungeon-level{
+  color:#404040!important;
+  font-weight:800!important;
+}
+.dungeon-list,
+.dungeon-row,
+.dungeon-row *{
+  opacity:1!important;
+}
+@media(max-width:820px){
+  .dungeon-row{
+    grid-template-columns:1fr auto!important;
+  }
+  .dungeon-quest,
+  .dungeon-name-btn{
+    grid-column:1/-1;
+  }
+  .dungeon-level{
+    grid-column:2;
+    grid-row:1;
+    justify-self:end;
+  }
+}
+
+/* v41 clickable dungeon drops */
+.drop-item-link{
+  display:block;
+  color:#1f1f1f!important;
+  text-decoration:none!important;
+  font-weight:800!important;
+  cursor:pointer;
+}
+.drop-item-link:hover{
+  border-color:#ababab!important;
+  background:#f9f9f9!important;
+  color:#6d6d6d!important;
+}
+
+/* v41 high-end without tab switching */
+.highend-static-sections{display:grid;gap:18px}
+.highend-static-group{display:grid;gap:10px}
+.highend-static-group h3{margin:0;font-size:1rem;color:#1f1f1f}
+
+/* v42 unified selection controls */
+input[type="checkbox"],
+input[type="radio"]{
+  -webkit-appearance:none;
+  appearance:none;
+  width:22px!important;
+  height:22px!important;
+  min-width:22px!important;
+  min-height:22px!important;
+  margin:0;
+  border:1.5px solid #b5b5b5!important;
+  background:#ffffff!important;
+  box-shadow:none!important;
+  display:inline-grid;
+  place-content:center;
+  cursor:pointer;
+  vertical-align:middle;
+}
+input[type="checkbox"]{border-radius:6px!important}
+input[type="radio"]{border-radius:50%!important}
+input[type="checkbox"]::before,
+input[type="radio"]::before{
+  content:"";
+  width:10px;
+  height:10px;
+  transform:scale(0);
+  transition:transform .12s ease;
+  background:#8d8d8d;
+}
+input[type="checkbox"]::before{border-radius:2px}
+input[type="radio"]::before{border-radius:50%}
+input[type="checkbox"]:checked,
+input[type="radio"]:checked{
+  border-color:#8d8d8d!important;
+  background:#f7f7f7!important;
+}
+input[type="checkbox"]:checked::before,
+input[type="radio"]:checked::before{
+  transform:scale(1);
+}
+input[type="checkbox"]:focus-visible,
+input[type="radio"]:focus-visible{
+  outline:2px solid rgba(141,141,141,.32);
+  outline-offset:2px;
+}
+
+/* v46 prevent orphan single-character wraps */
+button,
+.tool-btn,
+.goal-card h3,
+.tool-card h4,
+.home-category-card h3,
+.home-category-card h4,
+.quick-guide h3,
+.feature-box h3,
+.official-link-card strong,
+.gold-choice strong,
+.dungeon-quest strong,
+.dungeon-name-btn strong,
+.highend-row strong,
+.result-item strong,
+.lookup-candidate strong,
+.recipe-candidate strong,
+.class-related-links a,
+.official-item-link,
+.official-inline-link,
+.article-kicker,
+.nav a span:last-child,
+.hero h1,
+.section-title h2,
+.article-card h2,
+.article-card h3{
+  word-break:keep-all;
+  overflow-wrap:normal;
+  text-wrap:pretty;
+}
+
+label,
+.tool-field label,
+.dungeon-quest-label,
+.dungeon-name-label,
+.job-detail-role,
+.skill-level,
+.skill-name,
+.skill-kind{
+  word-break:keep-all;
+  overflow-wrap:normal;
+}
+
+/* Short UI text should stay on one line whenever space allows */
+.tool-btn,
+.lookup-page-btn,
+.secondary-btn,
+.expansion-toggle,
+.dungeon-level,
+.lookup-badge,
+.article-kicker,
+.job-detail-role,
+.dungeon-quest-label,
+.dungeon-name-label{
+  white-space:nowrap;
+}
+
+/* Card and grid children may shrink properly instead of forcing a final character down */
+.goal-card,
+.tool-card,
+.quick-guide,
+.feature-box,
+.official-link-card,
+.gold-choice,
+.result-item,
+.lookup-candidate,
+.recipe-candidate,
+.dungeon-row,
+.highend-row,
+.class-detail-panel,
+.job-detail-panel{
+  min-width:0;
+}
+.goal-card *,
+.tool-card *,
+.quick-guide *,
+.feature-box *,
+.official-link-card *,
+.gold-choice *,
+.result-item *,
+.lookup-candidate *,
+.recipe-candidate *,
+.dungeon-row *,
+.highend-row *{
+  min-width:0;
+}
+
+/* Avoid Japanese punctuation / one-character orphaning in normal prose */
+.hero p,
+.article-card p,
+.tool-note,
+.tool-description,
+.quick-guide p,
+.feature-box p,
+.term-row span,
+.job-detail-main p,
+.class-detail-head p,
+.fish-info strong,
+.acquisition-method{
+  word-break:normal;
+  overflow-wrap:break-word;
+  line-break:strict;
+  text-wrap:pretty;
+}
+
+@media(max-width:760px){
+  /* Keep compact button/label text intact on mobile */
+  .tool-btn,
+  .secondary-btn,
+  .lookup-page-btn,
+  .dungeon-level,
+  .article-kicker{
+    white-space:nowrap;
+  }
+}
+
+/* v47 resilient grids */
+.goal-grid,
+.tool-grid,
+.category-grid,
+.quick-guide-grid,
+.feature-grid,
+.official-links-grid,
+.result-grid,
+.job-grid,
+.class-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));
+  gap:16px;
+}
+
+@media(max-width:760px){
+  .goal-grid,
+  .tool-grid,
+  .category-grid,
+  .quick-guide-grid,
+  .feature-grid,
+  .official-links-grid,
+  .result-grid,
+  .job-grid,
+  .class-grid{
+    grid-template-columns:1fr;
+  }
+}
+
+/* Let compact groups use available width without hard clipping */
+.tool-actions,
+.filter-row,
+.lookup-controls,
+.skill-toolbar,
+.level-select-row{
+  min-width:0;
+  max-width:100%;
+}
+.tool-actions{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+}
+.tool-actions > *{
+  flex:0 1 auto;
+  max-width:100%;
+}
+
+/* v47 safer wrapping */
+button,
+.tool-btn,
+.nav a,
+.article-kicker,
+.lookup-badge,
+.dungeon-level,
+.dungeon-quest-label,
+.dungeon-name-label,
+.job-detail-role,
+.skill-level,
+.skill-kind{
+  word-break:keep-all;
+  overflow-wrap:normal;
+}
+
+.hero h1,
+.article-card h2,
+.article-card h3,
+.goal-card h3,
+.tool-card h4,
+.home-category-card h3,
+.home-category-card h4,
+.result-item strong,
+.dungeon-quest strong,
+.dungeon-name-btn strong,
+.highend-row strong{
+  word-break:keep-all;
+  overflow-wrap:normal;
+  text-wrap:balance;
+}
+
+.hero p,
+.article-card p,
+.tool-description,
+.tool-note,
+.feature-box p,
+.quick-guide p,
+.class-detail-head p,
+.job-detail-main p,
+.fish-info strong,
+.acquisition-method{
+  word-break:normal;
+  overflow-wrap:break-word;
+  line-break:strict;
+  text-wrap:pretty;
+}
+
+/* v47 mobile orphan prevention */
+@media(max-width:760px){
+  .tool-btn,
+  .lookup-page-btn,
+  .article-kicker,
+  .dungeon-level,
+  .dungeon-quest-label,
+  .dungeon-name-label,
+  .job-detail-role{
+    white-space:nowrap;
+  }
+
+  .goal-card h3,
+  .tool-card h4,
+  .home-category-card h3,
+  .home-category-card h4,
+  .article-card h2,
+  .article-card h3,
+  .result-item strong,
+  .dungeon-quest strong,
+  .dungeon-name-btn strong{
+    text-wrap:balance;
+  }
+
+  .filter-row,
+  .lookup-controls,
+  .tool-actions{
+    flex-wrap:wrap;
+  }
+
+  .filter-row > *,
+  .lookup-controls > *,
+  .tool-actions > *{
+    min-width:0;
+    max-width:100%;
+  }
+}
+
+/* v48 unified tool UI */
+.tool-flow,
+.tool-form,
+.tool-inputs{
+  display:grid;
+  gap:16px;
+}
+.tool-run-zone{
+  margin-top:16px;
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  align-items:center;
+}
+.tool-result-zone{
+  margin-top:16px;
+}
+
+/* Primary action = dark */
+.tool-btn.primary,
+button.primary,
+.run,
+.execute-btn,
+#run,
+#recipeItemSearch,
+#fishSearch,
+#practiceRun,
+#reverseSearch,
+#chatGenerate,
+#greetingGenerate{
+  background:#181818!important;
+  color:#ffffff!important;
+  border:1px solid #181818!important;
+  box-shadow:none!important;
+}
+.tool-btn.primary:hover,
+button.primary:hover,
+.run:hover,
+.execute-btn:hover,
+#run:hover,
+#recipeItemSearch:hover,
+#fishSearch:hover,
+#practiceRun:hover,
+#reverseSearch:hover,
+#chatGenerate:hover,
+#greetingGenerate:hover{
+  box-shadow:0 0 0 3px rgba(24,24,24,.08),0 0 16px rgba(24,24,24,.20)!important;
+  transform:translateY(-1px);
+}
+
+/* Secondary/config action = light */
+.tool-btn.secondary,
+button.secondary,
+.secondary-btn{
+  background:#ffffff!important;
+  color:#303030!important;
+  border:1px solid #d4d4d4!important;
+  box-shadow:none!important;
+}
+.tool-btn.secondary:hover,
+button.secondary:hover,
+.secondary-btn:hover{
+  border-color:#8d8d8d!important;
+  background:#f9f9f9!important;
+  color:#4b4b4b!important;
+}
+
+/* External/detail text links: understated */
+.official-inline-link,
+.entity-link,
+.name-link,
+.drop-item-link,
+.external-name-link{
+  color:#4b4b4b!important;
+  text-decoration:none!important;
+  font-weight:800!important;
+}
+.official-inline-link:hover,
+.entity-link:hover,
+.name-link:hover,
+.drop-item-link:hover,
+.external-name-link:hover{
+  text-decoration:underline!important;
+  text-underline-offset:3px;
+}
+
+/* Empty results should be quiet */
+.result.is-empty,
+.tool-result.is-empty,
+.lookup-result.is-empty,
+#result.is-empty,
+#recipeSearchResult.is-empty,
+#fishResult.is-empty,
+#reverseResult.is-empty,
+#chatResult.is-empty,
+#greetingResult.is-empty{
+  display:none!important;
+}
+
+/* v50 accumulated UI fixes */
+.beginner-entry-card>img{width:58px;height:58px;object-fit:cover;border-radius:12px;flex:0 0 58px}
+.long-tool-title{display:flex;flex-direction:column;gap:2px;line-height:1.14;word-break:keep-all;overflow-wrap:normal}
+.highend-expansion-list{display:grid;gap:18px}.highend-expansion{display:grid;gap:10px}.highend-expansion>h3{margin:0}.highend-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:8px}.highend-entry{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 12px;border:1px solid #e5e5e5;border-radius:10px;background:#ffffff;min-width:0}.highend-entry>strong{min-width:0;line-height:1.35}.highend-actions{display:flex;gap:6px;flex:0 0 auto}.highend-actions a{display:inline-flex;align-items:center;justify-content:center;min-width:54px;padding:6px 9px;border:1px solid #d4d4d4;border-radius:8px;text-decoration:none;color:#303030;font-weight:800;font-size:.76rem}.highend-actions a:hover{border-color:#8d8d8d;background:#f7f7f7;color:#4b4b4b}
+.timed-filter-row{display:grid;grid-template-columns:repeat(3,minmax(120px,.65fr)) minmax(220px,1.4fr);gap:10px;margin-bottom:14px}.timed-node-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:10px}.timed-node-card{padding:13px;border:1px solid #e5e5e5;border-radius:10px;background:#ffffff;min-width:0}.timed-node-top{display:flex;justify-content:space-between;gap:8px;font-size:.72rem;color:#7a7a7a}.timed-type{padding:2px 7px;border-radius:999px;background:#efefef;color:#5a5a5a;font-weight:900}.timed-type.ephemeral{background:#f2f2f2;color:#4b4b4b}.timed-node-card h3{margin:8px 0 2px;font-size:.98rem;word-break:keep-all}.timed-node-card small{display:block;color:#8f8f8f;margin-bottom:8px}.timed-node-meta{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font-size:.78rem}.timed-node-meta strong{color:#181818}
+.recipe-step-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(330px,100%),1fr));gap:12px}.recipe-step-card{border:1px solid #e5e5e5;border-radius:11px;padding:13px;background:#ffffff;min-width:0}.recipe-step-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}.recipe-step-head small{color:#838383;font-weight:800}.recipe-step-head h3{margin:2px 0 8px;font-size:1rem}.recipe-step-head h3 span{font-size:.78rem;color:#757575}.recipe-crystal-row{display:flex;flex-wrap:wrap;gap:5px;justify-content:flex-end}.recipe-crystal-row span,.crystal-total-row span{padding:4px 7px;border-radius:7px;background:#f1f1f1;color:#515151;font-size:.7rem;font-weight:800}.recipe-ingredient-list{display:grid;gap:5px}.recipe-ingredient-list>div{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:7px;padding:6px 0;border-top:1px solid #f0f0f0}.recipe-ingredient-list>div>span{font-size:.65rem;color:#848484}.recipe-ingredient-list strong{min-width:0}.recipe-ingredient-list b{font-size:.78rem}.recipe-section-title{margin-top:18px!important}.crystal-total-row{display:flex;flex-wrap:wrap;gap:7px}.base-material-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:8px}
+@media(max-width:760px){.timed-filter-row{grid-template-columns:1fr 1fr}.timed-filter-row input{grid-column:1/-1}.highend-entry{align-items:flex-start;flex-direction:column}.highend-actions{width:100%}.highend-actions a{flex:1}.recipe-step-head{flex-direction:column}.recipe-crystal-row{justify-content:flex-start}}
+
+.profit-material-head,.profit-material-row{grid-template-columns:minmax(140px,1.5fr) minmax(80px,.6fr) minmax(100px,.8fr) 38px!important}
+
+/* v51 mobile horizontal-overflow hardening */
+html, body{
+  max-width:100%;
+  overflow-x:hidden;
+}
+body, .layout, .main, .content{
+  min-width:0;
+}
+*, *::before, *::after{
+  box-sizing:border-box;
+}
+img, svg, video, canvas{
+  max-width:100%;
+  height:auto;
+}
+input, select, textarea, button{
+  max-width:100%;
+}
+pre, code{
+  max-width:100%;
+}
+pre{
+  overflow-x:auto;
+  white-space:pre-wrap;
+  overflow-wrap:break-word;
+}
+table{
+  max-width:100%;
+}
+.article-card,
+.tool-card,
+.goal-card,
+.result-item,
+.lookup-candidate,
+.recipe-candidate,
+.dungeon-row,
+.highend-row,
+.class-detail-panel,
+.job-detail-panel,
+.tool-panel,
+.result,
+.tool-result,
+.lookup-result{
+  min-width:0;
+  max-width:100%;
+}
+
+@media(max-width:760px){
+  .main,
+  .content,
+  .article-card,
+  .tool-card,
+  .tool-panel,
+  .result,
+  .tool-result,
+  .lookup-result{
+    width:100%;
+    max-width:100%;
+    min-width:0;
+  }
+
+  .tool-row,
+  .tool-grid,
+  .goal-grid,
+  .category-grid,
+  .result-grid,
+  .lookup-controls,
+  .filter-row,
+  .tool-actions{
+    min-width:0;
+    max-width:100%;
+  }
+
+  .tool-row > *,
+  .tool-grid > *,
+  .goal-grid > *,
+  .category-grid > *,
+  .result-grid > *,
+  .lookup-controls > *,
+  .filter-row > *,
+  .tool-actions > *{
+    min-width:0;
+    max-width:100%;
+  }
+}
+
+/* v51 crafter materials mobile layout */
+.recipe-step-grid,
+.recipe-tree,
+.materials-grid,
+.crystal-summary-grid{
+  min-width:0;
+  max-width:100%;
+}
+.recipe-step-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));
+  gap:12px;
+}
+.recipe-step-card,
+.recipe-node,
+.material-row,
+.crystal-summary-card{
+  min-width:0;
+  max-width:100%;
+  overflow-wrap:break-word;
+}
+.recipe-step-card *,
+.recipe-node *,
+.material-row *,
+.crystal-summary-card *{
+  min-width:0;
+}
+@media(max-width:760px){
+  .recipe-step-grid,
+  .materials-grid,
+  .crystal-summary-grid{
+    grid-template-columns:1fr!important;
+    width:100%!important;
+  }
+  .recipe-step-card,
+  .recipe-node,
+  .material-row,
+  .crystal-summary-card{
+    width:100%!important;
+    max-width:100%!important;
+  }
+}
+
+/* v51 final mobile overflow / viewport lock */
+html{
+  width:100%;
+  max-width:100%;
+  overflow-x:clip!important;
+  overscroll-behavior-x:none;
+}
+body{
+  width:100%;
+  max-width:100%;
+  overflow-x:clip!important;
+  overscroll-behavior-x:none;
+}
+@media(max-width:980px){
+  body{
+    touch-action:pan-y pinch-zoom;
+  }
+}
+.layout,
+.main,
+.content,
+.toolbox,
+.article-card,
+.hero,
+.tool-form,
+.tool-result,
+.result,
+.lookup-result{
+  min-width:0!important;
+  max-width:100%!important;
+}
+.layout,
+.main,
+.content{
+  overflow-x:clip;
+}
+img,svg,video,canvas,iframe{
+  max-width:100%!important;
+}
+input,select,textarea,button{
+  min-width:0;
+  max-width:100%;
+}
+table{
+  max-width:100%;
+}
+pre{
+  max-width:100%;
+  overflow-x:auto;
+}
+
+/* Mobile page titles: keep every title inside the hero/card */
+@media(max-width:760px){
+  .hero{
+    width:100%!important;
+    min-width:0!important;
+    max-width:100%!important;
+    overflow:hidden!important;
+  }
+  .hero h1{
+    width:100%!important;
+    min-width:0!important;
+    max-width:100%!important;
+    margin-left:0!important;
+    margin-right:0!important;
+    font-size:clamp(1.35rem,7vw,2.05rem)!important;
+    line-height:1.18!important;
+    letter-spacing:-.02em!important;
+    word-break:normal!important;
+    overflow-wrap:break-word!important;
+    line-break:strict!important;
+    text-wrap:balance!important;
+  }
+  .hero p,
+  .hero .eyebrow{
+    max-width:100%!important;
+    min-width:0!important;
+  }
+}
+
+/* All dynamically generated result layouts must shrink with the viewport */
+.recipe-step-grid,
+.base-material-grid,
+.crystal-total-row,
+.recipe-candidates,
+.lookup-summary,
+.lookup-pagination,
+.result-grid,
+.compare-list,
+.compare-cards,
+.tool-grid{
+  min-width:0!important;
+  max-width:100%!important;
+}
+.recipe-step-card,
+.recipe-step-head,
+.recipe-ingredient-list,
+.recipe-ingredient-list > div,
+.result-item,
+.recipe-candidate{
+  min-width:0!important;
+  max-width:100%!important;
+}
+.recipe-step-head{
+  flex-wrap:wrap!important;
+}
+.recipe-step-head h3,
+.recipe-ingredient-list strong,
+.result-item strong,
+.recipe-candidate strong{
+  word-break:normal!important;
+  overflow-wrap:break-word!important;
+  line-break:strict!important;
+}
+.crystal-total-row{
+  display:flex!important;
+  flex-wrap:wrap!important;
+  gap:8px!important;
+}
+.crystal-total-row > span{
+  max-width:100%;
+  white-space:normal!important;
+}
+@media(max-width:760px){
+  .recipe-step-grid,
+  .base-material-grid{
+    grid-template-columns:1fr!important;
+    width:100%!important;
+  }
+  .recipe-step-card,
+  .result-item,
+  .recipe-candidate{
+    width:100%!important;
+  }
+  .recipe-ingredient-list > div{
+    display:grid!important;
+    grid-template-columns:auto minmax(0,1fr) auto!important;
+    gap:8px!important;
+    align-items:center!important;
+  }
+  .lookup-summary{
+    display:flex!important;
+    flex-wrap:wrap!important;
+    gap:6px 12px!important;
+  }
+  .lookup-pagination{
+    display:flex!important;
+    flex-wrap:wrap!important;
+    justify-content:center!important;
+  }
+}
+
+/* Portal mobile menu stays fixed at the viewport corner */
+@media(max-width:980px){
+  .mobile-menu-toggle{
+    position:fixed!important;
+    top:max(12px,env(safe-area-inset-top))!important;
+    left:max(12px,env(safe-area-inset-left))!important;
+    z-index:2200!important;
+    transform:none!important;
+  }
+}
+
+/* v51 no horizontal-only UI on phones */
+@media(max-width:900px){
+  table{
+    width:100%!important;
+    max-width:100%!important;
+    table-layout:fixed!important;
+  }
+  th,td{
+    min-width:0!important;
+    max-width:100%!important;
+    white-space:normal!important;
+    word-break:normal!important;
+    overflow-wrap:break-word!important;
+  }
+  .efficiency-table{
+    display:table!important;
+    width:100%!important;
+    overflow:visible!important;
+  }
+  pre{
+    overflow-x:hidden!important;
+  }
+  .hero h1{
+    min-width:0!important;
+    max-width:100%!important;
+    word-break:normal!important;
+    overflow-wrap:break-word!important;
+    line-break:strict!important;
+  }
+}
+
+/* v53 requested interaction and mobile refinements */
+.beginner-entry-card>img{
+  object-fit:contain!important;
+  object-position:center!important;
+  padding:5px!important;
+  background:#ffffff!important;
+}
+.beginner-topic .beginner-focus>img,
+.beginner-topic img[src*="main-quest-npc-mark"],
+.beginner-topic img[src*="blue-plus-npc-mark"]{
+  object-fit:contain!important;
+  object-position:center!important;
+  background:#ffffff!important;
+  padding:6px!important;
+}
+.beginner-entry-symbol{
+  display:grid!important;
+  place-items:center!important;
+  width:58px!important;
+  height:58px!important;
+  flex:0 0 58px!important;
+  border-radius:12px!important;
+  border:1px solid #dedede!important;
+  background:#f8f8f8!important;
+  color:#7c7c7c!important;
+  font-size:28px!important;
+  font-weight:900!important;
+}
+
+.detail-head-row{
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:16px;
+}
+.detail-head-row>div{min-width:0}
+.dungeon-detail-actions{display:flex;align-items:center;justify-content:flex-end;gap:9px;flex:0 0 auto}
+.dungeon-guide-link{display:inline-flex;align-items:center;justify-content:center;min-height:39px;padding:9px 13px;border:1px solid #303030;border-radius:9px;background:#303030;color:#ffffff;text-decoration:none;font-size:.82rem;font-weight:900;white-space:nowrap}
+.dungeon-guide-link:hover{background:#111111;border-color:#111111;color:#ffffff;text-decoration:none}
+.detail-close-btn{
+  flex:0 0 auto;
+  min-width:78px;
+  padding:9px 13px;
+  border:1px solid #d4d4d4;
+  border-radius:9px;
+  background:#ffffff;
+  color:#303030;
+  font-weight:900;
+  cursor:pointer;
+}
+.detail-close-btn:hover{border-color:#8d8d8d;background:#f7f7f7}
+
+.dungeon-row-name-only{
+  grid-template-columns:minmax(0,1fr) auto!important;
+}
+.dungeon-row-name-only .dungeon-name-btn{
+  width:100%;
+  text-align:left;
+}
+.dungeon-detail:empty{display:none}
+.dungeon-detail:not(:empty){
+  margin-top:18px;
+  scroll-margin-top:76px;
+}
+
+.item-detail-link{
+  color:inherit;
+  text-decoration:none;
+  border-bottom:1px solid transparent;
+}
+.item-detail-link:hover{
+  color:#606060;
+  border-bottom-color:#8d8d8d;
+}
+.item-detail-head{
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:18px;
+}
+.item-detail-head>div{min-width:0}
+.item-fact-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(min(180px,100%),1fr));
+  gap:10px;
+  margin:18px 0 22px;
+}
+.item-fact{
+  padding:14px;
+  border:1px solid var(--line);
+  border-radius:11px;
+  background:#fbfbfb;
+}
+.item-fact small{
+  display:block;
+  color:#838383;
+  font-size:.7rem;
+  font-weight:900;
+  letter-spacing:.08em;
+  margin-bottom:4px;
+}
+.item-fact strong{display:block}
+.item-stat-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(min(180px,100%),1fr));
+  gap:8px;
+}
+.item-stat-grid>div{
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  padding:10px 12px;
+  border:1px solid var(--line);
+  border-radius:9px;
+  background:#ffffff;
+}
+
+.portal-square-toggle,
+.menu-button{
+  width:46px!important;
+  height:46px!important;
+  min-width:46px!important;
+  padding:0!important;
+  display:grid!important;
+  place-items:center!important;
+  border:1px solid rgba(199,199,199,.55)!important;
+  border-radius:0!important;
+  background:linear-gradient(145deg,rgba(199,199,199,.13),rgba(199,199,199,.08)),rgba(9,9,9,.94)!important;
+  box-shadow:0 0 24px rgba(199,199,199,.2),0 0 36px rgba(199,199,199,.12)!important;
+  color:#ffffff!important;
+}
+.portal-square-glyph{
+  position:relative;
+  display:block;
+  width:20px;
+  height:20px;
+  border:1px solid rgba(199,199,199,.75);
+  background:rgba(199,199,199,.05);
+  transform:rotate(45deg);
+}
+.portal-square-glyph::after{
+  content:"";
+  position:absolute;
+  width:7px;
+  height:7px;
+  left:50%;
+  top:50%;
+  background:linear-gradient(135deg,#f7f7f7,#c8c8c8);
+  box-shadow:0 0 16px rgba(199,199,199,.85);
+  transform:translate(-50%,-50%);
+}
+.sidebar-mobile-close{
+  display:none!important;
+}
+@media(max-width:980px){
+  .mobile-menu-toggle.portal-square-toggle{
+    display:grid!important;
+    position:fixed!important;
+    top:max(12px,env(safe-area-inset-top))!important;
+    left:max(12px,env(safe-area-inset-left))!important;
+    z-index:2200!important;
+  }
+  body.mobile-nav-open .mobile-menu-toggle{
+    opacity:0!important;
+    pointer-events:none!important;
+  }
+  .sidebar-mobile-close{
+    display:grid!important;
+    margin:0 0 18px 0!important;
+  }
+  .item-detail-head,
+  .detail-head-row{
+    flex-direction:column;
+  }
+  .dungeon-detail-actions{align-self:flex-end;max-width:100%}
+}
+
+.duty-direct-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:10px;margin-top:14px}.duty-direct-list .tool-btn{width:100%;min-width:0;white-space:normal;text-align:left;overflow-wrap:break-word}
+
+/* v55 direct duty links */
+.official-duty-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));
+  gap:8px;
+  margin-top:14px;
+}
+.official-duty-link{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  min-width:0;
+  padding:11px 12px;
+  border:1px solid var(--line);
+  border-radius:10px;
+  background:#ffffff;
+  color:#303030;
+  text-decoration:none;
+  font-weight:800;
+  line-height:1.4;
+}
+.official-duty-link:hover{
+  border-color:#8d8d8d;
+  background:#f7f7f7;
+}
+.official-duty-link span{
+  flex:0 0 auto;
+  font-size:.72rem;
+  color:#6c6c6c;
+  white-space:nowrap;
+}
+.official-duty-link.is-disabled{
+  color:#909090;
+  background:#f8f8f8;
+}
+@media(max-width:760px){
+  .official-duty-grid{grid-template-columns:1fr}
+  .official-duty-link{
+    align-items:flex-start;
+    flex-direction:column;
+    gap:4px;
+  }
+}
+
+/* v57 timed-node selector: macro-style compact controls + expansion accordions */
+.timed-control-panel{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:16px}
+.timed-control-block{min-width:0;padding:16px;border:1px solid #e3e3e3;border-radius:14px;background:linear-gradient(180deg,#ffffff,#fbfbfb)}
+.timed-control-heading{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.timed-control-heading>span{display:grid;place-items:center;width:34px;height:34px;flex:0 0 34px;border-radius:9px;background:#181818;color:#ffffff;font-size:.72rem;font-weight:900}
+.timed-control-heading div{min-width:0;display:flex;flex-direction:column}
+.timed-control-heading strong{font-size:.92rem;color:#181818}
+.timed-control-heading small{margin-top:2px;color:#838383;font-size:.72rem}
+.timed-segment{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;padding:5px;border:1px solid #e3e3e3;border-radius:11px;background:#f3f3f3}
+.timed-segment button{min-width:0;border:0;border-radius:8px;padding:10px 8px;background:transparent;color:#616161;font:inherit;font-size:.8rem;font-weight:900;cursor:pointer;transition:transform .16s ease,box-shadow .16s ease,background .16s ease,color .16s ease}
+.timed-segment button:hover{background:#ffffff;color:#181818;box-shadow:0 0 0 1px #b6b6b6,0 0 16px rgba(169,169,169,.16)}
+.timed-segment button.is-active{background:#181818;color:#ffffff;box-shadow:0 5px 14px rgba(24,24,24,.16)}
+.timed-guide{display:flex;align-items:baseline;gap:12px;margin:4px 0 12px;padding:0 2px}
+.timed-guide strong{font-size:1rem;color:#181818}.timed-guide span{font-size:.78rem;color:#7a7a7a}
+.timed-expansion-list{display:grid;gap:10px}
+.timed-expansion{overflow:hidden;border:1px solid #e3e3e3;border-radius:14px;background:#ffffff;box-shadow:0 6px 18px rgba(24,24,24,.035)}
+.timed-expansion>summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:15px 16px;cursor:pointer;user-select:none}
+.timed-expansion>summary::-webkit-details-marker{display:none}
+.timed-expansion>summary:hover{background:#fdfdfd}
+.timed-expansion-title{display:flex;align-items:center;gap:11px;min-width:0}
+.timed-expansion-mark{display:grid;place-items:center;width:38px;height:38px;flex:0 0 38px;border-radius:10px;background:#181818;color:#ffffff;font-size:.72rem;font-weight:900}
+.timed-expansion-title div{display:flex;flex-direction:column;min-width:0}.timed-expansion-title strong{font-size:1rem;color:#181818}.timed-expansion-title small{margin-top:2px;color:#838383;font-size:.72rem}
+.timed-expansion-open{display:flex;align-items:center;gap:8px;flex:0 0 auto;color:#696969;font-size:.76rem;font-weight:900}
+.timed-expansion-open b{font-size:1.2rem;line-height:1}.timed-expansion[open] .timed-expansion-open b{transform:rotate(45deg)}
+.timed-expansion-body{padding:0 16px 16px;border-top:1px solid #f0f0f0}
+.timed-expansion-summary{display:flex;align-items:center;gap:8px;padding:12px 0 8px;color:#7c7c7c;font-size:.75rem}.timed-expansion-summary strong{color:#181818}
+@media(max-width:760px){
+ .timed-control-panel{grid-template-columns:1fr;gap:10px}
+ .timed-control-block{padding:13px}
+ .timed-segment{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .timed-segment button{padding:10px 4px;font-size:.74rem;white-space:nowrap}
+ .timed-guide{display:block}.timed-guide span{display:block;margin-top:3px;line-height:1.6}
+ .timed-expansion>summary{padding:13px 12px}.timed-expansion-open{font-size:0}.timed-expansion-open b{font-size:1.3rem}
+ .timed-expansion-body{padding:0 12px 12px}
+}
+
+/* v58 desktop sidebar toggle */
+.portal-desktop-sidebar-toggle{
+  position:fixed!important;
+  top:14px!important;
+  left:216px!important;
+  z-index:2400!important;
+  transition:left .2s ease,box-shadow .16s ease,transform .16s ease!important;
+}
+body.portal-sidebar-collapsed .layout{
+  grid-template-columns:0 minmax(0,1fr)!important;
+}
+body.portal-sidebar-collapsed .sidebar{
+  transform:translateX(-105%)!important;
+  opacity:0!important;
+  pointer-events:none!important;
+}
+body.portal-sidebar-collapsed .portal-desktop-sidebar-toggle{
+  left:14px!important;
+}
+@media(max-width:900px){
+  .portal-desktop-sidebar-toggle{display:none!important}
+}
+
+/* v58 job badge long-name containment */
+.job-badges{
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+}
+.job-badge,
+.job-detail-trigger{
+  min-width:0!important;
+  max-width:100%!important;
+  overflow:hidden!important;
+}
+.job-badge span,
+.job-detail-trigger span{
+  min-width:0!important;
+  max-width:100%!important;
+  white-space:normal!important;
+  word-break:normal!important;
+  overflow-wrap:break-word!important;
+  line-break:strict!important;
+  line-height:1.25!important;
+}
+.job-detail-trigger::after{
+  flex:0 0 auto!important;
+}
+@media(max-width:1250px) and (min-width:901px){
+  .job-role-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+@media(max-width:620px){
+  .job-badges{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  .job-badge{padding:7px 6px!important;gap:6px!important}
+  .job-badge img{width:32px!important;height:32px!important;flex-basis:32px!important}
+  .job-badge span{font-size:.72rem!important}
+}
+
+/* v59 beginner job-role placement */
+.beginner-job-role-intro{
+  display:flex;
+  flex-direction:column;
+  gap:4px;
+  margin:20px 0 12px;
+  padding-top:18px;
+  border-top:1px solid var(--line);
+}
+.beginner-job-role-intro strong{font-size:1rem;color:#181818}
+.beginner-job-role-intro span{font-size:.82rem;line-height:1.65;color:var(--muted)}
+.beginner-topic #jobDetailPanel{scroll-margin-top:78px}
+.beginner-topic .visual-role-section{
+  margin:0;
+  padding:0;
+}
+.beginner-topic .visual-role-section>h2{
+  margin:0 0 12px;
+  font-size:1.08rem;
+}
+.beginner-topic .job-role-grid{
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:10px!important;
+}
+.beginner-topic .job-role{
+  min-width:0;
+  padding:12px;
+}
+.beginner-topic .job-badge{
+  min-width:0!important;
+  max-width:100%!important;
+}
+.beginner-topic .job-badge span{
+  min-width:0!important;
+  max-width:100%!important;
+  white-space:normal!important;
+  word-break:normal!important;
+  overflow-wrap:break-word!important;
+  line-height:1.25!important;
+}
+@media(max-width:760px){
+  .beginner-topic .job-role-grid{grid-template-columns:1fr!important}
+  .beginner-topic .job-badges{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+@media(max-width:390px){
+  .beginner-topic .job-badges{grid-template-columns:1fr!important}
+}
+
+/* v60 standalone beginner job section */
+.beginner-job-standalone{
+  margin-bottom:16px;
+}
+.beginner-job-standalone-head{
+  margin-bottom:14px;
+}
+.beginner-job-standalone-head h2{
+  margin:0;
+  font-size:1.2rem;
+}
+.beginner-job-standalone-head p{
+  margin:6px 0 0;
+  color:var(--muted);
+  font-size:.84rem;
+  line-height:1.65;
+}
+.beginner-job-standalone .visual-role-section{
+  margin:0;
+  padding:0;
+}
+.beginner-job-standalone .job-role-grid{
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:10px!important;
+}
+.beginner-job-standalone .job-role{
+  min-width:0;
+  padding:12px;
+}
+.beginner-job-standalone .job-badge{
+  min-width:0!important;
+  max-width:100%!important;
+}
+.beginner-job-standalone .job-badge span{
+  min-width:0!important;
+  max-width:100%!important;
+  white-space:normal!important;
+  word-break:normal!important;
+  overflow-wrap:break-word!important;
+  line-break:strict!important;
+  line-height:1.25!important;
+}
+.beginner-job-standalone #jobDetailPanel{
+  scroll-margin-top:78px;
+}
+@media(max-width:760px){
+  .beginner-job-standalone .job-role-grid{grid-template-columns:1fr!important}
+  .beginner-job-standalone .job-badges{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+@media(max-width:390px){
+  .beginner-job-standalone .job-badges{grid-template-columns:1fr!important}
+}
+
+/* v61 high-end expansion accordions */
+.highend-expansion-list{display:grid;gap:10px!important}
+.highend-expansion{
+  display:block!important;
+  overflow:hidden;
+  border:1px solid #e5e5e5;
+  border-radius:12px;
+  background:#ffffff;
+}
+.highend-expansion>summary{
+  list-style:none;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:14px;
+  padding:14px 15px;
+  cursor:pointer;
+}
+.highend-expansion>summary::-webkit-details-marker{display:none}
+.highend-expansion>summary:hover{background:#fdfdfd}
+.highend-expansion>summary>div{
+  min-width:0;
+  display:flex;
+  flex-direction:column;
+  gap:2px;
+}
+.highend-expansion>summary strong{font-size:1rem;color:#181818}
+.highend-expansion>summary small{font-size:.72rem;color:#838383}
+.highend-expansion-open{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  flex:0 0 auto;
+  color:#696969;
+  font-size:.76rem;
+  font-weight:900;
+}
+.highend-expansion-open b{font-size:1.2rem;line-height:1;transition:transform .16s ease}
+.highend-expansion[open] .highend-expansion-open b{transform:rotate(45deg)}
+.highend-expansion-body{
+  padding:0 14px 14px;
+  border-top:1px solid #f0f0f0;
+}
+.highend-expansion-body .highend-grid{padding-top:12px}
+@media(max-width:760px){
+  .highend-expansion>summary{padding:12px}
+  .highend-expansion-open{font-size:0}
+  .highend-expansion-open b{font-size:1.25rem}
+  .highend-expansion-body{padding:0 10px 10px}
+}
+
+/* v61 beginner UI explanation */
+.beginner-ui-guide{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:10px;
+  margin:14px 0;
+}
+.beginner-ui-guide>section{
+  min-width:0;
+  padding:14px;
+  border:1px solid var(--line);
+  border-radius:11px;
+  background:#fbfbfb;
+}
+.beginner-ui-guide h3{
+  margin:0 0 7px;
+  font-size:.95rem;
+}
+.beginner-ui-guide p{
+  margin:0;
+  color:#616161;
+  line-height:1.7;
+  font-size:.82rem;
+}
+@media(max-width:760px){
+  .beginner-ui-guide{grid-template-columns:1fr}
+}
+
+/* v62 chat role-count builder */
+.field-help{display:block;margin-top:2px;color:#838383;font-size:.72rem;line-height:1.5}
+.chat-role-count-grid{
+  display:grid;
+  grid-template-columns:repeat(5,minmax(0,1fr));
+  gap:9px;
+}
+.chat-role-count-grid>label{
+  min-width:0;
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+  padding:10px;
+  border:1px solid var(--line);
+  border-radius:10px;
+  background:#fbfbfb;
+}
+.chat-role-count-grid>label>span{
+  min-width:0;
+  font-size:.76rem;
+  font-weight:900;
+  line-height:1.3;
+}
+.chat-role-count-grid select{min-width:0;width:100%}
+@media(max-width:1000px){
+  .chat-role-count-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:620px){
+  .chat-role-count-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:380px){
+  .chat-role-count-grid{grid-template-columns:1fr}
+}
+
+/* v64 utility command cards */
+.utility-command-grid{display:grid;gap:10px;margin-top:14px}
+.utility-command-card{display:grid;gap:11px;min-width:0;padding:15px;border:1px solid var(--line);border-radius:12px;background:#ffffff}
+.utility-command-card h3{margin:0 0 5px;font-size:1rem}
+.utility-command-card p{margin:0;font-size:.88rem;line-height:1.7;color:#616161}
+.utility-command-line{display:flex;align-items:center;justify-content:space-between;gap:10px;min-width:0;padding:9px 10px;border:1px solid #e3e3e3;border-radius:9px;background:#f8f8f8}
+.utility-command-line code{min-width:0;overflow-wrap:break-word;font-size:.86rem;color:#282828}
+.utility-command-line .tool-btn{flex:0 0 auto;padding:8px 11px;font-size:.74rem}
+@media(max-width:560px){
+  .utility-command-line{align-items:stretch;flex-direction:column}
+  .utility-command-line .tool-btn{width:100%}
+}
+
+
+/* v95 category card type labels and mobile density */
+.category-index .goal-card-meta{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.category-index .goal-kind{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;padding:3px 7px;border:1px solid #d3d3d3;border-radius:999px;background:#f8f8f8;color:#636363;font-size:.62rem;font-weight:900;letter-spacing:.10em;line-height:1.2}
+.category-index .goal-kind-tool{border-color:#dadada;background:#f8f8f8;color:#5f5f5f}
+@media(max-width:760px){
+  .category-index .goal-card p{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;line-height:1.55}
+  .category-index .goal-kind{font-size:.58rem;padding:3px 6px}
+}
+
+

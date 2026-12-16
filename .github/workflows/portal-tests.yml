@@ -19,6 +19,7 @@ jobs:
           python -m pip install playwright
           python -m playwright install --with-deps chromium
       - run: |
+          python scripts/sync_layout.py
           python scripts/sync_site_updates.py --check
           python scripts/build_reward_index.py
           git diff --exit-code

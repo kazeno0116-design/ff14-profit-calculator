@@ -1,0 +1,12 @@
+<aside class="sidebar" id="sidebar">
+<div class="brand">
+<button aria-controls="sidebar" aria-expanded="true" aria-label="サイドバーを閉じる" class="brand-mark" id="brandToggle" type="button"></button>
+<h1>FINAL FANTASY XIV</h1>
+<p>個人用ツールポータル</p>
+</div>
+{nav}
+<div class="sidebar-note">
+        FF14 初心者〜中級者向け<br/>
+        情報・効率化ツールポータル
+      </div>
+</aside>

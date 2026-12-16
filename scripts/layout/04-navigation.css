@@ -1,0 +1,245 @@
+/* ===== V168: preserve the established sidebar mobile behavior =====
+   - No duplicate generic toggle on the home page (handled in portal.js).
+   - Keep the sidebar brand/toggle reachable while the sidebar itself scrolls.
+   This changes only sidebar positioning behavior; navigation/content styling is untouched. */
+@media(max-width:900px){
+  .sidebar > .brand{
+    position:sticky!important;
+    top:-18px!important;
+    z-index:6!important;
+    background:linear-gradient(180deg,var(--v124-sidebar-top),rgba(28,28,28,.97))!important;
+  }
+}
+
+/* v170: open/close sidebar controls use exactly the same visual colors. */
+.portal-brand-toggle,
+.portal-reopen-sidebar,
+.mobile-menu-toggle.portal-square-toggle{
+  border-color:rgba(199,199,199,.55)!important;
+  background:linear-gradient(145deg,rgba(199,199,199,.13),rgba(199,199,199,.08)),rgba(9,9,9,.94)!important;
+  box-shadow:0 0 24px rgba(199,199,199,.2),0 0 36px rgba(199,199,199,.12),inset 0 0 18px rgba(255,255,255,.04)!important;
+}
+.portal-brand-toggle::before,
+.portal-reopen-sidebar::before{
+  border-color:rgba(199,199,199,.7)!important;
+  background:rgba(199,199,199,.05)!important;
+}
+.portal-brand-toggle::after,
+.portal-reopen-sidebar::after{
+  background:linear-gradient(135deg,#f7f7f7,#c8c8c8)!important;
+  box-shadow:0 0 16px rgba(199,199,199,.85)!important;
+}
+
+/* ===== V174: sidebar consistency only =====
+   Desktop sidebar stays stationary with the page; it does not become its own scroll area.
+   Open/close control geometry matches the home sidebar control.
+   Sidebar FINAL FANTASY XIV title uses the same typeface as home. */
+@media (min-width:901px){
+  .sidebar{
+    overflow-y:hidden!important;
+    overscroll-behavior:none!important;
+  }
+}
+
+/* ===== V181: laptop pages keep their desktop content layout while only the
+   sidebar becomes an overlay. The established PC crystal control is retained. */
+@media (min-width:901px) and (max-width:1440px){
+  .layout{
+    display:grid!important;
+    grid-template-columns:minmax(0,1fr)!important;
+    min-height:100vh;
+  }
+  body.portal-sidebar-collapsed .layout{
+    grid-template-columns:minmax(0,1fr)!important;
+  }
+  .main{
+    grid-column:1!important;
+    width:auto!important;
+    min-width:0!important;
+    padding:30px clamp(18px,2.4vw,42px) 56px!important;
+    padding-left:clamp(76px,5vw,92px)!important;
+  }
+  body.portal-sidebar-collapsed .main{
+    padding-left:clamp(76px,5vw,92px)!important;
+  }
+  .sidebar{
+    position:fixed!important;
+    top:0!important;
+    left:0!important;
+    width:268px!important;
+    height:100dvh!important;
+    transform:translateX(-105%)!important;
+    opacity:1!important;
+    pointer-events:auto!important;
+    overflow-y:auto!important;
+    overscroll-behavior:contain!important;
+    z-index:1002!important;
+    box-shadow:20px 0 55px rgba(0,0,0,.35)!important;
+  }
+  body.mobile-nav-open .sidebar{transform:translateX(0)!important}
+  .portal-brand-toggle{
+    display:none!important;
+  }
+  .portal-reopen-sidebar,
+  body.portal-sidebar-collapsed .portal-reopen-sidebar{
+    display:grid!important;
+    position:fixed!important;
+    top:18px!important;
+    left:18px!important;
+    z-index:2400!important;
+  }
+  body.mobile-nav-open .portal-reopen-sidebar{
+    opacity:1!important;
+    pointer-events:auto!important;
+  }
+  .mobile-menu-toggle.portal-square-toggle{
+    display:none!important;
+  }
+  .mobile-nav-overlay{
+    display:block!important;
+    position:fixed!important;
+    inset:0!important;
+    z-index:1000!important;
+    background:rgba(7,7,7,.58)!important;
+    opacity:0;
+    pointer-events:none;
+    transition:opacity .2s ease;
+  }
+  body.mobile-nav-open .mobile-nav-overlay{
+    opacity:1;
+    pointer-events:auto;
+  }
+  body.mobile-nav-open{overflow:hidden}
+  .sidebar>.brand{
+    position:sticky!important;
+    top:-18px!important;
+    z-index:6!important;
+    padding-top:62px!important;
+    background:linear-gradient(180deg,var(--v124-sidebar-top),rgba(28,28,28,.97))!important;
+  }
+}
+
+/* ===== V177: glossary rows match the white cards used in the beginner TOC ===== */
+body.section-dark-ui .term-list{
+  gap:10px;
+}
+body.section-dark-ui .term-row,
+body.section-dark-ui .term-row-detailed{
+  padding:15px 17px!important;
+  background:#ffffff!important;
+  border:1px solid #d8d8d8!important;
+  border-radius:0!important;
+  color:#111111!important;
+  box-shadow:none!important;
+}
+body.section-dark-ui .term-row strong,
+body.section-dark-ui .term-row-detailed strong,
+body.section-dark-ui .term-row-detailed span b{
+  color:#111111!important;
+}
+body.section-dark-ui .term-row span,
+body.section-dark-ui .term-row small,
+body.section-dark-ui .term-row-detailed span,
+body.section-dark-ui .term-row-detailed span small{
+  color:#5f5f5f!important;
+}
+body.section-dark-ui .term-row:target{
+  background:#f3f3f3!important;
+  outline:2px solid #ffffff!important;
+  outline-offset:2px;
+}
+
+/* ===== V176: linked, readable page hierarchy without a separate back button ===== */
+.crumb{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:6px 9px;
+  color:#6f6f6f;
+  line-height:1.55;
+}
+.crumb-item{
+  display:inline-flex;
+  align-items:center;
+  min-width:0;
+}
+.crumb-item:not(:last-child)::after{
+  content:"›";
+  margin-left:9px;
+  color:#a0a0a0;
+  font-weight:700;
+}
+.crumb a{
+  color:#4f4f4f;
+  font-weight:700;
+  text-decoration:none;
+  text-underline-offset:3px;
+}
+.crumb a:hover{
+  color:#111111;
+  text-decoration:underline;
+}
+.crumb a:focus-visible{
+  outline:2px solid #555555;
+  outline-offset:3px;
+  border-radius:2px;
+}
+.crumb .is-current{
+  color:#272727;
+  font-weight:800;
+  overflow-wrap:anywhere;
+}
+@media(max-width:900px){
+  .crumb{
+    min-height:46px;
+    margin-left:calc(60px + env(safe-area-inset-left));
+    margin-bottom:14px;
+    font-size:.84rem;
+    align-content:center;
+  }
+}
+
+.portal-brand-toggle,
+.portal-reopen-sidebar{
+  width:46px!important;
+  height:46px!important;
+  border-radius:0!important;
+  border:1px solid rgba(199,199,199,.55)!important;
+  background:linear-gradient(145deg,rgba(199,199,199,.13),rgba(199,199,199,.08)),rgba(9,9,9,.94)!important;
+  box-shadow:0 0 24px rgba(199,199,199,.2),0 0 36px rgba(199,199,199,.12),inset 0 0 18px rgba(255,255,255,.04)!important;
+}
+.portal-brand-toggle::before,
+.portal-reopen-sidebar::before{
+  width:22px!important;
+  height:22px!important;
+  border:1px solid rgba(199,199,199,.7)!important;
+  background:rgba(199,199,199,.05)!important;
+}
+.portal-brand-toggle::after,
+.portal-reopen-sidebar::after{
+  width:8px!important;
+  height:8px!important;
+  background:linear-gradient(135deg,#f7f7f7,#c8c8c8)!important;
+  box-shadow:0 0 18px rgba(199,199,199,.9)!important;
+}
+.sidebar .brand strong{
+  font-family:Georgia,"Times New Roman",serif!important;
+  font-size:16px!important;
+  letter-spacing:.11em!important;
+  font-weight:600!important;
+}
+
+/* ===== V175/V181: wide desktop sidebar is viewport-fixed beside content ===== */
+@media (min-width:1441px){
+  .sidebar{
+    position:fixed!important;
+    top:0!important;
+    left:0!important;
+    width:268px!important;
+    height:100vh!important;
+  }
+  .main{
+    grid-column:2!important;
+  }
+}
+
