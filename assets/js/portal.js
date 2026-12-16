@@ -3,7 +3,7 @@ window.PortalDB=(()=>{
  const root=new URL('../../',document.currentScript.src),cache=new Map();
  function load(dataset){
   if(!cache.has(dataset)){
-   cache.set(dataset,fetch(new URL('assets/data/'+dataset+'.json',root),{signal:AbortSignal.timeout?.(18000)})
+   cache.set(dataset,fetch(new URL('assets/data/'+dataset+'.json'+(dataset==='recipes'?'?v=2':''),root),{signal:AbortSignal.timeout?.(18000)})
     .then(r=>{if(!r.ok)throw Error('データを読み込めませんでした。');return r.json()})
     .catch(e=>{cache.delete(dataset);throw e}));
   }

@@ -81,7 +81,9 @@ async function recipeByItem(id,label='',isRoot=false){
     const matching=rows.filter(r=>craftMatches(r.fields?.CraftType,activeRootCraft));
     if(!matching.length)throw new RootRecipeUnavailable(label||await itemName(id),CRAFT_LABELS[activeRootCraft]);
     if(matching.length===1)return matching[0];
-    return chooseIntermediateRecipe(id,label,matching);
+    const selected=matching[recipeChoice.get(id)];
+    if(selected)return selected;
+    throw new RecipeChoiceNeeded(id,label,matching);
   }
   return chooseIntermediateRecipe(id,label,rows);
 }
@@ -158,11 +160,11 @@ async function recipeChoiceCard(itemId,label,options,token){
       const id=relId(ings[j]),amount=+(amts[j]||0);if(!id||!amount)continue;
       parts.push(`${await itemName(id)} ×${amount}`);
     }
-    rows.push(`<button class="recipe-candidate recipe-variant-btn" data-recipe-index="${i}"><span><strong>${FF14Tools.esc(craftName(f.CraftType))} / 1回で${Math.max(1,+f.AmountResult||1)}個</strong><small>${FF14Tools.esc(parts.join('、')||'素材情報なし')}</small></span><span>この方法を使う →</span></button>`);
+    rows.push(`<button class="recipe-candidate recipe-variant-btn" data-recipe-index="${i}"><span><strong>${FF14Tools.esc(craftName(f.CraftType))} / 1回で${Math.max(1,+f.AmountResult||1)}個</strong><small>${FF14Tools.esc(PortalRecipes.conditions(options[i]))}</small><small>${FF14Tools.esc(parts.join('、')||'素材情報なし')}</small></span><span>この方法を使う →</span></button>`);
   }
   if(token!==revision)return;
   revealResult(recipeSearchResult);
-  recipeSearchResult.innerHTML=`<div class="lookup-summary"><strong>${FF14Tools.esc(label)}：製作方法を選択</strong><span>${options.length}候補</span></div><p class="muted-copy">この中間素材には、素材構成が異なる複数の製作方法があります。この場合だけ使用する方法を選択してください。</p><div class="recipe-candidates">${rows.join('')}</div>`;
+  recipeSearchResult.innerHTML=`<div class="lookup-summary"><strong>${FF14Tools.esc(label)}：製作方法を選択</strong><span>${options.length}候補</span></div><p class="muted-copy">製作条件や素材を確認し、使用するレシピを選んでください。</p><div class="recipe-candidates">${rows.join('')}</div>`;
   recipeSearchResult.querySelectorAll('.recipe-variant-btn').forEach(b=>b.onclick=async()=>{recipeChoice.set(itemId,+b.dataset.recipeIndex);await calculate(activeCandidate)});
 }
 

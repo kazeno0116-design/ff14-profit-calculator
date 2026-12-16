@@ -33,8 +33,9 @@
   }
   group('ページ・ガイド',(pages||[]).filter(([,t,k])=>match(t+' '+k)),(s,[path,t])=>action(s,t,path));
   group('コンテンツ',(rewards?.duties||[]).filter(([,n])=>match(n)),(s,[k,n])=>action(s,n,'battle/'+k+'/',{wishlistDuty:n},'#wishlist-source'));
+  function variant(r){return r.variant?' '+PortalRecipes.conditions(r):''}
   if(craft){
-   const {items,byItem,uses}=craft;
+   const {items,byItem,byRecipe,uses}=craft;
    const hits=[];
    for(const [id,name] of items.values()){
     const key=normalize(name);
@@ -46,7 +47,7 @@
     row.append(node('strong',name));
     action(row,'入手先','battle/reverse/',{q:name});
     action(row,'詳細','battle/item/',{id,name});
-    for(const r of byItem.get(id)||[])action(row,PortalRecipes.jobs[r.job]+'で製作','crafter/materials/',{recipe:r.id});
+    for(const r of byItem.get(id)||[])action(row,PortalRecipes.jobs[r.job]+'で製作'+variant(r),'crafter/materials/',{recipe:r.id});
     const nodes=FF14Catalog.nodes.filter(n=>n.itemId===id);
     if(nodes.length)action(row,'採集場所・時間','gatherer/timed-nodes/',{item:id});
     if(uses.has(id)){
@@ -54,8 +55,9 @@
      details.append(node('summary','この素材を使う製作物（'+uses.get(id).size+'件）'));
      details.ontoggle=()=>{
       if(!details.open||details.children.length>1)return;
-      for(const item of uses.get(id)){
-       for(const r of byItem.get(item))action(details,items.get(item)[1]+'（'+PortalRecipes.jobs[r.job]+'）','crafter/materials/',{recipe:r.id});
+      for(const recipeId of uses.get(id)){
+       const r=byRecipe.get(recipeId);
+       action(details,items.get(r.item)[1]+'（'+PortalRecipes.jobs[r.job]+'）'+variant(r),'crafter/materials/',{recipe:r.id});
       }
      };
      row.append(details);

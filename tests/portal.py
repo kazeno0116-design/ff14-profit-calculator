@@ -95,6 +95,16 @@ with sync_playwright() as w:
  assert not errors,errors
  assert p.locator('.shopping-line a').first.evaluate("el=>getComputedStyle(el).color")=='rgb(25, 25, 25)'
  p.click('.shopping-line input >> nth=0')
+ # Keep the saved quantity, expansion depth and checkbox in sync without reloading.
+ resume=p.get_by_text('前回の買い物リストを開く',exact=True)
+ assert resume.count()==1 and 'qty=3&' in resume.get_attribute('href')
+ p.fill('#recipeItemQty','5');p.select_option('#recipeDepth','8');p.click('#recipeItemSearch')
+ p.get_by_text('メープル原木 × 15',exact=True).click()
+ assert resume.count()==1 and 'qty=5&depth=8' in resume.get_attribute('href')
+ resume.click()
+ p.wait_for_selector('.shopping-line input')
+ assert p.input_value('#recipeItemQty')=='5' and p.input_value('#recipeDepth')=='8'
+ assert p.locator('.shopping-line input').first.is_checked()
  p.reload();p.click('text=前回の買い物リストを開く')
  p.wait_for_selector('.shopping-line input');assert p.locator('.shopping-line input').first.is_checked()
  p.click('text=製作利益を計算');p.click('text=このレシピの素材を入力')
@@ -110,6 +120,45 @@ with sync_playwright() as w:
   if term=='メープル材':assert p.locator('.portal-hit strong').first.inner_text()==term
   assert p.evaluate('document.documentElement.scrollWidth<=innerWidth')
  print('global OK')
+ for width in [320,375,1440]:
+  p.set_viewport_size({'width':width,'height':840})
+  p.goto(base)
+  assert p.locator('#site-updates .site-update-item').count()==3
+  def lookup(term):
+   p.fill('#portalQuery',term);p.press('#portalQuery','Enter')
+   p.locator('.portal-hit').get_by_text(term,exact=True).first.wait_for(timeout=2500)
+  lookup('ギガントードレザー')
+  p.locator('.portal-hit summary').first.click()
+  prism=p.locator('.portal-hit details a').filter(has_text='ミラージュプリズム（')
+  prism.first.wait_for()
+  assert prism.all_inner_texts()==['ミラージュプリズム（革細工師）']
+  assert prism.first.get_attribute('href').endswith('recipe=30333')
+  lookup('統一規格の金属板')
+  variants=p.locator('.portal-hit > a').filter(has_text='鍛冶師で製作')
+  assert len(set(variants.all_inner_texts()))==4
+  assert p.evaluate('document.documentElement.scrollWidth<=innerWidth')
+  variants.filter(has_text='工数23400').click()
+  p.wait_for_selector('.shopping-line')
+  assert 'recipe=36255' in p.get_by_text('マクロを生成',exact=True).get_attribute('href')
+  p.click('#recipeItemSearch')
+  p.wait_for_selector('.recipe-variant-btn')
+  assert p.locator('.recipe-variant-btn').count()==4
+  assert p.evaluate('document.documentElement.scrollWidth<=innerWidth')
+  p.locator('.recipe-variant-btn').filter(has_text='工数4026').click()
+  assert 'recipe=36228' in p.get_by_text('製作利益を計算',exact=True).get_attribute('href')
+  assert not p.get_by_text('マクロを生成',exact=True).count()
+ for rid,mode,values in [(36214,'cosmic',[9100,16300,35]),(36194,'cosmicExpert',[9900,20300,80]),(35830,'100s2',[7500,16500,70])]:
+  p.goto(base+'crafter/macro/?recipe='+str(rid))
+  p.wait_for_function("document.querySelector('#difficulty').value!==''")
+  assert p.input_value('#recipeLevel')==mode
+  assert p.is_visible('#cosmicActionField')==mode.startswith('cosmic')
+  assert [int(p.input_value('#'+key)) for key in ('difficulty','maxQuality','durability')]==values
+ for rid in [36200,36228]:
+  p.goto(base+'crafter/macro/?recipe='+str(rid))
+  p.get_by_text('このレシピは自動設定の対象外',exact=False).wait_for()
+  assert p.input_value('#difficulty')==''
+ print('recipe regressions OK',flush=True)
+
  assert not errors,errors
  go('crafter/macro')
  p.select_option('#recipeLevel','100')
