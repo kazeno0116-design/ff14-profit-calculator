@@ -1,12 +1,12 @@
 /* Shared palette. Layered declarations supersede the older per-tool !important rules
    without changing the hiding, stacking and validation logic of individual tools. */
 :root{
- --deep:#121819;--surface:#1e2a2a;--raised:#263735;--edge:#bba37563;
- --ivory:#faf1de;--mist:#d0d9d5;--gold:#e6c68a;
+ --deep:#0b1212;--surface:#233835;--raised:#324b44;--edge:#b2a17a;
+ --ivory:#faf1de;--mist:#dce6e1;--gold:#f0cd87;
  --serif:Georgia,"Yu Mincho","Hiragino Mincho ProN","Noto Serif CJK JP",serif;
 }
 @layer evergreen {
- body{background:radial-gradient(ellipse at 50% 0,#243535,transparent 68%) var(--deep) fixed!important;color:var(--ivory)!important}
+ body{background:radial-gradient(ellipse at 50% 0,#142422,transparent 68%) var(--deep) fixed!important;color:var(--ivory)!important}
  .layout,.main{background:transparent!important}
  .sidebar,.portal-reopen-sidebar,.reopen-sidebar,.portal-brand-toggle,.brand-mark{
   background:#101919!important;color:var(--gold)!important;border-color:var(--edge)!important
@@ -48,7 +48,7 @@
  .v122-term-link,.v122-inline-link,.v122-content-copy a,.v148-accordion-body a,.v148-accordion-mark,.site-update-item time{
   color:var(--gold)!important;text-decoration-color:currentColor!important
  }
- .v122-toc-item,.v122-guide-image,.v122-content-media,.v148-aetheryte-media,.v122-quest-type,.site-update-item{background:#172120!important}
+ .v122-content-media,.v148-aetheryte-media,.v122-quest-type,.site-update-item{background:#172120!important}
  main img{object-fit:contain!important}
  .v122-content-media img,.v148-aetheryte-media img{width:100%!important;height:auto!important;max-height:65vh!important;transform:none!important}
  .v122-content-media,.v148-aetheryte-media{height:auto!important;max-height:none!important;aspect-ratio:auto!important}
@@ -67,11 +67,32 @@
   .illustrated-header{grid-template-columns:minmax(0,1fr)!important}
   .illustrated-header>img{max-height:240px!important}
  }
+ /* Separate the page, grouping panels and individual interactive items. */
+ .v122-toc-panel,.site-updates-archive-list,.content>.article-card:has(.goal-grid){
+  background:#132320!important;border:1px solid #667971!important
+ }
+ .v122-guide-image{background:#152422!important}
+ .tile,.shortcuts a,.goal-card,.v122-guide-card,.v122-toc-item,.v148-info-accordion,
+ .raid-series-card,.special-card,.quick-guide,.recipe-candidate,.official-link-card,.utility-command-card{
+  border:1px solid var(--edge)!important;
+  box-shadow:0 4px 10px #0005,inset 0 1px #ffffff0d!important
+ }
+ .v122-toc-item strong,.shortcuts b{color:#fff8e8!important}
+ .v122-toc-item .v122-arrow{color:var(--gold)!important}
+ .v122-toc-item small{font-size:.875rem!important}
+ .v148-info-accordion[open]>summary{border-bottom:1px solid var(--edge)!important}
+ .v148-info-accordion[open]>.v148-accordion-body{background:#152422!important}
+ .v122-definition-grid>*,.v148-job-sampler>div,.v122-quest-type,.highend-entry,.timed-node-card,
+ .party-action-row,.recipe-step-card,.result-item,.acquisition-item{
+  border-color:var(--edge)!important
+ }
+ .battle-reward-panel .battle-reward-duty-name{color:#25453e!important;font-weight:700}
+ .portal-home .tile:after{background:linear-gradient(transparent 12%,#06131126 32%,#071111f5 86%)}
  @media(hover:hover){
   :is(.tile,.shortcuts a,.goal-card,.v122-guide-card,.v122-toc-item,.raid-series-card,.recipe-candidate,.site-update-item,.wish):hover{
     border-color:var(--gold)!important;box-shadow:0 5px 16px #0004!important;transform:translateY(-2px)!important
   }
-  :is(.goal-card,.v122-toc-item,.raid-series-card,.recipe-candidate,.shortcuts a):hover{background:var(--raised)!important}
+  :is(.goal-card,.v122-guide-card,.v122-toc-item,.raid-series-card,.recipe-candidate,.shortcuts a):hover{background:var(--raised)!important}
   .topline nav a:hover,.panel-link:hover,.news-readmore:hover,.site-update-archive-link:hover,.crumb a:hover{text-decoration:underline!important;text-underline-offset:5px}
   .tool-btn.primary:hover,.portal-home .tile:hover span,#portalSearch button[type=submit]:hover{background:#f8daa5!important}
  }
@@ -115,13 +136,17 @@
   width:100%!important;height:100%!important;
   object-fit:contain!important;object-position:center;transform:none!important
  }
- .v122-guide-card-copy{padding:16px}
+ .v122-guide-card-copy{padding:16px;border-radius:0!important;background:transparent!important}
+ .v122-guide-card .v122-guide-card-copy strong{color:#fff8e8!important;font-size:1.05rem!important}
+ .v122-guide-card .v122-guide-card-copy span{color:var(--mist)!important}
+ .v122-guide-card-copy em{border-top:1px solid #789088;padding-top:9px}
+ .v122-guide-card-copy span{margin-bottom:14px;text-wrap:balance}
  .v122-guide-card-copy strong{
-  line-height:1.5;min-height:3em;word-break:normal;overflow-wrap:anywhere;
+  line-height:1.5;min-height:3em;word-break:normal!important;overflow-wrap:anywhere!important;
   text-wrap:balance
  }
- .v122-guide-card-copy span{font-size:.875rem;line-height:1.6}
- .v122-guide-card-copy em{color:var(--gold);font-size:.825rem}
+ .v122-guide-card-copy span{font-size:.875rem!important;line-height:1.6}
+ .v122-guide-card-copy em{color:var(--gold);font-size:.875rem!important}
  @container (max-width:1110px){
   .v122-guide-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}
   .v122-guide-image{height:clamp(160px,22cqw,216px)!important}
@@ -135,7 +160,7 @@
   .v122-guide-image{height:clamp(164px,54cqw,208px)!important}
   .v122-guide-card-copy strong{min-height:1.5em}
  }
- @container (max-width:310px){
+ @container (max-width:320px){
   .v122-guide-card-copy strong{min-height:3em}
  }
 }
