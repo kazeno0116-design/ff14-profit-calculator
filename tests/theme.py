@@ -6,6 +6,16 @@ def check_theme(p, base):
         assert p.locator('.mosaic .tile').count() == 5
         assert p.locator('.shortcuts a').count() == 4
         assert p.locator('#site-updates a.site-update-item').first.get_attribute('href')
+        p.wait_for_selector('#newsUpdatedAt:not(:empty)')
+        p.click('#newsPause')
+        p.click('.news-dot:first-child')
+        p.click('#newsNext')
+        assert p.locator('.news-slide.is-active').get_attribute('data-index') == '1'
+        p.click('#newsPrev')
+        assert p.locator('.news-slide.is-active').get_attribute('data-index') == '0'
+        assert p.evaluate("""[...document.querySelectorAll('.bulletins .site-update-item,.news-slide.is-active')]
+            .every(el=>parseFloat(getComputedStyle(el).paddingInlineStart)>=16 &&
+                       parseFloat(getComputedStyle(el).paddingInlineEnd)>=16)""")
         if width <= 1440:
             p.click('#menuButton')
             assert p.is_visible('#brandToggle')
