@@ -1,0 +1,37 @@
+"""Check the rendered portal and the guide with nested disclosure panels."""
+def check_theme(p, base):
+    for width in (320, 1024, 1440, 1920):
+        p.set_viewport_size(dict(width=width, height=900))
+        p.goto(base)
+        assert p.locator('.mosaic .tile').count() == 5
+        assert p.locator('.shortcuts a').count() == 4
+        assert p.locator('#site-updates a.site-update-item').first.get_attribute('href')
+        if width <= 1440:
+            p.click('#menuButton')
+            assert p.is_visible('#brandToggle')
+            p.keyboard.press('Escape')
+            assert not p.is_visible('#brandToggle')
+            assert p.evaluate("document.activeElement.id === 'menuButton'")
+        else:
+            p.click('#brandToggle')
+            p.click('#reopenSidebar')
+            assert p.is_visible('#brandToggle')
+        p.evaluate("""async () => {
+          for (const card of document.querySelectorAll('.tile')) {
+            const src = getComputedStyle(card, '::before').backgroundImage;
+            if (!src.startsWith('url(')) throw Error(src);
+            const image = new Image();
+            image.src = src.slice(5,-2);
+            await image.decode();
+          }
+        }""")
+        p.locator('.tile[href="./beginner/"]').click()
+        p.wait_for_url('**/beginner/')
+        p.goto(base+'beginner/start.html')
+        p.evaluate("document.querySelectorAll('details').forEach(d=>d.open=true)")
+        p.evaluate("Promise.all([...document.images].map(img=>img.decode()))")
+        assert p.evaluate("""[...document.images].every(img =>
+            img.clientWidth > 0 && img.clientHeight > 0 &&
+            getComputedStyle(img).objectFit === 'contain')"""), width
+        assert p.evaluate('document.documentElement.scrollWidth <= innerWidth'), width
+    print('theme OK')

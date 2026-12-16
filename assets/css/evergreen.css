@@ -1,0 +1,99 @@
+/* Shared palette. Layered declarations supersede the older per-tool !important rules
+   without changing the hiding, stacking and validation logic of individual tools. */
+:root{
+ --deep:#121819;--surface:#1e2a2a;--raised:#263735;--edge:#bba37563;
+ --ivory:#faf1de;--mist:#d0d9d5;--gold:#e6c68a;
+ --serif:Georgia,"Yu Mincho","Hiragino Mincho ProN","Noto Serif CJK JP",serif;
+}
+@layer evergreen {
+ body{background:radial-gradient(ellipse at 50% 0,#243535,transparent 68%) var(--deep) fixed!important;color:var(--ivory)!important}
+ .layout,.main{background:transparent!important}
+ .sidebar,.portal-reopen-sidebar,.reopen-sidebar,.portal-brand-toggle,.brand-mark{
+  background:#101919!important;color:var(--gold)!important;border-color:var(--edge)!important
+ }
+ .sidebar{border-right:1px solid var(--edge)!important}
+ .sidebar :is(.nav a,.brand,.brand strong,.brand h1,.brand span,.brand p,.sidebar-note){color:var(--ivory)!important}
+ .sidebar :is(.nav-icon,.nav-label),.crumb a,.eyebrow,.article-kicker,.goal-label,.purpose-kind,.site-updates-return,.v122-panel-title,.v122-arrow{color:var(--gold)!important}
+ .nav a:is(:hover,.active,.is-selected,:focus-visible){background:#32423c!important;box-shadow:inset 3px 0 var(--gold)!important;color:var(--ivory)!important}
+ .crumb,.crumb span,.site-rights,.site-rights *,.footer{color:var(--mist)!important;border-color:var(--edge)!important;background:transparent!important}
+ .crumb{background:var(--deep)!important}
+ .hero,.illustrated-header{
+  background:linear-gradient(115deg,#223632,#14201f)!important;color:var(--ivory)!important;
+  border:1px solid var(--edge)!important;border-radius:9px!important;box-shadow:none!important
+ }
+ .hero:not(.illustrated-header){padding:clamp(22px,3vw,48px)!important;min-height:0!important}
+ .hero h1,.illustrated-header h1{font-family:var(--serif)!important;color:var(--ivory)!important;font-size:clamp(24px,3vw,46px)!important;line-height:1.4!important;overflow-wrap:anywhere!important}
+ .hero p,.illustrated-header p{color:var(--mist)!important}
+ .illustrated-header{
+  display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,46%)!important;gap:0!important;
+  padding:0!important;align-items:center!important;min-height:0!important;height:auto!important;overflow:hidden!important
+ }
+ .illustrated-header:before,.illustrated-header:after{content:none!important}
+ .illustrated-header>div{padding:clamp(20px,3vw,46px)!important;background:none!important;min-width:0!important}
+ .illustrated-header>img{display:block!important;width:100%!important;height:auto!important;max-height:380px!important;object-fit:contain!important}
+ .article-card,.toolbox,.quick-guide,.expansion-panel,.raid-series-card,.highend-row,.special-card,
+ .official-link-card,.utility-command-card,.fish-info,.fish-direct-item,.dungeon-detail,.drop-item,.recipe-candidate,
+ .content-intro-band,.timed-expansion,.tool-result,.goal-card,.site-updates-archive-list,.site-update-item,
+ .v122-toc-panel,.v122-guide-card,.v122-toc-item,.v148-info-accordion,.v148-accordion-body,.v122-faq,
+ .v122-definition-grid>*,.v122-quest-type,.v148-aetheryte-block,.v148-homepoint-block,.v148-job-sampler,
+ .v122-guide-card-copy,.v122-content-copy,.v148-info-accordion summary,.v122-faq summary{
+   background:var(--surface)!important;border-color:var(--edge)!important;color:var(--ivory)!important;
+   box-shadow:none!important;border-radius:8px!important
+ }
+ .goal-card,.v122-guide-card,.v122-toc-item,.v148-info-accordion,.article-card{border:1px solid var(--edge)!important}
+ .goal-card :is(h2,h3,p,strong),.v122-guide-card :is(h2,h3,p,span,strong),.v122-toc-item :is(span,strong),
+ .v122-content-copy :is(h2,h3,p,li,strong,b,span,dd,dt),.v148-info-accordion :is(summary,span,p,strong,h2,h3,li),
+ .v122-faq :is(p,summary,strong),.v122-quest-type :is(h3,p,span,strong),.v122-content-section :is(h2,h3,p,li),
+ .v148-job-sampler :is(p,span,strong),.site-update-item :is(p,h2,h4){color:var(--ivory)!important}
+ .v122-term-link,.v122-inline-link,.v122-content-copy a,.v148-accordion-body a,.v148-accordion-mark,.site-update-item time{
+  color:var(--gold)!important;text-decoration-color:currentColor!important
+ }
+ .v122-toc-item,.v122-guide-image,.v122-content-media,.v148-aetheryte-media,.v122-quest-type,.site-update-item{background:#172120!important}
+ main img{object-fit:contain!important}
+ .v122-content-media img,.v122-guide-image img,.v148-aetheryte-media img{width:100%!important;height:auto!important;max-height:65vh!important;transform:none!important}
+ .v122-guide-image,.v122-content-media,.v148-aetheryte-media{height:auto!important;max-height:none!important;aspect-ratio:auto!important}
+ .v122-panel-title,.section-title h2,.panel-title,.article-card>h2,.goal-card h2{font-family:var(--serif)!important}
+ .tool-btn.primary,.macro-tab.is-active,#portalSearch button[type=submit],.portal-home .tile span,
+ .timed-segment button.is-active,.portal-home .news-arrow:hover{
+  background:var(--gold)!important;color:#201c14!important;border-color:var(--gold)!important;
+  text-shadow:none!important;box-shadow:none!important;border-radius:5px!important
+ }
+ .portal-home #portalSearch button[type=reset]{background:#21302e!important;color:var(--ivory)!important;border-color:var(--edge)!important}
+ .portal-home .site-update-item{background:none!important}
+ .portal-home .news-panel .panel-subtitle{display:block!important;font-size:12px;color:var(--mist)!important}
+ .portal-box:not(#portalSearch),#portalMatches:not(:empty){background:#f7f4e9!important;border-color:var(--gold)!important;border-radius:7px!important}
+ :is(a,button,input,select,textarea,summary):focus-visible{outline:3px solid #f6b84c!important;outline-offset:2px!important;box-shadow:0 0 0 2px #151f1e!important}
+ @media(max-width:760px){
+  .illustrated-header{grid-template-columns:minmax(0,1fr)!important}
+  .illustrated-header>img{max-height:240px!important}
+ }
+ @media(hover:hover){
+  :is(.tile,.shortcuts a,.goal-card,.v122-guide-card,.v122-toc-item,.raid-series-card,.recipe-candidate,.site-update-item,.wish):hover{
+    border-color:var(--gold)!important;box-shadow:0 5px 16px #0004!important;transform:translateY(-2px)!important
+  }
+  :is(.goal-card,.v122-toc-item,.raid-series-card,.recipe-candidate,.shortcuts a):hover{background:var(--raised)!important}
+  .topline nav a:hover,.panel-link:hover,.news-readmore:hover,.site-update-archive-link:hover,.crumb a:hover{text-decoration:underline!important;text-underline-offset:5px}
+  .tool-btn.primary:hover,.portal-home .tile:hover span,#portalSearch button[type=submit]:hover{background:#f8daa5!important}
+ }
+ :is(.tile,.shortcuts a,.goal-card,.v122-guide-card,.v122-toc-item,.tool-btn,.portal-action,.wish,.site-update-item){
+  transition:background-color .18s,border-color .18s,box-shadow .18s,transform .18s!important
+ }
+ :is(.tile,.shortcuts a,.goal-card,.v122-guide-card,.v122-toc-item,.tool-btn,.portal-action,.wish,.site-update-item):active{transform:scale(.98)!important}
+ @media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto!important}
+  *,*:before,*:after{transition-duration:0s!important;animation-duration:.01ms!important;animation-iteration-count:1!important}
+  :is(.tile,.shortcuts a,.goal-card,.v122-guide-card,.v122-toc-item,.tool-btn,.portal-action,.wish,.site-update-item):is(:hover,:active){transform:none!important}
+ }
+}
+@layer evergreen {
+ .purpose-kind,.goal-label,.goal-kind,.article-kicker{background:#172120!important;color:var(--gold)!important;border-color:var(--edge)!important}
+ .v122-toc-item small,.v122-panel-title small,.v122-guide-card small{color:var(--mist)!important}
+ .v148-job-sampler>div,.v122-content-copy code,.v148-info-accordion code{background:#12201e!important;border-color:var(--edge)!important;color:var(--ivory)!important}
+ .v148-accordion-body:has(>.v148-aetheryte-stack){grid-template-columns:minmax(0,1fr)!important}
+ .v148-aetheryte-stack{grid-column:1/-1!important;min-width:0!important}
+ .v148-aetheryte-media{min-height:0!important}
+ .v148-aetheryte-block,.v148-homepoint-block{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important}
+ @media(max-width:960px){
+  .v148-aetheryte-block,.v148-homepoint-block{grid-template-columns:minmax(0,1fr)!important}
+ }
+}
