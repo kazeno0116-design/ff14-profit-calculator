@@ -27,6 +27,18 @@ def check_theme(p, base):
         }""")
         p.locator('.tile[href="./beginner/"]').click()
         p.wait_for_url('**/beginner/')
+        p.evaluate("document.fonts.ready")
+        assert p.evaluate("""() => {
+          const cards = [...document.querySelectorAll('.v122-guide-card')];
+          const rect = el => el.getBoundingClientRect();
+          const aligned = values => Math.max(...values) - Math.min(...values) < 1;
+          return cards.length === 15 &&
+            aligned(cards.map(c => rect(c.querySelector('.v122-guide-image')).height)) &&
+            ['strong', 'span', 'em'].every(tag => aligned(cards.map(c =>
+              rect(c.querySelector(tag)).top - rect(c).top))) &&
+            cards.every(c => c.scrollHeight <= c.clientHeight + 1 &&
+              getComputedStyle(c.querySelector('img')).objectFit === 'contain');
+        }"""), width
         p.goto(base+'beginner/start.html')
         p.evaluate("document.querySelectorAll('details').forEach(d=>d.open=true)")
         p.evaluate("Promise.all([...document.images].map(img=>img.decode()))")

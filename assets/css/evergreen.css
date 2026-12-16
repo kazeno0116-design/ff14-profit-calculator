@@ -50,8 +50,8 @@
  }
  .v122-toc-item,.v122-guide-image,.v122-content-media,.v148-aetheryte-media,.v122-quest-type,.site-update-item{background:#172120!important}
  main img{object-fit:contain!important}
- .v122-content-media img,.v122-guide-image img,.v148-aetheryte-media img{width:100%!important;height:auto!important;max-height:65vh!important;transform:none!important}
- .v122-guide-image,.v122-content-media,.v148-aetheryte-media{height:auto!important;max-height:none!important;aspect-ratio:auto!important}
+ .v122-content-media img,.v148-aetheryte-media img{width:100%!important;height:auto!important;max-height:65vh!important;transform:none!important}
+ .v122-content-media,.v148-aetheryte-media{height:auto!important;max-height:none!important;aspect-ratio:auto!important}
  .v122-panel-title,.section-title h2,.panel-title,.article-card>h2,.goal-card h2{font-family:var(--serif)!important}
  .tool-btn.primary,.macro-tab.is-active,#portalSearch button[type=submit],.portal-home .tile span,
  .timed-segment button.is-active,.portal-home .news-arrow:hover{
@@ -95,5 +95,47 @@
  .v148-aetheryte-block,.v148-homepoint-block{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important}
  @media(max-width:960px){
   .v148-aetheryte-block,.v148-homepoint-block{grid-template-columns:minmax(0,1fr)!important}
+ }
+}
+
+/* Beginner guide: align all 15 cards, including icons and portrait artwork. */
+@layer evergreen {
+ .v122-guide-section{container-type:inline-size}
+ .v122-guide-grid{
+  grid-template-columns:repeat(5,minmax(0,1fr))!important;
+  grid-auto-rows:1fr;
+  gap:16px!important
+ }
+ .v122-guide-card{min-height:0!important;min-width:0}
+ .v122-guide-image{
+  height:clamp(160px,14cqw,230px)!important;
+  flex:none;padding:8px!important;border-bottom:1px solid var(--edge)
+ }
+ .v122-guide-image img{
+  width:100%!important;height:100%!important;
+  object-fit:contain!important;object-position:center;transform:none!important
+ }
+ .v122-guide-card-copy{padding:16px}
+ .v122-guide-card-copy strong{
+  line-height:1.5;min-height:3em;word-break:normal;overflow-wrap:anywhere;
+  text-wrap:balance
+ }
+ .v122-guide-card-copy span{font-size:.875rem;line-height:1.6}
+ .v122-guide-card-copy em{color:var(--gold);font-size:.825rem}
+ @container (max-width:1110px){
+  .v122-guide-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+  .v122-guide-image{height:clamp(160px,22cqw,216px)!important}
+ }
+ @container (max-width:660px){
+  .v122-guide-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  .v122-guide-image{height:clamp(154px,34cqw,204px)!important}
+ }
+ @container (max-width:440px){
+  .v122-guide-grid{grid-template-columns:1fr!important}
+  .v122-guide-image{height:clamp(164px,54cqw,208px)!important}
+  .v122-guide-card-copy strong{min-height:1.5em}
+ }
+ @container (max-width:310px){
+  .v122-guide-card-copy strong{min-height:3em}
  }
 }
