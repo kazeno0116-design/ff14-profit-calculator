@@ -236,7 +236,8 @@ function getStats(){
 let parts=[];function validate(s){
  if(s.resolutionError)return s.resolutionError;
  if(!Number.isInteger(s.lv)||s.lv<1||s.lv>100)return'クラフターレベルは1～100で入力してください。';
- if(!s.craft||!s.control||!s.cp||!s.dur||!s.diff||!s.target)return'全ステータス、耐久、工数、目標品質を入力してください。';
+ if($('cp').value.trim()===''||!$('cp').validity.valid||!Number.isSafeInteger(s.cp))return 'CPは0以上の整数で入力してください。';
+ if(!s.craft||!s.control||!s.dur||!s.diff||!s.target)return'全ステータス、耐久、工数、目標品質を入力してください。';
  if(!s.rlvl||!s.pd||!s.pm||!s.qd||!s.qm)return'レシピ計算係数を特定できません。';
  if(s.initial>s.target)return'初期品質は目標品質以下にしてください。';
  return''

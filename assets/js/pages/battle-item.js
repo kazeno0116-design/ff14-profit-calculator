@@ -69,10 +69,10 @@ function renderXiv(data){
     : category==='排出停止アイテム'
       ? '<div class="acquisition-source"><div class="acquisition-source-head"><span class="acquisition-category">排出停止</span><strong>排出停止アイテム</strong></div><div class="acquisition-method">公式データベースで排出停止に分類されています。現在の通常入手先としては案内しません。</div></div>'
       : id===47
-        ? '<div class="acquisition-source"><div class="acquisition-source-head"><span class="acquisition-category">旧トークン</span><strong>アラガントームストーン：天道</strong></div><div class="acquisition-method">現在は新規獲得・アイテム交換が終了しており、所持分は数理への交換対象です。</div></div>'
+        ? '<div class="acquisition-source"><div class="acquisition-source-head"><span class="acquisition-category">旧トークン</span><strong>アラガントームストーン：天道</strong></div><div class="acquisition-method">過去のトークンです。最新の交換情報は公式サイトでご確認ください。</div></div>'
         : '';
   box.innerHTML=`<div class="item-detail-head"><div><span class="article-kicker">ITEM</span><h2>${esc(name)}</h2>${desc?`<p>${esc(desc)}</p>`:''}</div>
-    <a class="official-inline-link" href="${officialItemUrl(id,name)}" target="_blank" rel="noopener">公式DBでも確認 →</a></div>
+    <a class="official-inline-link" href="${officialItemUrl(id,name)}" target="_blank" rel="noopener">公式データベース →</a></div>
     ${legacyNotice}
     <div class="item-fact-grid">
       ${fact('ITEM Lv',itemLevel||'—')}
@@ -84,11 +84,27 @@ function renderXiv(data){
     <h3>ボーナス</h3>${statsHtml}`;
 }
 (async()=>{
+  const back='<a class="tool-btn secondary" href="../reverse/">アイテムを検索する</a>';
+  if(!Number.isSafeInteger(id)||id<1){
+    box.innerHTML='<p>アイテム名を検索して、一覧から選んでください。</p>'+back;return;
+  }
+  const official=()=>`<a class="official-inline-link" href="${officialItemUrl(id,fallbackName)}" target="_blank" rel="noopener">公式データベース ↗</a>`;
   await ensureLodestoneItemIds();
-  if(!id){box.innerHTML='<h2>アイテムを特定できませんでした</h2><p>検索結果からアイテム名を選び直してください。</p>';return}
   try{
-    const r=await fetch(`${API}/sheet/Item/${id}?language=ja`);
+    const r=await fetch(`${API}/sheet/Item/${id}?language=ja`,{signal:AbortSignal.timeout?.(8000)});
     if(!r.ok)throw new Error();
-    renderXiv(await r.json());
-  }catch{box.innerHTML='<h2>情報を取得できませんでした</h2><p>日本語公式DBから確認してください。</p>'}
+    const entry=await r.json();
+    if(!entry.fields?.Name)throw new Error();
+    renderXiv(entry);
+  }catch{
+    try{
+      const response=await fetch('../../assets/data/item-index.json');
+      const row=(await response.json()).find(x=>x[0]===id);
+      if(!row)throw new Error();
+      const [,Name,ItemUICategory,LevelItem,LevelEquip]=row;
+      renderXiv({fields:{Name,ItemUICategory,LevelItem,LevelEquip}});
+      box.insertAdjacentHTML('afterbegin','<p>外部データを取得できなかったため、保存済みの基本情報を表示しています。</p>');
+    }catch{box.innerHTML='<p>詳細を取得できませんでした。</p>'+official()}
+  }
+  box.insertAdjacentHTML('beforeend',back);
 })();

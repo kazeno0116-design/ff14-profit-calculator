@@ -1,0 +1,39 @@
+name: Update Japanese item and fishing indexes
+on:
+  schedule:
+    - cron: '37 */3 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: portal-game-indexes
+  cancel-in-progress: false
+
+jobs:
+  indexes:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Build and verify all indexes before publishing
+        run: |
+          python scripts/update_item_index.py
+          python scripts/update_fishing_index.py
+          python scripts/build_reward_index.py
+      - name: Publish verified changes together
+        run: |
+          git add assets/data/{item-index,item-index-meta,fishing-index,fishing-index-meta,reward-index}.json
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update Japanese item, fishing and reward indexes"
+          git pull --rebase origin main
+          git push origin HEAD:main

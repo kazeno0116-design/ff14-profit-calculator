@@ -13,8 +13,27 @@ const CRAFT_NAMES=['木工','鍛冶','甲冑','彫金','革細工','裁縫','錬
 const CRAFT_LABELS=['木工師','鍛冶師','甲冑師','彫金師','革細工師','裁縫師','錬金術師','調理師'];
 function craftName(v){return relName(v)||CRAFT_LABELS[relId(v)]||CRAFT_NAMES[relId(v)]||'製作'}
 function craftMatches(v,idx){const id=relId(v),n=norm(relName(v));return id===idx||n.includes(norm(CRAFT_NAMES[idx]))}
-function isCrystalName(name){return /(シャード|クリスタル|クラスター)$/.test(name)}
-async function fetchJson(url){const r=await fetch(url);if(!r.ok)throw new Error('データを取得できませんでした');return r.json()}
+// The six elemental shards, crystals and clusters. Checked against ItemUICategory in CI.
+function isCrystal(id){return Number.isInteger(id)&&id>=2&&id<=19}
+let revision=0;
+function validQuantity(){
+ const n=Number(recipeItemQty.value);
+ if(Number.isSafeInteger(n)&&n>=1)return true;
+ revealResult(recipeSearchResult);
+ recipeSearchResult.textContent='完成品個数は1以上の整数で入力してください。';
+ return false;
+}
+function invalidateRecipe(){
+ revision++;
+ recipeChoice.clear();activeCandidate=null;candidates=[];
+ recipeItemSearch.disabled=false;recipeItemSearch.textContent='検索する';
+ if(!recipeSearchResult.classList.contains('is-empty'))
+   recipeSearchResult.textContent='条件が変更されました。もう一度検索してください。';
+}
+for(const field of [recipeCraft,recipeDepth,recipeItemQty,recipeItemQuery]){
+ field.addEventListener(field.tagName==='SELECT'?'change':'input',invalidateRecipe);
+}
+async function fetchJson(url){const r=await fetch(url,{signal:AbortSignal.timeout?.(20000)});if(!r.ok)throw new Error('データを取得できませんでした');return r.json()}
 
 async function searchItems(q){
   const nq=norm(q); let rows=[],cursor='',loops=0;
@@ -69,8 +88,7 @@ async function recipeMaterialSignature(rec){
   const f=rec.fields||{},ings=f.Ingredient||[],amts=f.AmountIngredient||[],parts=[];
   for(let i=0;i<ings.length;i++){
     const id=relId(ings[i]),amount=+(amts[i]||0);if(!id||!amount)continue;
-    const n=await itemName(id);
-    if(isCrystalName(n))continue;
+    if(isCrystal(id))continue;
     parts.push(`${id}:${amount}`);
   }
   parts.sort();
@@ -102,7 +120,7 @@ async function recipeByItem(id,label='',isRoot=false){
   return chooseIntermediateRecipe(id,label,rows);
 }
 async function hasRecipe(id){return (await recipesByItem(id)).length>0}
-function isCrystal(name){return isCrystalName(name)}
+
 async function expandStructured(itemId,label,qty,maxDepth,base,steps,crystalTotals){
  // Combine demands at each depth before rounding. Reuse spare output at later depths.
  const surplus=new Map();
@@ -127,7 +145,7 @@ async function expandStructured(itemId,label,qty,maxDepth,base,steps,crystalTota
     const childId=relId(ings[i]),amount=+(amounts[i]||0);
     if(!childId||!amount)continue;
     const need=crafts*amount,n=await itemName(childId);
-    if(isCrystal(n)){
+    if(isCrystal(childId)){
      step.crystals.push({name:n,qty:need});
      crystalTotals[n]=(crystalTotals[n]||0)+need;
     }else{
@@ -166,7 +184,7 @@ function renderCandidates(page=1){
   recipeSearchResult.querySelectorAll('.recipe-candidate').forEach(b=>b.onclick=()=>calculate(candidates[+b.dataset.i]));
   recipeSearchResult.querySelectorAll('.lookup-page-btn[data-page]').forEach(b=>{if(!b.disabled)b.onclick=()=>renderCandidates(+b.dataset.page)});
 }
-async function recipeChoiceCard(itemId,label,options){
+async function recipeChoiceCard(itemId,label,options,token){
   const rows=[];
   for(let i=0;i<options.length;i++){
     const f=options[i].fields||{},ings=f.Ingredient||[],amts=f.AmountIngredient||[],parts=[];
@@ -176,46 +194,57 @@ async function recipeChoiceCard(itemId,label,options){
     }
     rows.push(`<button class="recipe-candidate recipe-variant-btn" data-recipe-index="${i}"><span><strong>${FF14Tools.esc(craftName(f.CraftType))} / 1回で${Math.max(1,+f.AmountResult||1)}個</strong><small>${FF14Tools.esc(parts.join('、')||'素材情報なし')}</small></span><span>この方法を使う →</span></button>`);
   }
+  if(token!==revision)return;
   revealResult(recipeSearchResult);
   recipeSearchResult.innerHTML=`<div class="lookup-summary"><strong>${FF14Tools.esc(label)}：製作方法を選択</strong><span>${options.length}候補</span></div><p class="muted-copy">この中間素材には、素材構成が異なる複数の製作方法があります。この場合だけ使用する方法を選択してください。</p><div class="recipe-candidates">${rows.join('')}</div>`;
   recipeSearchResult.querySelectorAll('.recipe-variant-btn').forEach(b=>b.onclick=async()=>{recipeChoice.set(itemId,+b.dataset.recipeIndex);await calculate(activeCandidate)});
 }
 
 async function calculate(c){
+ const token=++revision;
+ if(!validQuantity())return;
  activeCandidate=c;
  const qty=Math.max(1,+recipeItemQty.value||1),max=+recipeDepth.value,name=c.fields?.Name||'製作品';
  revealResult(recipeSearchResult);recipeSearchResult.innerHTML=`<h3>${FF14Tools.esc(name)} × ${qty}</h3><p>必要素材を計算しています…</p>`;
  try{
   activeRootCraft=+recipeCraft.value||0;
-  const rec=await recipeByItem(c.row_id,name,true);if(!rec){recipeSearchResult.innerHTML='<h3>製作レシピが見つかりませんでした</h3><p>別の候補を選ぶか、アイテム名を少し変えて検索してください。</p>';return}
+  const rec=await recipeByItem(c.row_id,name,true);if(token!==revision)return;if(!rec){recipeSearchResult.innerHTML='<h3>製作レシピが見つかりませんでした</h3><p>別の候補を選ぶか、アイテム名を少し変えて検索してください。</p>';return}
   const base=new Map(),steps=[],crystalTotals={};await expandStructured(c.row_id,name,qty,max,base,steps,crystalTotals);
+  if(token!==revision)return;
   recipeSearchResult.innerHTML=`<div class="lookup-summary"><strong>${FF14Tools.esc(name)} × ${qty}</strong><span>${steps.length}工程</span></div><h3>製作の流れ</h3><div class="recipe-step-grid">${steps.map(x=>stepCard(x,max)).join('')}</div>${Object.keys(crystalTotals).length?`<h3 class="recipe-section-title">クリスタル合計</h3><div class="crystal-total-row">${Object.entries(crystalTotals).map(([n,q])=>`<span><strong>${FF14Tools.esc(n)}</strong> × ${q}</span>`).join('')}</div>`:''}<h3 class="recipe-section-title">用意する基礎素材</h3><div class="base-material-grid">${[...base.values()].map(({name:n,qty:q})=>`<div class="result-item"><strong>${FF14Tools.esc(n)}</strong><span>× ${q}</span></div>`).join('')}</div>`;
  }catch(e){
+   if(token!==revision)return;
    if(e instanceof RootRecipeUnavailable){
      recipeSearchResult.innerHTML=`<h3>${FF14Tools.esc(e.craft)}の製作レシピがありません</h3><p>${FF14Tools.esc(e.label)}は、選択した製作クラスでは製作できません。製作クラスを変更してもう一度検索してください。</p>`;
      return;
    }
-   if(e instanceof RecipeChoiceNeeded){await recipeChoiceCard(e.itemId,e.label,e.options);return}
+   if(e instanceof RecipeChoiceNeeded){try{await recipeChoiceCard(e.itemId,e.label,e.options,token);return}
+    catch{if(token!==revision)return}}
    recipeSearchResult.innerHTML='<h3>計算できませんでした</h3><p>データを取得できなかったため、もう一度実行してください。</p>'
  }
 }
 recipeItemSearch.onclick=async()=>{
+  const token=++revision;
+  if(!validQuantity())return;
   const q=recipeItemQuery.value.trim();if(!q){revealResult(recipeSearchResult);recipeSearchResult.textContent='アイテム名を入力してください。';return}
   recipeItemSearch.disabled=true;recipeItemSearch.textContent='検索中…';revealResult(recipeSearchResult);recipeSearchResult.textContent='アイテムを検索しています…';
   try{
-    currentQuery=q;recipeChoice.clear();activeCandidate=null;candidates=await searchItems(q);candidatePage=1;
+    currentQuery=q;recipeChoice.clear();activeCandidate=null;const found=await searchItems(q);
+    if(token!==revision)return;
+    candidates=found;candidatePage=1;
     if(!candidates.length){revealResult(recipeSearchResult);recipeSearchResult.innerHTML='<h3>見つかりませんでした</h3><p>名前を短くして検索してみてください。</p>';return}
+    recipeItemSearch.disabled=false;recipeItemSearch.textContent='検索する';
     const exactMatches=candidates.filter(x=>norm(x.fields?.Name||'')===norm(q));
     if(exactMatches.length===1){
       revealResult(recipeSearchResult);recipeSearchResult.innerHTML='<div class="lookup-loading">完全一致したレシピを確認しています…</div>';
-      await calculate(exactMatches[0]);
+      return calculate(exactMatches[0]);
     }else if(candidates.length===1){
-      await calculate(candidates[0]);
+      return calculate(candidates[0]);
     }else{
       renderCandidates(1);
     }
-  }catch(e){revealResult(recipeSearchResult);recipeSearchResult.innerHTML='<h3>検索できませんでした</h3><p>時間を置いて、もう一度実行してください。</p>'}
-  finally{recipeItemSearch.disabled=false;recipeItemSearch.textContent='検索する'}
+  }catch(e){if(token!==revision)return;revealResult(recipeSearchResult);recipeSearchResult.innerHTML='<h3>検索できませんでした</h3><p>時間を置いて、もう一度実行してください。</p>'}
+  finally{if(token===revision){recipeItemSearch.disabled=false;recipeItemSearch.textContent='検索する'}}
 };
 recipeItemQuery.addEventListener('keydown',e=>{if(e.key==='Enter')recipeItemSearch.click()});
-recipeCraft.addEventListener('change',()=>{recipeChoice.clear();activeCandidate=null});
+

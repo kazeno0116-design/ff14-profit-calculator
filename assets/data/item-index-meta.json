@@ -1,21 +1,11 @@
 {
   "item_source": "https://raw.githubusercontent.com/xivapi/ffxiv-datamining/master/csv/ja/Item.csv",
   "category_source": "https://raw.githubusercontent.com/xivapi/ffxiv-datamining/master/csv/ja/ItemUICategory.csv",
-  "item_source_sha256": "99fcb36bccc362774d2cab8c3c3ac101a0a309dfcf4d24d4ea29698363e1c4f2",
-  "category_source_sha256": "24e7c320e20c6e4b72f7080d64309a3a1cc7e569836cde6879a7806d3b2a8111",
+  "item_source_sha256": "296d188e512fb8e81ceae07839ad2f37873deda873558dd03fe4e6f59291b710",
+  "category_source_sha256": "ad998142d18be0c765429644782e74893589c7f8a449508ee65fbabffca98878",
   "source_rows": 52801,
-  "indexed_items": 50747,
-  "skipped_rows": 2054,
-  "min_item_id": 1,
-  "max_item_id": 52712,
-  "category_count": 112,
-  "schema": [
-    "id",
-    "name_ja",
-    "category_ja",
-    "item_level",
-    "equip_level"
-  ],
+  "indexed_items": 50857,
+  "skipped_rows": 1944,
   "filtered_removed_items": 26,
   "filtered_removed_item_ids": [
     23,
@@ -45,5 +35,15 @@
     17833,
     17834
   ],
-  "filter_note": "Officially deleted historical currencies are excluded from the user-facing item search. Legacy/current-held items remain indexed and are labeled in the UI."
+  "filter_note": "Officially deleted historical currencies are excluded from the user-facing item search. Legacy/current-held items remain indexed and are labeled in the UI.",
+  "min_item_id": 1,
+  "max_item_id": 52712,
+  "category_count": 113,
+  "schema": [
+    "id",
+    "name_ja",
+    "category_ja",
+    "item_level",
+    "equip_level"
+  ]
 }
