@@ -191,3 +191,6 @@ with sync_playwright() as w:
  from edits import check_edits
  check_edits(p,base)
  assert not errors,errors
+ from theme import check_theme
+ check_theme(p,base)
+ assert not errors,errors

@@ -26,7 +26,7 @@ function setMobileSidebarOpen(open) {
 function closeMobileSidebar() {
   const returnFocus=document.body.classList.contains("menu-open")&&sidebar?.contains(document.activeElement);
   setMobileSidebarOpen(false);
-  if(returnFocus)(window.matchMedia("(max-width: 980px)").matches?menuButton:reopenSidebar)?.focus({preventScroll:true});
+  if(returnFocus)menuButton?.focus({preventScroll:true});
 }
 
 brandToggle?.addEventListener("click", (event) => {

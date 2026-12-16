@@ -34,6 +34,10 @@ for page in root.rglob('*.html'):
     s=s.replace('assets/js/portal.js"', 'assets/js/portal.js?v=renewal1"')
     s=re.sub(r'(assets/css/portal.css)(?:\?v=[^"]*)?"', r'\1?v=renewal1"',s)
     s=re.sub(r'(assets/js/pages/(?:battle-dungeons|battle-high-end|battle-normal-raid|gatherer-fishing|gatherer-timed-nodes)\.js)(?:\?v=[^"]*)?"',r'\1?v=renewal1"',s)
+    theme_prefix='/ff14-profit-calculator/' if page.name=='404.html' else '../'*page.relative_to(root).as_posix().count('/') or './'
+    theme=f'<link rel="stylesheet" href="{theme_prefix}assets/css/evergreen.css?v=1"/>'
+    if 'assets/css/evergreen.css' not in s:
+        s=s.replace('</head>', theme+'\n</head>')
     page.write_text(s)
 (root/'assets/css/portal.css').write_text(''.join(p.read_text() for p in sorted(parts.glob('*.css'))))
 
