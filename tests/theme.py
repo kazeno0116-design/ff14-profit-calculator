@@ -33,6 +33,7 @@ def check_theme(p, base):
           const rect = el => el.getBoundingClientRect();
           const aligned = values => Math.max(...values) - Math.min(...values) < 1;
           return cards.length === 15 &&
+            cards.every(c => parseFloat(getComputedStyle(c.querySelector('.v122-guide-card-copy span')).fontSize) >= 14) &&
             aligned(cards.map(c => rect(c.querySelector('.v122-guide-image')).height)) &&
             ['strong', 'span', 'em'].every(tag => aligned(cards.map(c =>
               rect(c.querySelector(tag)).top - rect(c).top))) &&
