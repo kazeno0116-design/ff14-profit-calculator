@@ -82,3 +82,14 @@ with sync_playwright() as w:
   assert p.evaluate('document.documentElement.scrollWidth')<=width
   print(width,detail,'OK')
  assert not errors,errors
+ go('crafter/materials')
+ p.fill('#recipeItemQuery','魔導機械修理材');p.click('#recipeItemSearch')
+ p.wait_for_selector('.base-material-grid')
+ assert 'ダークマタークラスター' in p.inner_text('.base-material-grid')
+ assert 'ダークマタークラスター' not in p.inner_text('.crystal-total-row')
+ p.fill('#recipeItemQty','3');assert '条件が変更' in p.inner_text('#recipeSearchResult')
+ p.fill('#recipeItemQuery','メープル材');p.click('#recipeItemSearch')
+ p.wait_for_selector('.base-material-grid')
+ assert '× 9' in p.inner_text('.base-material-grid'),p.inner_text('#recipeSearchResult')
+ print('local recipes OK')
+ assert not errors,errors

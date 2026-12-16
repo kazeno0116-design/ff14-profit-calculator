@@ -1,11 +1,10 @@
 function revealResult(el){if(el)el.classList.remove('is-empty')}
-const API='https://v2.xivapi.com/api';
+
 const PAGE_SIZE=20;
 let candidates=[],candidatePage=1,currentQuery='';
-const nameCache=new Map(),recipeCache=new Map(),recipeChoice=new Map();
+const recipeChoice=new Map();
 let activeCandidate=null,activeRootCraft=0;
 
-function escq(s){return String(s).replaceAll('\\','\\\\').replaceAll('"','\\"')}
 function norm(s){return String(s||'').normalize('NFKC').toLocaleLowerCase('ja')}
 function relId(v){if(v==null)return 0;if(typeof v==='number')return v;return +(v.row_id||v.value?.row_id||v.value||v.id||v.ID||0)}
 function relName(v){return v?.fields?.Name||v?.value?.fields?.Name||v?.Name||v?.name||''}
@@ -33,54 +32,21 @@ function invalidateRecipe(){
 for(const field of [recipeCraft,recipeDepth,recipeItemQty,recipeItemQuery]){
  field.addEventListener(field.tagName==='SELECT'?'change':'input',invalidateRecipe);
 }
-async function fetchJson(url){const r=await fetch(url,{signal:AbortSignal.timeout?.(20000)});if(!r.ok)throw new Error('データを取得できませんでした');return r.json()}
-
 async function searchItems(q){
-  const nq=norm(q); let rows=[],cursor='',loops=0;
-  do{
-    let url;
-    if(cursor){
-      url=`${API}/search?cursor=${encodeURIComponent(cursor)}&limit=100&fields=Name`;
-    }else{
-      const query='Name@ja~"'+escq(q)+'"';
-      url=`${API}/search?sheets=Item&language=ja&limit=100&fields=Name&query=${encodeURIComponent(query)}`;
-    }
-    const d=await fetchJson(url);
-    rows.push(...(d.results||[]));
-    cursor=d.next||d.next_cursor||'';
-    loops++;
-  }while(cursor&&loops<10);
-
-  const seen=new Set();
-  return rows.filter(x=>{
-    if(!x.row_id||seen.has(x.row_id))return false;
-    seen.add(x.row_id);
-    return norm(x.fields?.Name).includes(nq);
-  }).sort((a,b)=>{
-    const an=norm(a.fields?.Name),bn=norm(b.fields?.Name);
-    const ar=an===nq?0:an.startsWith(nq)?1:2;
-    const br=bn===nq?0:bn.startsWith(nq)?1:2;
-    return ar-br || an.length-bn.length || an.localeCompare(bn,'ja');
-  });
+ const {items,byItem}=await PortalRecipes.load(),needle=norm(q);
+ const results=[];
+ for(const id of byItem.keys()){
+  const name=items.get(id)?.[1],key=norm(name);
+  if(name&&key.includes(needle))results.push({row_id:id,fields:{Name:name},rank:key===needle?0:key.startsWith(needle)?1:2});
+ }
+ return results.sort((a,b)=>a.rank-b.rank||a.fields.Name.length-b.fields.Name.length||a.fields.Name.localeCompare(b.fields.Name,'ja'));
 }
-
 async function itemName(id){
-  if(nameCache.has(id))return nameCache.get(id);
-  const d=await fetchJson(`${API}/sheet/Item/${id}?language=ja&fields=Name`);
-  const n=d.fields?.Name||`アイテム ${id}`;nameCache.set(id,n);return n;
+ const row=(await PortalDB.items()).get(id);
+ if(!row)throw Error('素材データを確認できません。');
+ return row[1];
 }
-async function recipesByItem(id){
-  if(recipeCache.has(id))return recipeCache.get(id);
-  const q=encodeURIComponent('ItemResult='+id);
-  const d=await fetchJson(`${API}/search?sheets=Recipe&language=ja&limit=100&fields=AmountIngredient,AmountResult,Ingredient,ItemResult.Name,CraftType.Name&query=${q}`);
-  const seen=new Set(),rows=[];
-  for(const r of (d.results||[])){
-    const f=r.fields||{},ings=(f.Ingredient||[]).map(relId),amts=(f.AmountIngredient||[]).map(x=>+x||0);
-    const sig=JSON.stringify([relId(f.CraftType),+f.AmountResult||1,ings,amts]);
-    if(seen.has(sig))continue;seen.add(sig);rows.push(r);
-  }
-  recipeCache.set(id,rows);return rows;
-}
+async function recipesByItem(id){return (await PortalRecipes.load()).byItem.get(id)||[]}
 class RecipeChoiceNeeded extends Error{constructor(itemId,label,options){super('recipe choice needed');this.itemId=itemId;this.label=label;this.options=options}}
 class RootRecipeUnavailable extends Error{constructor(label,craft){super('root recipe unavailable');this.label=label;this.craft=craft}}
 
