@@ -10,6 +10,7 @@ def rows(name):
 def build():
     items={row[0] for row in json.loads(INDEX_PATH.read_text())}
     levels={int(r['#']):r for r in rows('RecipeLevelTable')}
+    cosmic={int(row[f'Recipe[{i}]']) for row in rows('WKSMissionRecipe') for i in range(5)}-{0}
     records={}
     for r in rows('Recipe'):
         item=int(r['ItemResult'])
@@ -28,9 +29,16 @@ def build():
         records[rid]=[item,int(r['CraftType']),int(r['AmountResult']),int(level['ClassJobLevel']),
             int(level['Stars']),value('Difficulty'),value('Quality'),value('Durability'),
             int(r['IsExpert']=='True'),int(r['MaxAdjustableJobLevel']),parts]
+        if rid in cosmic:records[rid].append(1)
     target=DATA_DIR/'recipes.json'
     if not records or (target.exists() and len(records)<len(json.loads(target.read_text()))):
         raise ValueError('レシピ件数が減少しました。差分を確認してください。')
+    # Mission sheets can contain empty Recipe slots. Only count indexed recipes.
+    tagged={rid for rid in records if rid in cosmic}
+    old=json.loads(target.read_text()) if target.exists() else {}
+    previous={int(k) for k,row in old.items() if len(row)>11 and row[11]}
+    if not tagged or previous-tagged:
+        raise ValueError('コスモのレシピ対応表を確認してください。')
     target.write_text(json.dumps(records,separators=(',',':'))+'\n')
     print(len(records),'recipes')
 

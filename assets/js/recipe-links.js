@@ -14,12 +14,29 @@
  const button=text=>{const b=el('button',text,'portal-action');b.type='button';return b};
  function mode(r){
   if(r.scaling||!r.level||!r.difficulty||!r.quality||!r.durability)return '';
+  if(r.cosmic){
+   if(r.level!==100)return '';
+   if(r.expert)return r.stars===1?'cosmicExpert':'';
+   return 'cosmic';
+  }
   if(r.expert)return r.level===100?'100expert':'';
   if(r.level===100&&r.stars)return '100s'+r.stars;
   return String(Math.max(50,r.level));
  }
+ const key='ff14:shopping:v1';
+ let resume;
+ function syncResume(){
+  let previous;
+  try{previous=JSON.parse(localStorage.getItem(key))}catch{}
+  if(!previous?.recipe){resume?.remove();resume=null;return}
+  if(!resume){
+   resume=link('前回の買い物リストを開く','crafter/materials/',{});
+   recipeItemSearch.after(resume);
+  }
+  resume.href=db.href('crafter/materials/',{recipe:previous.recipe,qty:previous.qty,depth:previous.depth,resume:1});
+ }
  function shopping(container,id,entries){
-  const key='ff14:shopping:v1';
+
   const panel=box(),head=el('h3','買い物リスト'),status=el('p','');
   const sig=JSON.stringify([id,entries]);
   let saved;
@@ -27,7 +44,7 @@
   const checked=new Set(saved?.sig===sig&&Array.isArray(saved.checked)?saved.checked:[]);
   function save(){
    status.textContent=checked.size+' / '+entries.length+' 種類を用意しました';
-   try{localStorage.setItem(key,JSON.stringify({sig,checked:[...checked],url:location.pathname,name:recipeItemQuery.value,recipe:id,qty:Number(recipeItemQty.value),depth:recipeDepth.value,choices:[...recipeChoice]}))}
+   try{localStorage.setItem(key,JSON.stringify({sig,checked:[...checked],url:location.pathname,name:recipeItemQuery.value,recipe:id,qty:Number(recipeItemQty.value),depth:recipeDepth.value,choices:[...recipeChoice]}));syncResume()}
    catch{status.textContent+='（保存できませんでした）'}
   }
   panel.append(head,status);
@@ -46,8 +63,10 @@
  window.showRecipeLinks=function(container,r,base,totals){
   const panel=box();
   panel.append(el('h3',jobs[r.job]+'・1回で'+r.yieldQty+'個'));
+  if(r.variant)panel.append(el('p',PortalRecipes.conditions(r)));
   panel.append(link('製作利益を計算','crafter/gil/',{recipe:r.id}));
   if(mode(r))panel.append(link('マクロを生成','crafter/macro/',{recipe:r.id}));
+  else if(r.cosmic)panel.append(el('p','このコスモレシピはレベル可変または未対応のため、マクロの自動設定はできません。'));
   else panel.append(el('p','レベル可変または未対応のレシピです。マクロの条件はゲーム内でご確認ください。'));
   container.prepend(panel);
   const entries=[...base].map(([iid,x])=>[iid,x.name,x.qty]);
@@ -56,13 +75,9 @@
  };
  async function start(){
   if(document.getElementById('recipeItemQuery')){
-   try{
-    const previous=JSON.parse(localStorage.getItem('ff14:shopping:v1'));
-    if(previous?.recipe){
-     const a=link('前回の買い物リストを開く','crafter/materials/',{recipe:previous.recipe,qty:previous.qty,depth:previous.depth,resume:1});
-     recipeItemSearch.after(a);
-    }
-   }catch{}
+   syncResume();
+   window.addEventListener('pageshow',syncResume);
+   window.addEventListener('storage',e=>{if(!e.key||e.key===key)syncResume()});
   }
   const id=Number(params.get('recipe'));
   if(!id)return;
@@ -81,11 +96,11 @@
    if(changed){note.append(el('p','入力を開始したため、自動入力を中止しました。'));return}
    if(target.id==='recipeSearchResult'){
     recipeItemQuery.value=name;recipeCraft.value=r.job;
-    if(/^[1-9]\d{0,6}$/.test(params.get('qty')))recipeItemQty.value=params.get('qty');
+    if(Number.isSafeInteger(Number(params.get('qty')))&&Number(params.get('qty'))>0)recipeItemQty.value=params.get('qty');
     if(['2','4','8'].includes(params.get('depth')))recipeDepth.value=params.get('depth');
     if(params.get('resume')==='1'){
      try{
-      const previous=JSON.parse(localStorage.getItem('ff14:shopping:v1'));
+      const previous=JSON.parse(localStorage.getItem(key));
       if(previous?.recipe===id&&Array.isArray(previous.choices)){
        for(const pair of previous.choices)if(Array.isArray(pair)&&pair.length===2&&pair.every(Number.isSafeInteger))recipeChoice.set(...pair);
       }
@@ -112,6 +127,7 @@
      const field=document.getElementById(key);field.value=value;
      field.dispatchEvent(new Event('input'));field.dispatchEvent(new Event('change'));
     }
+    if(r.cosmic)note.append(el('p','コスモエクスプローラーの製作条件です。専用アクションはミッションに合わせて選んでください。'));
     note.append(el('p','初期品質は0です。HQ素材を使う場合は調整してください。'));
    }
   }catch{note.textContent='レシピを読み込めませんでした。条件を手動で入力してください。'}
