@@ -117,6 +117,7 @@ with sync_playwright() as w:
  p.wait_for_selector('.shopping-line input');assert p.locator('.shopping-line input').first.is_checked()
  p.click('text=製作利益を計算');p.click('text=このレシピの素材を入力')
  assert p.locator('.pm-qty').first.input_value()=='3'
+ assert p.locator('.pm-price').first.input_value()==''
  p.goto(base+'crafter/macro/?recipe=1008')
  p.wait_for_function("document.querySelector('#difficulty').value==='9'")
  assert p.input_value('#maxQuality')=='80' and p.input_value('#durability')=='40'
@@ -205,4 +206,12 @@ with sync_playwright() as w:
  assert not errors,errors
  from theme import check_theme
  check_theme(p,base)
+ assert not errors,errors
+ from calculations import check_calculations
+ for width in (375,1440):
+  page=b.new_page(viewport={'width':width,'height':900})
+  page.context.route('**/*',lambda r:r.continue_() if r.request.url.startswith(base) else r.abort())
+  page.on('pageerror',lambda e:errors.append(str(e)))
+  check_calculations(page,base)
+  page.close()
  assert not errors,errors

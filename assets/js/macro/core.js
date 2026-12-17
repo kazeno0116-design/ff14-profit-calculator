@@ -100,7 +100,9 @@ if(id==='trainedEye'&&(s.expert||!Number.isFinite(s.recipeLv)||s.lv<s.recipeLv+1
 let cost=a.cp;if(id==='standardTouch'&&x.last==='basicTouch')cost=18;if(id==='advancedTouch'&&(x.last==='standardTouch'||x.last==='observe'))cost=18;if(x.cp<cost)return null;x.cp-=cost;
 let dc=actionDurabilityCost(a,x);if(x.b.perfect&&a.d>0)x.b.perfect=false;if(a.d>0&&x.d<=0)return null;const durabilityBefore=x.d;x.d=Math.max(0,x.d-dc);
 const base=bases(s),hasIQ=s.lv>=11,oldIQ=hasIQ?x.iq:0;if(a.p){let eff=progressEfficiency(id,s);if(id==='groundwork'&&durabilityBefore<dc)eff/=2;let bonus=1+(x.b.ven?0.5:0)+(x.b.mm?1:0);x.p+=Math.floor(base.p*eff/100*bonus);if(x.b.mm)x.b.mm=0}
-if(a.q){let eff=a.finish?100+20*x.iq:a.q;let iqMult=1+oldIQ*.1,bonus=1+(x.b.inn?0.5:0)+(x.b.gs?1:0);x.q=Math.min(s.target, x.q+Math.floor(base.q*iqMult*eff/100*bonus));if(a.finish)x.iq=0;else if(hasIQ){x.iq=clamp(x.iq+(a.iq||0)+(id==='refinedTouch'&&x.last==='basicTouch'?1:0),0,10)}else{x.iq=0}if(x.b.gs)x.b.gs=0}
+if(a.q){let eff=a.finish?100+20*x.iq:a.q;// Keep IQ in tenths and buff multipliers in halves until the final floor.
+const bonus2=2+(x.b.inn?1:0)+(x.b.gs?2:0);
+x.q=Math.min(s.target,x.q+Math.floor(base.q*(10+oldIQ)*eff*bonus2/2000));if(a.finish)x.iq=0;else if(hasIQ){x.iq=clamp(x.iq+(a.iq||0)+(id==='refinedTouch'&&x.last==='basicTouch'?1:0),0,10)}else{x.iq=0}if(x.b.gs)x.b.gs=0}
 if(a.e==='mend30')x.d=Math.min(s.dur,x.d+30);if(a.e==='fullmend')x.d=s.dur;if(a.e==='eye')x.q=s.target;if(a.e==='perfect'){x.b.perfect=true;x.usedPerfect=true}
 if(x.p>=s.diff){if(x.b.fa){x.p=s.diff-1;x.b.fa=0}else{x.done=true;x.p=s.diff}}
 if(!x.done&&x.d<=0){x.failed=true;return keepFailure?x:null}

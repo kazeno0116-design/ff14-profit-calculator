@@ -263,7 +263,7 @@ function failRun(b){
  b.removeAttribute('aria-label');resetRun(b);
 }
 // Both entry points use the same candidate search, fallback, and verification.
-const workerURL=new URL('../macro/worker.js',document.currentScript.src);
+const workerURL=new URL('../macro/worker.js?v=calc1',document.currentScript.src);
 let lastHybridVerificationReport=null,activeTask=null;
 function solveMacroRoute(s,callbacks){
  const inspect=inspectionSearchRunning;
