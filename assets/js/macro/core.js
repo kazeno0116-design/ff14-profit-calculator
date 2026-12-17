@@ -24,12 +24,13 @@ const FIXED_SPECIAL_PROFILES={
 // 通常プロファイル: PD170 / PM90 / QD150 / QM75
 // A★1高難度は、実機確認済み 7500/15000/70 が通常Lv100補正と一致し、
 // 公開攻略情報でも 9900/20300/80 を含む複数のA-1レシピが確認できるため、
-// 個別の工数/品質/耐久タプルではなく A★1 高難度カテゴリとして同一式を適用する。
+// A★1 はテーブル702・703と704〜706で区別。7500/15000/70 の実測値は後者で維持。
 // A★2以降は内部補正が混在する実測があるため、このカテゴリの対応範囲外とする。
 const COSMIC_NORMAL_PROFILE={label:'コスモエクスプローラー（通常）',recipeLv:100,rlvl:690,pd:170,pm:90,qd:150,qm:75,cosmic:true,source:'cosmic-normal-machine-verified-2026-08-11',modifierVerified:true,empiricalVerified:true};
 const COSMIC_A_STAR1_EXPERT_PROFILE={label:'コスモエクスプローラー（A★1 高難度）',recipeLv:100,rlvl:690,pd:170,pm:90,qd:150,qm:75,cosmic:true,expert:true,source:'cosmic-a-star1-expert-profile-2026-08-11',modifierVerified:true,empiricalVerified:true};
 function resolveCosmicProfile(value,ctx={}){
   if(value==='cosmic')return{...COSMIC_NORMAL_PROFILE};
+  if(value==='cosmicExpertAlt')return{...FIXED_SPECIAL_PROFILES['100expert'],label:'コスモ A★1 高難度（702・703）',cosmic:true,rlvl:702,source:'RecipeLevelTable',modifierVerified:false};
   if(value==='cosmicExpert')return{...COSMIC_A_STAR1_EXPERT_PROFILE};
   return{resolutionError:'コスモレシピ種別を特定できません。'};
 }
@@ -71,7 +72,19 @@ function currentNormalProfile(value){
   return{label:`Lv${lv}`,recipeLv:lv,rlvl:PLAYER_LEVEL_TABLE[lv]||lv,pd:c[0],pm:100,qd:c[1],qm:100,source:'current-visible-level-profile',modifierVerified:true};
 }
 function resolveRecipeProfile(value,ctx={}){
-  if(value==='cosmic'||value==='cosmicExpert')return resolveCosmicProfile(value,ctx);
+  const manual=manualProfile(value);
+  const r=ctx.recipe;
+  if(!r||r.mode!==value)return manual;
+  const [rlvl,pd,qd,pm,qm]=r.profile;
+  return {...manual,rlvl,pd,qd,pm,qm,recipeLv:r.level,recipeId:r.id,stars:r.stars,
+          label:manual.label+'（ID '+r.id+'）',source:'RecipeLevelTable'};
+}
+function manualProfile(value){
+  if(value==='cosmicExpertAlt')return resolveCosmicProfile(value);
+  const special=/^(50|60|70|80|90)s2to4$/.exec(value);
+  if(special)return {...currentNormalProfile(special[1]),label:'Lv'+special[1]+' ★2〜4',pm:80,qm:70};
+  if(value==='90')return {...currentNormalProfile(value),pm:90,qm:80};
+  if(value==='cosmic'||value==='cosmicExpert')return resolveCosmicProfile(value);
   if(Object.prototype.hasOwnProperty.call(FIXED_SPECIAL_PROFILES,value))return{...FIXED_SPECIAL_PROFILES[value],modifierVerified:true};
   // Normal recipes are resolved from their visible crafting level, not from an exact
   // progress/quality/durability tuple. Those visible values are independently scaled per recipe.
@@ -80,7 +93,7 @@ function resolveRecipeProfile(value,ctx={}){
 
 const BASE_CACHE=new WeakMap(),STATIC_CANDIDATE_CACHE=new WeakMap();
 function fresh(s){const miracle=s.cosmicAction==='miracle';return{p:0,q:s.initial,d:s.dur,cp:s.cp,iq:0,step:0,last:'',done:false,failed:false,usedPerfect:false,cosmicUses:miracle?1:0,b:{ven:0,inn:0,gs:0,man:0,wn:0,mm:0,fa:0,steady:0,perfect:false},log:miracle?['contentAction2']:[],wait:miracle?(A.contentAction2?.w||0):0}}
-function bases(s){let cached=BASE_CACHE.get(s);if(cached)return cached;const apply=s.effectiveLevel<=s.rlvl,rawP=s.craft*10/s.pd+2,rawQ=s.control*10/s.qd+35;cached={p:Math.floor(apply?Math.fround(rawP*s.pm*Math.fround(.01)):rawP),q:Math.floor(apply?Math.fround(rawQ*s.qm*Math.fround(.01)):rawQ)};BASE_CACHE.set(s,cached);return cached}
+function bases(s){let cached=BASE_CACHE.get(s);if(cached)return cached;const apply=s.recipeId?s.lv<=s.recipeLv:s.effectiveLevel<=s.rlvl,rawP=s.craft*10/s.pd+2,rawQ=s.control*10/s.qd+35;cached={p:Math.floor(apply?Math.fround(rawP*s.pm*Math.fround(.01)):rawP),q:Math.floor(apply?Math.fround(rawQ*s.qm*Math.fround(.01)):rawQ)};BASE_CACHE.set(s,cached);return cached}
 // Progress efficiencies change when crafter Mastery traits are learned.
 // Keep recipe coefficients and player-side action mastery separate.
 function progressEfficiency(id,s){
