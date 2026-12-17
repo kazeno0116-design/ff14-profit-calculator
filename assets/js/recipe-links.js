@@ -110,10 +110,10 @@
     await calculate({row_id:r.item,fields:{Name:name}});note.remove();
    }else if(target.id==='profitResult'){
     const apply=button('このレシピの素材を入力');
-    note.append(el('p','1回分の直接素材と完成個数を反映し、売価と素材単価を0に戻します。'),apply);
+    note.append(el('p','1回分の直接素材と完成個数を反映し、売価を0に戻し、素材単価を空欄にします。'),apply);
     apply.onclick=()=>{
      invalidateProfit();materialRows.replaceChildren();craftYield.value=r.yieldQty;sellPrice.value=0;
-     r.fields.Ingredient.forEach((iid,i)=>addRow({name:items.get(iid)[1],qty:r.fields.AmountIngredient[i],price:0}));
+     r.fields.Ingredient.forEach((iid,i)=>addRow({name:items.get(iid)[1],qty:r.fields.AmountIngredient[i]}));
      saveProfitInputs();apply.remove();note.textContent=name+'　売価と各素材の単価を入力してください。';
      sellPrice.focus();
     };

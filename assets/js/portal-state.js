@@ -7,7 +7,7 @@ window.PortalState=(()=>{
  }
  const statusField=(key,value)=>value===''||integer(value,limits[key]);
  const validStatus=data=>data&&Object.keys(limits).every(key=>statusField(key,data[key]));
- const validMaterial=row=>row&&typeof row.name==='string'&&integer(row.qty)&&integer(row.price);
+ const validMaterial=row=>row&&typeof row.name==='string'&&integer(row.qty)&&(row.price===''||integer(row.price));
  function validProfit(data){
   return data&&integer(data.sell)&&integer(data.yield,1)&&Array.isArray(data.materials)&&data.materials.every(validMaterial)
    &&(data.tax==null||(Number.isFinite(data.tax)&&data.tax>=0&&data.tax<=100&&Number.isInteger(data.tax*10)))
