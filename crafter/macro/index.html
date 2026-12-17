@@ -26,15 +26,15 @@
 <section class="" id="generatorPanel">
 <section class="grid">
 <div class="field wide"><label for="recipeLevel">レシピレベル・種類</label><select id="recipeLevel">
-<optgroup label="Lv50以下"><option value="50">Lv50以下</option></optgroup>
-<optgroup label="Lv51～60"><option value="51">Lv51</option><option value="52">Lv52</option><option value="53">Lv53</option><option value="54">Lv54</option><option value="55">Lv55</option><option value="56">Lv56</option><option value="57">Lv57</option><option value="58">Lv58</option><option value="59">Lv59</option><option value="60">Lv60</option></optgroup>
-<optgroup label="Lv61～70"><option value="61">Lv61</option><option value="62">Lv62</option><option value="63">Lv63</option><option value="64">Lv64</option><option value="65">Lv65</option><option value="66">Lv66</option><option value="67">Lv67</option><option value="68">Lv68</option><option value="69">Lv69</option><option value="70">Lv70</option></optgroup>
-<optgroup label="Lv71～80"><option value="71">Lv71</option><option value="72">Lv72</option><option value="73">Lv73</option><option value="74">Lv74</option><option value="75">Lv75</option><option value="76">Lv76</option><option value="77">Lv77</option><option value="78">Lv78</option><option value="79">Lv79</option><option value="80">Lv80</option></optgroup>
-<optgroup label="Lv81～90"><option value="81">Lv81</option><option value="82">Lv82</option><option value="83">Lv83</option><option value="84">Lv84</option><option value="85">Lv85</option><option value="86">Lv86</option><option value="87">Lv87</option><option value="88">Lv88</option><option value="89">Lv89</option><option value="90">Lv90</option></optgroup>
+<optgroup label="Lv50以下"><option value="50">Lv50以下（Lv50は★1まで）</option><option value="50s2to4">Lv50 ★2〜4</option></optgroup>
+<optgroup label="Lv51～60"><option value="51">Lv51</option><option value="52">Lv52</option><option value="53">Lv53</option><option value="54">Lv54</option><option value="55">Lv55</option><option value="56">Lv56</option><option value="57">Lv57</option><option value="58">Lv58</option><option value="59">Lv59</option><option value="60">Lv60</option><option value="60s2to4">Lv60 ★2〜4</option></optgroup>
+<optgroup label="Lv61～70"><option value="61">Lv61</option><option value="62">Lv62</option><option value="63">Lv63</option><option value="64">Lv64</option><option value="65">Lv65</option><option value="66">Lv66</option><option value="67">Lv67</option><option value="68">Lv68</option><option value="69">Lv69</option><option value="70">Lv70</option><option value="70s2to4">Lv70 ★2〜4</option></optgroup>
+<optgroup label="Lv71～80"><option value="71">Lv71</option><option value="72">Lv72</option><option value="73">Lv73</option><option value="74">Lv74</option><option value="75">Lv75</option><option value="76">Lv76</option><option value="77">Lv77</option><option value="78">Lv78</option><option value="79">Lv79</option><option value="80">Lv80</option><option value="80s2to4">Lv80 ★2〜4</option></optgroup>
+<optgroup label="Lv81～90"><option value="81">Lv81</option><option value="82">Lv82</option><option value="83">Lv83</option><option value="84">Lv84</option><option value="85">Lv85</option><option value="86">Lv86</option><option value="87">Lv87</option><option value="88">Lv88</option><option value="89">Lv89</option><option value="90">Lv90</option><option value="90s2to4">Lv90 ★2〜4</option></optgroup>
 <optgroup label="Lv91～99"><option value="91">Lv91</option><option value="92">Lv92</option><option value="93">Lv93</option><option value="94">Lv94</option><option value="95">Lv95</option><option value="96">Lv96</option><option value="97">Lv97</option><option value="98">Lv98</option><option value="99">Lv99</option></optgroup>
 <optgroup label="Lv100 通常レシピ"><option selected="" value="100">Lv100（星なし）</option><option value="100s1">Lv100 ★1</option><option value="100s2">Lv100 ★2</option><option value="100s3">Lv100 ★3</option><option value="100s4">Lv100 ★4</option><option value="100s5">Lv100 ★5</option></optgroup>
 <optgroup label="Lv100 高難度"><option value="100expert">Lv100 高難度レシピ</option></optgroup>
-<optgroup label="コスモエクスプローラー"><option value="cosmic">コスモエクスプローラー（通常）</option><option value="cosmicExpert">コスモエクスプローラー（A★1 高難易度専用）</option></optgroup>
+<optgroup label="コスモエクスプローラー"><option value="cosmic">コスモエクスプローラー（通常）</option><option value="cosmicExpert">コスモエクスプローラー（A★1 高難度・工数7500など）</option><option value="cosmicExpertAlt">コスモエクスプローラー（A★1 高難度・工数9900／400）</option></optgroup>
 </select><p class="note scope-note"><strong>対応範囲:</strong> 通常レシピ（Lv50以下～Lv100）、Lv100高難度、対応済みコスモエクスプローラー。<br><span class="error">Lv90以下の高難度（Expert）レシピとマイスター専用アクションには対応していません。対象外レシピを通常レシピとして入力すると正しい計算になりません。</span></p></div>
 <div class="field wide cosmic-action-field" hidden id="cosmicActionField">
 <label>コスモエクスプローラー専用アクション</label>
@@ -90,5 +90,5 @@
 </div>
 <div class="site-rights"><div class="site-rights__copyright">© SQUARE ENIX</div><div class="site-rights__note">本サイトはファイナルファンタジーXIVの非公式個人サイトです。</div></div>
 </main></div>
-<script src="../../assets/js/macro/core.js?v=calc2"></script><script src="../../assets/js/macro/solver.js?v=calc2"></script><script src="../../assets/js/portal-state.js?v=calc2"></script><script src="../../assets/js/pages/crafter-macro.js?v=calc2"></script><script src="../../assets/js/portal.js?v=recipe2"></script>
-<script src="../../assets/js/recipes.js?v=fix8"></script><script src="../../assets/js/recipe-links.js?v=calc2"></script></body></html>
+<script src="../../assets/js/macro/core.js?v=profile3"></script><script src="../../assets/js/macro/solver.js?v=calc2"></script><script src="../../assets/js/portal-state.js?v=calc2"></script><script src="../../assets/js/pages/crafter-macro.js?v=profile3"></script><script src="../../assets/js/portal.js?v=profile3"></script>
+<script src="../../assets/js/recipes.js?v=profile3"></script><script src="../../assets/js/recipe-links.js?v=profile3"></script></body></html>

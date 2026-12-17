@@ -29,7 +29,9 @@ def build():
         records[rid]=[item,int(r['CraftType']),int(r['AmountResult']),int(level['ClassJobLevel']),
             int(level['Stars']),value('Difficulty'),value('Quality'),value('Durability'),
             int(r['IsExpert']=='True'),int(r['MaxAdjustableJobLevel']),parts]
-        if rid in cosmic:records[rid].append(1)
+        profile=[int(level[k]) for k in ('#','ProgressDivider','QualityDivider','ProgressModifier','QualityModifier')]
+        if min(profile)<=0:raise ValueError((rid,profile))
+        records[rid].extend([int(rid in cosmic),profile])
     target=DATA_DIR/'recipes.json'
     if not records or (target.exists() and len(records)<len(json.loads(target.read_text()))):
         raise ValueError('レシピ件数が減少しました。差分を確認してください。')

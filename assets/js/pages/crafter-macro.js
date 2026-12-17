@@ -8,7 +8,7 @@ const {A,PLAYER_LEVEL_TABLE,resolveRecipeProfile,fresh,bases,act,isGoal,macroWai
 const $=id=>document.getElementById(id),num=id=>{const v=Number($(id).value);return Number.isFinite(v)?Math.max(0,v):0},clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
 function getStats(){
  const lv=num('crafterLevel'),playerEffective=PLAYER_LEVEL_TABLE[lv]||lv;
- const profile=resolveRecipeProfile($('recipeLevel').value,{diff:num('difficulty'),target:num('maxQuality'),dur:num('durability'),playerEffective});
+ const profile=resolveRecipeProfile($('recipeLevel').value,{recipe:$('recipeLevel').linkedRecipe,playerEffective});
  const includeInitial=$('initialQualityToggle').getAttribute('aria-pressed')==='true';
  const cosmicAction=profile.cosmic?getSelectedCosmicAction():'none';
  const cosmicSteadyUses=cosmicAction==='steady'?Math.max(1,Math.min(3,num('cosmicSteadyUses')||1)):1;
@@ -263,7 +263,7 @@ function failRun(b){
  b.removeAttribute('aria-label');resetRun(b);
 }
 // Both entry points use the same candidate search, fallback, and verification.
-const workerURL=new URL('../macro/worker.js?v=calc2',document.currentScript.src);
+const workerURL=new URL('../macro/worker.js?v=profile3',document.currentScript.src);
 let lastHybridVerificationReport=null,activeTask=null;
 function solveMacroRoute(s,callbacks){
  const inspect=inspectionSearchRunning;
@@ -420,7 +420,7 @@ function syncCosmicActionVisibility(){
  const field=$('cosmicActionField');
  if(!field)return;
  const v=$('recipeLevel').value;
- field.hidden=!(v==='cosmic'||v==='cosmicExpert');
+ field.hidden=!v.startsWith('cosmic');
 }
 function setSkillsByLevel(level){enabledSkills=new Set(Object.entries(A).filter(([id,a])=>id!=='contentAction2'&&a.lv<=level).map(([id])=>id));renderSkills();saveSkillSettings()}
 const STATUS_STORAGE_KEY='ff14CrafterMacroGenerator.playerStatus.v2',STATUS_FIELDS=['craftsmanship','control','cp'];

@@ -16,11 +16,12 @@
   if(r.scaling||!r.level||!r.difficulty||!r.quality||!r.durability)return '';
   if(r.cosmic){
    if(r.level!==100)return '';
-   if(r.expert)return r.stars===1?'cosmicExpert':'';
+   if(r.expert)return r.stars===1?([702,703].includes(r.profile?.[0])?'cosmicExpertAlt':'cosmicExpert'):'';
    return 'cosmic';
   }
   if(r.expert)return r.level===100?'100expert':'';
   if(r.level===100&&r.stars)return '100s'+r.stars;
+  if([50,60,70,80,90].includes(r.level)&&r.stars>=2&&r.stars<=4)return r.level+'s2to4';
   return String(Math.max(50,r.level));
  }
  const key='ff14:shopping:v1';
@@ -35,7 +36,7 @@
   }
   resume.href=db.href('crafter/materials/',{recipe:previous.recipe,qty:previous.qty,depth:previous.depth,resume:1});
  }
- function shopping(container,id,entries){
+ function shopping(container,id,entries,opening){
 
   const panel=box(),head=el('h3','買い物リスト'),status=el('p','');
   const sig=JSON.stringify([id,entries]);
@@ -71,10 +72,10 @@
   reset.onclick=()=>{checked.clear();panel.querySelectorAll('input').forEach(x=>x.checked=false);save()};
   panel.append(reset);container.append(panel);
   // Update the current shopping list without replacing an unrelated saved recipe.
-  if(saved?.recipe===id)save();
+  if(!opening&&saved?.recipe===id)save();
   status.textContent=checked.size+' / '+entries.length+' 種類を用意しました';
  }
- window.showRecipeLinks=function(container,r,base,totals){
+ window.showRecipeLinks=function(container,r,base,totals,opening){
   const panel=box();
   panel.append(el('h3',jobs[r.job]+'・1回で'+r.yieldQty+'個'));
   if(r.variant)panel.append(el('p',PortalRecipes.conditions(r)));
@@ -83,9 +84,7 @@
   else if(r.cosmic)panel.append(el('p','このコスモレシピはレベル可変または未対応のため、マクロの自動設定はできません。'));
   else panel.append(el('p','レベル可変または未対応のレシピです。マクロの条件はゲーム内でご確認ください。'));
   container.prepend(panel);
-  const entries=[...base].map(([iid,x])=>[iid,x.name,x.qty]);
-  for(const [name,n] of Object.entries(totals))entries.push([name,name,n]);
-  shopping(container,r.id,entries);
+  shopping(container,r.id,PortalRecipes.entries(base,totals),opening);
  };
  async function start(){
   if(document.getElementById('recipeItemQuery')){
@@ -128,7 +127,7 @@
      }catch{}
     }
     recipeChoice.set(r.item,byItem.get(r.item).filter(x=>x.job===r.job).indexOf(r));
-    await calculate({row_id:r.item,fields:{Name:name}});note.remove();
+    await calculate({row_id:r.item,fields:{Name:name}},true);note.remove();
    }else if(target.id==='profitResult'){
     const apply=button('このレシピの素材を入力');
     note.append(el('p','1回分の直接素材と完成個数を反映し、売価を0に戻し、素材単価を空欄にします。'),apply);
@@ -144,6 +143,15 @@
     if(!level||![...recipeLevel.options].some(x=>x.value===level)){
      note.append(el('p','このレシピは自動設定の対象外です。ゲーム内の数値を確認してください。'));return;
     }
+    if(!Array.isArray(r.profile)||r.profile.length!==5||!r.profile.every(n=>Number.isSafeInteger(n)&&n>0))throw Error();
+    recipeLevel.linkedRecipe={mode:level,profile:r.profile,level:r.level,stars:r.stars,id:r.id};
+    recipeLevel.addEventListener('input',()=>{
+     if(recipeLevel.value!==level&&recipeLevel.linkedRecipe){
+      delete recipeLevel.linkedRecipe;
+      note.textContent='レシピの種類を変更したため、手動設定の補正を使用しています。';
+     }
+    });
+    note.append(el('p','レシピID '+r.id+' の補正を適用（テーブル '+r.profile[0]+'）。'));
     for(const [key,value] of Object.entries({recipeLevel:level,difficulty:r.difficulty,maxQuality:r.quality,durability:r.durability,initialQuality:0})){
      const field=document.getElementById(key);field.value=value;
      field.dispatchEvent(new Event('input'));field.dispatchEvent(new Event('change'));

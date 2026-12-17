@@ -160,7 +160,7 @@ with sync_playwright() as w:
   p.locator('.recipe-variant-btn').filter(has_text='工数4026').click()
   assert 'recipe=36228' in p.get_by_text('製作利益を計算',exact=True).get_attribute('href')
   assert not p.get_by_text('マクロを生成',exact=True).count()
- for rid,mode,values in [(36214,'cosmic',[9100,16300,35]),(36194,'cosmicExpert',[9900,20300,80]),(35830,'100s2',[7500,16500,70])]:
+ for rid,mode,values in [(36214,'cosmic',[9100,16300,35]),(36194,'cosmicExpertAlt',[9900,20300,80]),(35830,'100s2',[7500,16500,70])]:
   p.goto(base+'crafter/macro/?recipe='+str(rid))
   p.wait_for_function("document.querySelector('#difficulty').value!==''")
   assert p.input_value('#recipeLevel')==mode
@@ -229,3 +229,36 @@ with sync_playwright() as w:
    return [MacroSolver.exactOptimisticQualityGain(x,s,bounds,3),MacroSolver.exactRemainingLowerBounds(x,s,bounds,4).cp];
  }""")==[2520,120]
  print('Exact quality bounds OK')
+ from profiles import check_profiles
+ page=b.new_page(viewport={'width':375,'height':900})
+ page.context.route('**/*',lambda r:r.continue_() if r.request.url.startswith(base) else r.abort())
+ page.on('pageerror',lambda e:errors.append(str(e)))
+ check_profiles(page,base)
+ page.close()
+ assert not errors,errors
+ # Verify every fixed linked recipe against its table at and above the level boundary.
+ p.goto(base+'crafter/macro/')
+ assert p.evaluate("""async()=>{
+   const {byRecipe}=await PortalRecipes.load();
+   let tested=0;
+   for(const r of byRecipe.values()){
+    if(r.scaling||!r.level||!r.quality||!r.difficulty||!r.durability)continue;
+    if(r.cosmic&&(r.level!==100||r.expert&&r.stars!==1)||r.expert&&r.level!==100)continue;
+    const [id,pd,qd,pm,qm]=r.profile;
+    const mode=r.cosmic?(r.expert?(id===702||id===703?'cosmicExpertAlt':'cosmicExpert'):'cosmic'):
+      r.expert?'100expert':r.level===100&&r.stars?'100s'+r.stars:
+      String(Math.max(50,r.level))+(r.stars>=2?'s2to4':'');
+    const manual=MacroCore.resolveRecipeProfile(mode);
+    const profile=MacroCore.resolveRecipeProfile(mode,{recipe:{...r,mode}});
+    if(['pd','qd','pm','qm'].some(key=>manual[key]!==profile[key]))throw Error('Manual '+r.id);
+    for(const lv of [r.level,Math.min(100,r.level+1)]){
+     const got=MacroCore.bases({...profile,lv,effectiveLevel:MacroCore.PLAYER_LEVEL_TABLE[lv]||lv,craft:5778,control:5514});
+     const expectedP=Math.floor((57780+2*pd)*(lv<=r.level?pm:100)/(100*pd));
+     const expectedQ=Math.floor((55140+35*qd)*(lv<=r.level?qm:100)/(100*qd));
+     if(got.p!==expectedP||got.q!==expectedQ)throw Error('Recipe '+r.id+' Lv'+lv);
+    }
+    tested++;
+   }
+   return tested;
+ }""")>=12668
+ print('Linked recipe coefficients OK')

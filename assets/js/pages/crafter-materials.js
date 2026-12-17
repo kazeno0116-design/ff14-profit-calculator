@@ -52,29 +52,6 @@ async function recipesByItem(id){return (await PortalRecipes.load()).byItem.get(
 class RecipeChoiceNeeded extends Error{constructor(itemId,label,options){super('recipe choice needed');this.itemId=itemId;this.label=label;this.options=options}}
 class RootRecipeUnavailable extends Error{constructor(label,craft){super('root recipe unavailable');this.label=label;this.craft=craft}}
 
-async function recipeMaterialSignature(rec){
-  const f=rec.fields||{},ings=f.Ingredient||[],amts=f.AmountIngredient||[],parts=[];
-  for(let i=0;i<ings.length;i++){
-    const id=relId(ings[i]),amount=+(amts[i]||0);if(!id||!amount)continue;
-    if(isCrystal(id))continue;
-    parts.push(`${id}:${amount}`);
-  }
-  parts.sort();
-  return JSON.stringify([Math.max(1,+f.AmountResult||1),parts]);
-}
-async function chooseIntermediateRecipe(id,label,rows){
-  if(rows.length===1)return rows[0];
-  const chosen=recipeChoice.get(id);
-  if(chosen!=null&&rows[chosen])return rows[chosen];
-
-  const signatures=[];
-  for(const r of rows)signatures.push(await recipeMaterialSignature(r));
-  if(new Set(signatures).size===1){
-    const sameCraft=rows.find(r=>craftMatches(r.fields?.CraftType,activeRootCraft));
-    return sameCraft||rows[0];
-  }
-  throw new RecipeChoiceNeeded(id,label||await itemName(id),rows);
-}
 async function recipeByItem(id,label='',isRoot=false){
   const rows=await recipesByItem(id);
   if(!rows.length)return null;
@@ -87,48 +64,9 @@ async function recipeByItem(id,label='',isRoot=false){
     if(selected)return selected;
     throw new RecipeChoiceNeeded(id,label,matching);
   }
-  return chooseIntermediateRecipe(id,label,rows);
-}
-async function hasRecipe(id){return (await recipesByItem(id)).length>0}
-
-async function expandStructured(itemId,label,qty,maxDepth,base,steps,crystalTotals){
- // Combine demands at each depth before rounding. Reuse spare output at later depths.
- const surplus=new Map();
- let pending=new Map([[itemId,{name:label,qty}]]);
- for(let depth=0;pending.size;depth++){
-  const next=new Map();
-  for(const [id,{name,qty:needed}] of pending){
-   const stock=surplus.get(id)||0,used=Math.min(needed,stock),qty=needed-used;
-   surplus.set(id,stock-used);
-   if(!qty)continue;
-   const rec=depth<maxDepth?await recipeByItem(id,name,depth===0):null;
-   if(!rec){
-    const prior=base.get(id);
-    base.set(id,{name,qty:(prior?.qty||0)+qty});
-    continue;
-   }
-   const f=rec.fields||{},yieldQty=Math.max(1,+f.AmountResult||1),crafts=Math.ceil(qty/yieldQty),produced=crafts*yieldQty;
-   surplus.set(id,(surplus.get(id)||0)+produced-qty);
-   const step={name,qty:produced,depth,crystals:[],ingredients:[]};
-   const ings=f.Ingredient||[],amounts=f.AmountIngredient||[];
-   for(let i=0;i<ings.length;i++){
-    const childId=relId(ings[i]),amount=+(amounts[i]||0);
-    if(!childId||!amount)continue;
-    const need=crafts*amount,n=await itemName(childId);
-    if(isCrystal(childId)){
-     step.crystals.push({name:n,qty:need});
-     crystalTotals[n]=(crystalTotals[n]||0)+need;
-    }else{
-     const prior=next.get(childId);
-     next.set(childId,{name:n,qty:(prior?.qty||0)+need});
-     const crafted=depth+1<maxDepth?await hasRecipe(childId):(surplus.get(childId)||0)>=next.get(childId).qty;
-     step.ingredients.push({name:n,qty:need,crafted});
-    }
-   }
-   steps.push(step);
-  }
-  pending=next;
- }
+  const r=PortalRecipes.intermediate(rows,recipeChoice.get(id),activeRootCraft);
+  if(!r)throw new RecipeChoiceNeeded(id,label||await itemName(id),rows);
+  return r;
 }
 function stepCard(x,maxDepth){return `<article class="recipe-step-card"><div class="recipe-step-head"><div><small>工程 ${Math.min(x.depth+1,maxDepth)}</small><h3>${FF14Tools.esc(x.name)} <span>×${x.qty}</span></h3></div>${x.crystals.length?`<div class="recipe-crystal-row">${x.crystals.map(c=>`<span>${FF14Tools.esc(c.name)} ×${c.qty}</span>`).join('')}</div>`:''}</div><div class="recipe-ingredient-list">${x.ingredients.map(i=>`<div><span>${i.crafted?'中間素材':'素材'}</span><strong>${FF14Tools.esc(i.name)}</strong><b>×${i.qty}</b></div>`).join('')||'<span class="muted-copy">追加素材なし</span>'}</div></article>`}
 function pagination(total,current){
@@ -170,7 +108,7 @@ async function recipeChoiceCard(itemId,label,options,token){
   recipeSearchResult.querySelectorAll('.recipe-variant-btn').forEach(b=>b.onclick=async()=>{recipeChoice.set(itemId,+b.dataset.recipeIndex);await calculate(activeCandidate)});
 }
 
-async function calculate(c){
+async function calculate(c,opening=false){
  const token=++revision;
  if(!validQuantity())return;
  activeCandidate=c;
@@ -179,10 +117,10 @@ async function calculate(c){
  try{
   activeRootCraft=+recipeCraft.value||0;
   const rec=await recipeByItem(c.row_id,name,true);if(token!==revision)return;if(!rec){recipeSearchResult.innerHTML='<h3>製作レシピが見つかりませんでした</h3><p>別の候補を選ぶか、アイテム名を少し変えて検索してください。</p>';return}
-  const base=new Map(),steps=[],crystalTotals={};await expandStructured(c.row_id,name,qty,max,base,steps,crystalTotals);
+  const base=new Map(),steps=[],crystalTotals={};await PortalRecipes.expandStructured(c.row_id,name,qty,max,base,steps,crystalTotals,recipeByItem);
   if(token!==revision)return;
   recipeSearchResult.innerHTML=`<div class="lookup-summary"><strong>${FF14Tools.esc(name)} × ${qty}</strong><span>${steps.length}工程</span></div><h3>製作の流れ</h3><div class="recipe-step-grid">${steps.map(x=>stepCard(x,max)).join('')}</div>${Object.keys(crystalTotals).length?`<h3 class="recipe-section-title">クリスタル合計</h3><div class="crystal-total-row">${Object.entries(crystalTotals).map(([n,q])=>`<span><strong>${FF14Tools.esc(n)}</strong> × ${q}</span>`).join('')}</div>`:''}<h3 class="recipe-section-title">用意する基礎素材</h3><div class="base-material-grid">${[...base.values()].map(({name:n,qty:q})=>`<div class="result-item"><strong>${FF14Tools.esc(n)}</strong><span>× ${q}</span></div>`).join('')}</div>`;
-  showRecipeLinks(recipeSearchResult,rec,base,crystalTotals);
+  showRecipeLinks(recipeSearchResult,rec,base,crystalTotals,opening);
  }catch(e){
    if(token!==revision)return;
    if(e instanceof RootRecipeUnavailable){
