@@ -1,5 +1,5 @@
 'use strict';
-importScripts('core.js?v=calc1','solver.js');
+importScripts('core.js?v=calc2','solver.js?v=calc2');
 self.onmessage=async ({data:{s,inspect}})=>{
  const progress=message=>self.postMessage({progress:message});
  try{

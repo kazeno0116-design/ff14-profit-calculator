@@ -263,7 +263,7 @@ function failRun(b){
  b.removeAttribute('aria-label');resetRun(b);
 }
 // Both entry points use the same candidate search, fallback, and verification.
-const workerURL=new URL('../macro/worker.js?v=calc1',document.currentScript.src);
+const workerURL=new URL('../macro/worker.js?v=calc2',document.currentScript.src);
 let lastHybridVerificationReport=null,activeTask=null;
 function solveMacroRoute(s,callbacks){
  const inspect=inspectionSearchRunning;
@@ -446,7 +446,13 @@ $('copies').addEventListener('click',e=>{
  if(b&&display&&checkSettings(display.key)&&parts[+b.dataset.i])copy(parts[+b.dataset.i],b,display);
 });
 $('initialQualityToggle').addEventListener('click',()=>{toggleInitial();invalidateChangedResult()});
-$('maxQuality').addEventListener('input',()=>{delete $('initialQuality').dataset.edited;syncInitialQuality()});
+$('maxQuality').addEventListener('input',syncInitialQuality);
+$('halfInitialQuality').addEventListener('click',()=>{
+ delete $('initialQuality').dataset.edited;
+ syncInitialQuality();
+ setInitialToggle(true);
+ invalidateChangedResult();
+});
 $('initialQuality').addEventListener('input',()=>{$('initialQuality').dataset.edited='1'});
 function onSkillSettingChange(){saveSkillSettings();invalidateChangedResult()}
 $('selectAllSkills').addEventListener('click',()=>{enabledSkills=new Set(Object.keys(A).filter(id=>id!=='contentAction2'));renderSkills();onSkillSettingChange()});

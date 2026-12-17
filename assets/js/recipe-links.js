@@ -41,10 +41,22 @@
   const sig=JSON.stringify([id,entries]);
   let saved;
   try{saved=JSON.parse(localStorage.getItem(key))}catch{}
-  const checked=new Set(saved?.sig===sig&&Array.isArray(saved.checked)?saved.checked:[]);
+  const known=new Set(entries.map(row=>row[0]));
+  const checked=new Set(saved?.sig===sig&&Array.isArray(saved.checked)?saved.checked.filter(k=>known.has(k)):[]);
+  // Capture the successful request. Reopening the URL must reproduce this list.
+  const qty=Number(recipeItemQty.value),depth=recipeDepth.value,choices=[...recipeChoice];
+  const url=new URL(location.href);
+  url.searchParams.set('recipe',id);
+  url.searchParams.set('qty',qty);
+  url.searchParams.set('depth',depth);
+  url.searchParams.delete('resume');
+  url.searchParams.delete('choices');
+  if(choices.length)url.searchParams.set('choices',JSON.stringify(choices));
+  history.replaceState(history.state,'',url);
+  const snapshot={sig,url:location.pathname,name:recipeItemQuery.value,recipe:id,qty,depth,choices};
   function save(){
    status.textContent=checked.size+' / '+entries.length+' 種類を用意しました';
-   try{localStorage.setItem(key,JSON.stringify({sig,checked:[...checked],url:location.pathname,name:recipeItemQuery.value,recipe:id,qty:Number(recipeItemQty.value),depth:recipeDepth.value,choices:[...recipeChoice]}));syncResume()}
+   try{localStorage.setItem(key,JSON.stringify({...snapshot,checked:[...checked]}));syncResume()}
    catch{status.textContent+='（保存できませんでした）'}
   }
   panel.append(head,status);
@@ -58,6 +70,8 @@
   const reset=button('チェックをすべて外す');
   reset.onclick=()=>{checked.clear();panel.querySelectorAll('input').forEach(x=>x.checked=false);save()};
   panel.append(reset);container.append(panel);
+  // Update the current shopping list without replacing an unrelated saved recipe.
+  if(saved?.recipe===id)save();
   status.textContent=checked.size+' / '+entries.length+' 種類を用意しました';
  }
  window.showRecipeLinks=function(container,r,base,totals){
@@ -98,7 +112,14 @@
     recipeItemQuery.value=name;recipeCraft.value=r.job;
     if(Number.isSafeInteger(Number(params.get('qty')))&&Number(params.get('qty'))>0)recipeItemQty.value=params.get('qty');
     if(['2','4','8'].includes(params.get('depth')))recipeDepth.value=params.get('depth');
-    if(params.get('resume')==='1'){
+    if(params.has('choices')){
+     try{
+      const pairs=JSON.parse(params.get('choices'));
+      if(Array.isArray(pairs))for(const pair of pairs){
+       if(Array.isArray(pair)&&pair.length===2&&pair.every(Number.isSafeInteger)&&byItem.get(pair[0])?.[pair[1]])recipeChoice.set(...pair);
+      }
+     }catch{}
+    }else if(params.get('resume')==='1'){
      try{
       const previous=JSON.parse(localStorage.getItem(key));
       if(previous?.recipe===id&&Array.isArray(previous.choices)){
@@ -112,7 +133,7 @@
     const apply=button('このレシピの素材を入力');
     note.append(el('p','1回分の直接素材と完成個数を反映し、売価を0に戻し、素材単価を空欄にします。'),apply);
     apply.onclick=()=>{
-     invalidateProfit();materialRows.replaceChildren();craftYield.value=r.yieldQty;sellPrice.value=0;
+     invalidateProfit();materialRows.replaceChildren();refreshLegacyNotice();craftYield.value=r.yieldQty;sellPrice.value=0;
      r.fields.Ingredient.forEach((iid,i)=>addRow({name:items.get(iid)[1],qty:r.fields.AmountIngredient[i]}));
      saveProfitInputs();apply.remove();note.textContent=name+'　売価と各素材の単価を入力してください。';
      sellPrice.focus();
