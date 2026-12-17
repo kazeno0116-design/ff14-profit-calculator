@@ -40,3 +40,68 @@ def check_calculations(p, base):
     assert '品質 2100/2100、残CP 543、残耐久 20' in p.inner_text('#macroInspectionStatus')
     p.wait_for_function('!document.querySelector("#macroInspectionCheck").disabled')
     print('calculations OK',p.viewport_size)
+
+def check_updates(p, base):
+    import json
+    p.goto(base+'crafter/macro/?recipe=1008')
+    p.wait_for_function('document.querySelector("#difficulty").value==="9"')
+    p.fill('#initialQuality','12')
+    p.fill('#maxQuality','1000')
+    assert p.input_value('#initialQuality')=='12'
+    p.click('#halfInitialQuality')
+    assert p.input_value('#initialQuality')=='500'
+    assert p.evaluate('document.documentElement.scrollWidth<=innerWidth')
+    p.fill('#maxQuality','2520')
+    assert p.input_value('#initialQuality')=='1260'
+    p.fill('#initialQuality','0')
+    p.fill('#control','945')
+    p.fill('#craftsmanship','5778')
+    p.fill('#cp','120')
+    p.fill('#difficulty','1388')
+    p.fill('#durability','80')
+    p.click('#macroSkillsTab')
+    p.click('#clearAllSkills')
+    for skill in ['preparatoryTouch','basicSynthesis']:
+        p.locator('label.skill-chip').filter(has=p.locator('[data-skill="'+skill+'"]')).click()
+    p.click('#macroGeneratorTab')
+    p.click('#run')
+    p.wait_for_function('document.querySelector("#result").textContent.includes("下地加工")')
+    assert p.inner_text('#result').count('下地加工')==3
+    p.goto(base+'crafter/materials/?recipe=1008&qty=5&depth=8&resume=1')
+    p.locator('.shopping-line input').first.check()
+    p.fill('#recipeItemQty','7')
+    p.click('#recipeItemSearch')
+    p.get_by_text('メープル原木 × 21',exact=True).wait_for()
+    assert 'qty=7' in p.url and 'qty=7' in p.get_by_text('前回の買い物リストを開く').get_attribute('href')
+    p.reload()
+    p.get_by_text('メープル原木 × 21',exact=True).wait_for()
+    assert p.input_value('#recipeItemQty')=='7' and not p.locator('.shopping-line input').first.is_checked()
+    p.goto(base+'other/')
+    p.click('#backup summary')
+    def upload(data):
+        doc=dict(format='ff14-portal/1',data=data)
+        p.set_input_files('#readBackup',dict(name='input.json',mimeType='application/json',buffer=json.dumps(doc).encode()))
+        p.wait_for_function('document.querySelector("#backupStatus").textContent.length>0')
+    saved=json.loads(p.evaluate("localStorage.getItem('ff14:shopping:v1')"))
+    for bad in [dict(saved,qty=1.5),dict(saved,checked=[999999]),dict(saved,depth='3')]:
+        upload({'ff14:shopping:v1':bad})
+        assert p.is_disabled('#restoreBackup')
+    for sec in [-5,30]:
+        upload({'profitComparisons':[dict(sell=100,target=500,craftSec=sec,result=dict(profit=10,hourly=123456))]})
+        assert p.is_disabled('#restoreBackup')
+    upload({'profitCalculatorInputs':{'sell':1000,'yield':1,'tax':5,'materials':[dict(name='メープル原木',qty=3,price=0)]},
+            'ff14:shopping:v1':saved})
+    p.once('dialog',lambda d:d.accept())
+    p.click('#restoreBackup')
+    p.goto(base+'crafter/gil/')
+    p.click('#calcProfit')
+    assert '旧版' in p.inner_text('#profitResult') and not p.query_selector('#addComparison')
+    p.fill('#sellPrice','2000')
+    p.click('#calcProfit')
+    p.reload()
+    p.get_by_text('残りは自力調達（0ギル）で確定').click()
+    p.click('#calcProfit')
+    assert '1,900 ギル' in p.inner_text('#profitResult')
+    p.reload()
+    assert not p.locator('[data-review-zero]').count()
+    print('Update checks OK',p.viewport_size)

@@ -362,8 +362,7 @@ function exactOptimisticQualityGain(x,s,bounds,n){
    const firstEff=(used===0&&entry.step0)?bounds.maxFirstQEff:0;
    const eff=Math.max(bounds.maxReusableQEff,byregotEff,firstEff);
    if(eff>0){
-    const bonus=1+(inn0>0?.5:0)+(gs0>0?1:0);
-    const gain=Math.floor(bounds.base.q*(1+iq*.1)*eff/100*bonus);
+    const gain=MacroCore.qualityGain(bounds.base.q,iq,eff,inn0,gs0);
     put(qc0+1,Math.max(0,inn0-1),0,total+gain);
    }
    if(entry.canInn)put(qc0,4,Math.max(0,gs0-1),total);
@@ -404,8 +403,8 @@ function exactOptimisticJointActions(x,s,bounds,maxActions=30){
  const pOnly=Math.floor(bounds.base.p*bounds.maxPEff/100*2.5);
  const pHybrid=Math.floor(bounds.base.p*bounds.maxHybridPEff/100*2.5);
  const qEff=Math.max(bounds.maxReusableQEff,bounds.maxFirstQEff,300);
- const qOnly=Math.floor(bounds.base.q*2*qEff/100*2.5);
- const qHybrid=Math.floor(bounds.base.q*2*bounds.maxHybridQEff/100*2.5);
+ const qOnly=MacroCore.qualityGain(bounds.base.q,10,qEff,true,true);
+ const qHybrid=MacroCore.qualityGain(bounds.base.q,10,bounds.maxHybridQEff,true,true);
  if(pOnly<=0||qOnly<=0){bounds._jointActionCache.set(cacheKey,Number.POSITIVE_INFINITY);return Number.POSITIVE_INFINITY;}
  for(let n=1;n<=maxActions;n++){
   for(let h=0;h<=n;h++){

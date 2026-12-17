@@ -2,15 +2,14 @@
  const get=id=>document.getElementById(id);
  const status=get('backupStatus'),apply=get('restoreBackup');
  const object=x=>x&&typeof x==='object'&&!Array.isArray(x);
- const number=x=>Number.isFinite(x)&&x>=0;
  const list=(x,check)=>Array.isArray(x)&&x.every(check);
  const validators=new Map([
   ['ff14-portal:dungeon-wishlist:v1',['ほしいアイテム',x=>list(x,r=>object(r)&&/^[a-f0-9]{11}$/.test(r.hash)&&typeof r.name==='string'&&list(r.sources,k=>typeof k==='string'))]],
   ['ff14CrafterMacroGenerator.playerStatus.v2',['製作ステータス',PortalState.validStatus]],
   ['ff14CrafterMacroGenerator.skills.v1',['スキル設定',x=>object(x)&&list(x.enabled,k=>typeof k==='string')]],
   ['profitCalculatorInputs',['利益計算の入力',PortalState.validProfit]],
-  ['profitComparisons',['利益の比較',x=>list(x,r=>object(r)&&number(r.sell)&&number(r.target)&&(object(r.buy)||object(r.result)&&Number.isFinite(r.result.profit)))]],
-  ['ff14:shopping:v1',['買い物リスト',x=>object(x)&&Number.isSafeInteger(x.recipe)&&number(x.qty)&&typeof x.sig==='string'&&Array.isArray(x.checked)]]
+  ['profitComparisons',['利益の比較',x=>list(x,PortalState.validComparison)]],
+  ['ff14:shopping:v1',['買い物リスト',PortalState.validShopping]]
  ]);
  function validate(doc){
   if(doc?.format!=='ff14-portal/1'||!object(doc.data))throw Error();
