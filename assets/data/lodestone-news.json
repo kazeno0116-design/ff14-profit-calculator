@@ -1,7 +1,21 @@
 {
-  "updated_at": "2026-12-17T02:13:14+09:00",
+  "updated_at": "2026-12-17T22:01:05+09:00",
   "source": "https://jp.finalfantasyxiv.com/lodestone/news/",
   "items": [
+    {
+      "date": "2026.12.17",
+      "badge": "TOPIC",
+      "title": "オプションアイテム追加＆期間限定セール スタート！",
+      "url": "https://jp.finalfantasyxiv.com/lodestone/topics/detail/9616a7a06366d9bc77096c776e672f4caa2c4e94",
+      "summary": "オプションアイテム追加＆期間限定セール スタート！"
+    },
+    {
+      "date": "2026.12.17",
+      "badge": "NOTICE",
+      "title": "ゲーム内でのRMTおよび不正行為への対応について(12/17) -",
+      "url": "https://jp.finalfantasyxiv.com/lodestone/news/detail/dfca0952d1284386a1fb4006feb66c07996f934f",
+      "summary": "ゲーム内でのRMTおよび不正行為への対応について(12/17)"
+    },
     {
       "date": "2026.12.16",
       "badge": "TOPIC",
@@ -43,20 +57,6 @@
       "title": "「FINAL FANTASY XIV GOODS SHOP AKIHABARA 」で、1stアニバーサリーキャンペーン開催！",
       "url": "https://jp.finalfantasyxiv.com/lodestone/topics/detail/8bea9d3f78ca63ba1c624279300430e1f03cfbc4",
       "summary": "「FINAL FANTASY XIV GOODS SHOP AKIHABARA 」で、1stアニバーサリーキャンペーン開催！"
-    },
-    {
-      "date": "2026.12.15",
-      "badge": "TOPIC",
-      "title": "「黄金のレガシー」公式画集 第2弾 本日発売！",
-      "url": "https://jp.finalfantasyxiv.com/lodestone/topics/detail/b402f58fcf09017f6eb4d8f74a4701cef44be9f6",
-      "summary": "「黄金のレガシー」公式画集 第2弾 本日発売！"
-    },
-    {
-      "date": "2026.12.15",
-      "badge": "NOTICE",
-      "title": "エターナルセレモニーの予約／実施ができない時間について -",
-      "url": "https://jp.finalfantasyxiv.com/lodestone/news/detail/f5b6b0d6f2bd9efdeb4dbd6b2ba90383b136673f",
-      "summary": "エターナルセレモニーの予約／実施ができない時間について"
     }
   ]
 }
