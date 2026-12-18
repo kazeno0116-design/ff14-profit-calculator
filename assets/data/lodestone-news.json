@@ -1,13 +1,13 @@
 {
-  "updated_at": "2026-12-18T18:34:07+09:00",
+  "updated_at": "2026-12-19T02:42:36+09:00",
   "source": "https://jp.finalfantasyxiv.com/lodestone/news/",
   "items": [
     {
       "date": "2026.12.18",
       "badge": "TOPIC",
-      "title": "「第49回 FFXIVコミュニティ放送」12月25日（木）放送決定！",
+      "title": "「第49回 FFXIVコミュニティ放送」12月25日（金）放送決定！",
       "url": "https://jp.finalfantasyxiv.com/lodestone/topics/detail/c039264f2f0fb39eeeff3a5e849b6c2c1805ef16",
-      "summary": "「第49回 FFXIVコミュニティ放送」12月25日（木）放送決定！"
+      "summary": "「第49回 FFXIVコミュニティ放送」12月25日（金）放送決定！"
     },
     {
       "date": "2026.12.18",
@@ -22,6 +22,13 @@
       "title": "[メンテナンス] コンパニオンアプリ 緊急メンテナンス作業のお知らせ(12/18) -",
       "url": "https://jp.finalfantasyxiv.com/lodestone/news/detail/d5190b89d54b8d9012a4ca0f1dff5efe717ac881",
       "summary": "コンパニオンアプリ 緊急メンテナンス作業のお知らせ(12/18)"
+    },
+    {
+      "date": "2026.12.18",
+      "badge": "UPDATE",
+      "title": "コンパニオンアプリ 更新のお知らせ(12/18) -",
+      "url": "https://jp.finalfantasyxiv.com/lodestone/news/detail/84b982d263a0c01c2cf7dc197000dd8cc576b2c2",
+      "summary": "コンパニオンアプリ 更新のお知らせ(12/18)"
     },
     {
       "date": "2026.12.17",
@@ -50,13 +57,6 @@
       "title": "コンパニオンアプリで確認されている不具合について(12/16) -",
       "url": "https://jp.finalfantasyxiv.com/lodestone/news/detail/be3af5851563bbf08eb1088e041f108b63c34e90",
       "summary": "コンパニオンアプリで確認されている不具合について(12/16)"
-    },
-    {
-      "date": "2026.12.16",
-      "badge": "ISSUE",
-      "title": "[復旧] [Gaia] Ridillワールド 障害復旧作業完了のお知らせ(12/16) -",
-      "url": "https://jp.finalfantasyxiv.com/lodestone/news/detail/b78b2f3a06a2ddf49687918bc0b53c9b3be672b2",
-      "summary": "[Gaia] Ridillワールド 障害復旧作業完了のお知らせ(12/16)"
     }
   ]
 }
