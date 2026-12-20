@@ -1,7 +1,14 @@
 {
-  "updated_at": "2026-12-19T02:42:36+09:00",
+  "updated_at": "2026-12-20T21:13:40+09:00",
   "source": "https://jp.finalfantasyxiv.com/lodestone/news/",
   "items": [
+    {
+      "date": "2026.12.20",
+      "badge": "MAINT",
+      "title": "[メンテナンス] アカウント管理システム メンテナンス作業のお知らせ(12/22) -",
+      "url": "https://jp.finalfantasyxiv.com/lodestone/news/detail/0a9a816531b7050d2413e4324e6a6d532ceacda0",
+      "summary": "アカウント管理システム メンテナンス作業のお知らせ(12/22)"
+    },
     {
       "date": "2026.12.18",
       "badge": "TOPIC",
@@ -50,13 +57,6 @@
       "title": "横浜・みなとみらいで先行販売中のオフィシャルグッズがe-STOREで予約開始！",
       "url": "https://jp.finalfantasyxiv.com/lodestone/topics/detail/d000e444e36ab09ec538dd67b46635df0a43ae5a",
       "summary": "横浜・みなとみらいで先行販売中のオフィシャルグッズがe-STOREで予約開始！"
-    },
-    {
-      "date": "2026.12.16",
-      "badge": "ISSUE",
-      "title": "コンパニオンアプリで確認されている不具合について(12/16) -",
-      "url": "https://jp.finalfantasyxiv.com/lodestone/news/detail/be3af5851563bbf08eb1088e041f108b63c34e90",
-      "summary": "コンパニオンアプリで確認されている不具合について(12/16)"
     }
   ]
 }
