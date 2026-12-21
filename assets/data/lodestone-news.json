@@ -1,7 +1,14 @@
 {
-  "updated_at": "2026-12-20T21:13:40+09:00",
+  "updated_at": "2026-12-22T00:16:27+09:00",
   "source": "https://jp.finalfantasyxiv.com/lodestone/news/",
   "items": [
+    {
+      "date": "2026.12.21",
+      "badge": "TOPIC",
+      "title": "「第94回 FFXIVプロデューサーレターLIVE」のまとめを公開！",
+      "url": "https://jp.finalfantasyxiv.com/lodestone/topics/detail/6b040f751baa2a4a2940db6cb000a1e241b4ba2f",
+      "summary": "「第94回 FFXIVプロデューサーレターLIVE」のまとめを公開！"
+    },
     {
       "date": "2026.12.20",
       "badge": "MAINT",
@@ -50,13 +57,6 @@
       "title": "ゲーム内でのRMTおよび不正行為への対応について(12/17) -",
       "url": "https://jp.finalfantasyxiv.com/lodestone/news/detail/dfca0952d1284386a1fb4006feb66c07996f934f",
       "summary": "ゲーム内でのRMTおよび不正行為への対応について(12/17)"
-    },
-    {
-      "date": "2026.12.16",
-      "badge": "TOPIC",
-      "title": "横浜・みなとみらいで先行販売中のオフィシャルグッズがe-STOREで予約開始！",
-      "url": "https://jp.finalfantasyxiv.com/lodestone/topics/detail/d000e444e36ab09ec538dd67b46635df0a43ae5a",
-      "summary": "横浜・みなとみらいで先行販売中のオフィシャルグッズがe-STOREで予約開始！"
     }
   ]
 }
