@@ -1,7 +1,14 @@
 {
-  "updated_at": "2026-12-22T15:42:50+09:00",
+  "updated_at": "2026-12-23T01:44:26+09:00",
   "source": "https://jp.finalfantasyxiv.com/lodestone/news/",
   "items": [
+    {
+      "date": "2026.12.22",
+      "badge": "TOPIC",
+      "title": "「ファンアートコンテスト 2026」応募作品公開！",
+      "url": "https://jp.finalfantasyxiv.com/lodestone/topics/detail/eb47994469a7b6f72d65d8e1805399a287644461",
+      "summary": "「ファンアートコンテスト 2026」応募作品公開！"
+    },
     {
       "date": "2026.12.22",
       "badge": "NOTICE",
@@ -50,13 +57,6 @@
       "title": "[メンテナンス] コンパニオンアプリ 緊急メンテナンス作業のお知らせ(12/18) -",
       "url": "https://jp.finalfantasyxiv.com/lodestone/news/detail/d5190b89d54b8d9012a4ca0f1dff5efe717ac881",
       "summary": "コンパニオンアプリ 緊急メンテナンス作業のお知らせ(12/18)"
-    },
-    {
-      "date": "2026.12.18",
-      "badge": "UPDATE",
-      "title": "コンパニオンアプリ 更新のお知らせ(12/18) -",
-      "url": "https://jp.finalfantasyxiv.com/lodestone/news/detail/84b982d263a0c01c2cf7dc197000dd8cc576b2c2",
-      "summary": "コンパニオンアプリ 更新のお知らせ(12/18)"
     }
   ]
 }
