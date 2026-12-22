@@ -1,7 +1,21 @@
 {
-  "updated_at": "2026-12-22T00:16:27+09:00",
+  "updated_at": "2026-12-22T15:42:50+09:00",
   "source": "https://jp.finalfantasyxiv.com/lodestone/news/",
   "items": [
+    {
+      "date": "2026.12.22",
+      "badge": "NOTICE",
+      "title": "エターナルセレモニーの予約／実施ができない時間について -",
+      "url": "https://jp.finalfantasyxiv.com/lodestone/news/detail/f5b6b0d6f2bd9efdeb4dbd6b2ba90383b136673f",
+      "summary": "エターナルセレモニーの予約／実施ができない時間について"
+    },
+    {
+      "date": "2026.12.22",
+      "badge": "NOTICE",
+      "title": "年末年始のサポート対応について -",
+      "url": "https://jp.finalfantasyxiv.com/lodestone/news/detail/063e00789254fdc10ce0baa973e578e7e0984883",
+      "summary": "年末年始のサポート対応について"
+    },
     {
       "date": "2026.12.21",
       "badge": "TOPIC",
@@ -43,20 +57,6 @@
       "title": "コンパニオンアプリ 更新のお知らせ(12/18) -",
       "url": "https://jp.finalfantasyxiv.com/lodestone/news/detail/84b982d263a0c01c2cf7dc197000dd8cc576b2c2",
       "summary": "コンパニオンアプリ 更新のお知らせ(12/18)"
-    },
-    {
-      "date": "2026.12.17",
-      "badge": "TOPIC",
-      "title": "オプションアイテム追加＆期間限定セール スタート！",
-      "url": "https://jp.finalfantasyxiv.com/lodestone/topics/detail/9616a7a06366d9bc77096c776e672f4caa2c4e94",
-      "summary": "オプションアイテム追加＆期間限定セール スタート！"
-    },
-    {
-      "date": "2026.12.17",
-      "badge": "NOTICE",
-      "title": "ゲーム内でのRMTおよび不正行為への対応について(12/17) -",
-      "url": "https://jp.finalfantasyxiv.com/lodestone/news/detail/dfca0952d1284386a1fb4006feb66c07996f934f",
-      "summary": "ゲーム内でのRMTおよび不正行為への対応について(12/17)"
     }
   ]
 }
