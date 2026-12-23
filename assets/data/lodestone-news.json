@@ -1,7 +1,14 @@
 {
-  "updated_at": "2026-12-23T01:44:26+09:00",
+  "updated_at": "2026-12-23T14:59:05+09:00",
   "source": "https://jp.finalfantasyxiv.com/lodestone/news/",
   "items": [
+    {
+      "date": "2026.12.23",
+      "badge": "EVENT",
+      "title": "エオルゼアカフェでファンフェス記念イベント実施＆コースターがリニューアル！",
+      "url": "https://jp.finalfantasyxiv.com/lodestone/topics/detail/2b440c21f72e86c3b84d826c2a85ff4e9bf6c9f0",
+      "summary": "エオルゼアカフェでファンフェス記念イベント実施＆コースターがリニューアル！"
+    },
     {
       "date": "2026.12.22",
       "badge": "TOPIC",
@@ -50,13 +57,6 @@
       "title": "「ベンチマークでキャラメイク！ スクリーンショットキャンペーン」開催！",
       "url": "https://jp.finalfantasyxiv.com/lodestone/topics/detail/a41dba9e52ca6b7a79de35050d4a396cb08bfc11",
       "summary": "「ベンチマークでキャラメイク！ スクリーンショットキャンペーン」開催！"
-    },
-    {
-      "date": "2026.12.18",
-      "badge": "MAINT",
-      "title": "[メンテナンス] コンパニオンアプリ 緊急メンテナンス作業のお知らせ(12/18) -",
-      "url": "https://jp.finalfantasyxiv.com/lodestone/news/detail/d5190b89d54b8d9012a4ca0f1dff5efe717ac881",
-      "summary": "コンパニオンアプリ 緊急メンテナンス作業のお知らせ(12/18)"
     }
   ]
 }
