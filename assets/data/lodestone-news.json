@@ -1,13 +1,34 @@
 {
-  "updated_at": "2026-12-23T14:59:05+09:00",
+  "updated_at": "2026-12-23T22:46:17+09:00",
   "source": "https://jp.finalfantasyxiv.com/lodestone/news/",
   "items": [
+    {
+      "date": "2026.12.23",
+      "badge": "TOPIC",
+      "title": "Chillアレンジ「Sanctuary's Heart」シリーズ第2弾 本日発売！",
+      "url": "https://jp.finalfantasyxiv.com/lodestone/topics/detail/aaa7d27f365efa67487eecc92fa0b0d8626fe6cc",
+      "summary": "Chillアレンジ「Sanctuary's Heart」シリーズ第2弾 本日発売！"
+    },
     {
       "date": "2026.12.23",
       "badge": "EVENT",
       "title": "エオルゼアカフェでファンフェス記念イベント実施＆コースターがリニューアル！",
       "url": "https://jp.finalfantasyxiv.com/lodestone/topics/detail/2b440c21f72e86c3b84d826c2a85ff4e9bf6c9f0",
       "summary": "エオルゼアカフェでファンフェス記念イベント実施＆コースターがリニューアル！"
+    },
+    {
+      "date": "2026.12.23",
+      "badge": "NOTICE",
+      "title": "ファイナルファンタジーXIV 著作物利用条件 改訂のお知らせ -",
+      "url": "https://jp.finalfantasyxiv.com/lodestone/news/detail/c605295adab645fe3ed8654cf173545de1fd81f0",
+      "summary": "ファイナルファンタジーXIV 著作物利用条件 改訂のお知らせ"
+    },
+    {
+      "date": "2026.12.23",
+      "badge": "ISSUE",
+      "title": "[復旧] アカウント管理システム 障害復旧のお知らせ(12/15) -",
+      "url": "https://jp.finalfantasyxiv.com/lodestone/news/detail/b73a6751f965187049b7199d45fbf959bab67a54",
+      "summary": "アカウント管理システム 障害復旧のお知らせ(12/15)"
     },
     {
       "date": "2026.12.22",
@@ -36,27 +57,6 @@
       "title": "「第94回 FFXIVプロデューサーレターLIVE」のまとめを公開！",
       "url": "https://jp.finalfantasyxiv.com/lodestone/topics/detail/6b040f751baa2a4a2940db6cb000a1e241b4ba2f",
       "summary": "「第94回 FFXIVプロデューサーレターLIVE」のまとめを公開！"
-    },
-    {
-      "date": "2026.12.20",
-      "badge": "MAINT",
-      "title": "[メンテナンス] アカウント管理システム メンテナンス作業のお知らせ(12/22) -",
-      "url": "https://jp.finalfantasyxiv.com/lodestone/news/detail/0a9a816531b7050d2413e4324e6a6d532ceacda0",
-      "summary": "アカウント管理システム メンテナンス作業のお知らせ(12/22)"
-    },
-    {
-      "date": "2026.12.18",
-      "badge": "TOPIC",
-      "title": "「第49回 FFXIVコミュニティ放送」12月25日（金）放送決定！",
-      "url": "https://jp.finalfantasyxiv.com/lodestone/topics/detail/c039264f2f0fb39eeeff3a5e849b6c2c1805ef16",
-      "summary": "「第49回 FFXIVコミュニティ放送」12月25日（金）放送決定！"
-    },
-    {
-      "date": "2026.12.18",
-      "badge": "EVENT",
-      "title": "「ベンチマークでキャラメイク！ スクリーンショットキャンペーン」開催！",
-      "url": "https://jp.finalfantasyxiv.com/lodestone/topics/detail/a41dba9e52ca6b7a79de35050d4a396cb08bfc11",
-      "summary": "「ベンチマークでキャラメイク！ スクリーンショットキャンペーン」開催！"
     }
   ]
 }
