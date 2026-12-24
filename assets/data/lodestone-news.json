@@ -1,7 +1,14 @@
 {
-  "updated_at": "2026-12-23T22:46:17+09:00",
+  "updated_at": "2026-12-24T19:19:58+09:00",
   "source": "https://jp.finalfantasyxiv.com/lodestone/news/",
   "items": [
+    {
+      "date": "2026.12.24",
+      "badge": "NOTICE",
+      "title": "ゲーム内でのRMTおよび不正行為への対応について(12/24) -",
+      "url": "https://jp.finalfantasyxiv.com/lodestone/news/detail/cde85c810800eed575f46eab138b22169c4694b2",
+      "summary": "ゲーム内でのRMTおよび不正行為への対応について(12/24)"
+    },
     {
       "date": "2026.12.23",
       "badge": "TOPIC",
@@ -50,13 +57,6 @@
       "title": "年末年始のサポート対応について -",
       "url": "https://jp.finalfantasyxiv.com/lodestone/news/detail/063e00789254fdc10ce0baa973e578e7e0984883",
       "summary": "年末年始のサポート対応について"
-    },
-    {
-      "date": "2026.12.21",
-      "badge": "TOPIC",
-      "title": "「第94回 FFXIVプロデューサーレターLIVE」のまとめを公開！",
-      "url": "https://jp.finalfantasyxiv.com/lodestone/topics/detail/6b040f751baa2a4a2940db6cb000a1e241b4ba2f",
-      "summary": "「第94回 FFXIVプロデューサーレターLIVE」のまとめを公開！"
     }
   ]
 }
