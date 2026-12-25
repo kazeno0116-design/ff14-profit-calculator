@@ -1,7 +1,42 @@
 {
-  "updated_at": "2026-12-24T19:19:58+09:00",
+  "updated_at": "2026-12-25T19:29:18+09:00",
   "source": "https://jp.finalfantasyxiv.com/lodestone/news/",
   "items": [
+    {
+      "date": "2026.12.25",
+      "badge": "TOPIC",
+      "title": "「第95回 FFXIV PLL」1月8日（金）／9日（土）の2日間にわたって放送決定！",
+      "url": "https://jp.finalfantasyxiv.com/lodestone/topics/detail/1a9b7dcb1f1855f5aec7e4407b97688130be09eb",
+      "summary": "「第95回 FFXIV PLL」1月8日（金）／9日（土）の2日間にわたって放送決定！"
+    },
+    {
+      "date": "2026.12.25",
+      "badge": "EVENT",
+      "title": "「降神祭」1月1日（金）より開催！",
+      "url": "https://jp.finalfantasyxiv.com/lodestone/topics/detail/173ed30671fe95af512fb4f7b797996544110f7d",
+      "summary": "「降神祭」1月1日（金）より開催！"
+    },
+    {
+      "date": "2026.12.25",
+      "badge": "EVENT",
+      "title": "FINAL FANTASY XIV Wedding で「白銀のワンダラー」発売記念試食フェアを開催！",
+      "url": "https://jp.finalfantasyxiv.com/lodestone/topics/detail/0d1a70d12e3ae3a0bcb9c66c6c0e77b58ab3d425",
+      "summary": "FINAL FANTASY XIV Wedding で「白銀のワンダラー」発売記念試食フェアを開催！"
+    },
+    {
+      "date": "2026.12.25",
+      "badge": "NOTICE",
+      "title": "エターナルセレモニーの予約／実施ができない時間について -",
+      "url": "https://jp.finalfantasyxiv.com/lodestone/news/detail/f5b6b0d6f2bd9efdeb4dbd6b2ba90383b136673f",
+      "summary": "エターナルセレモニーの予約／実施ができない時間について"
+    },
+    {
+      "date": "2026.12.25",
+      "badge": "MAINT",
+      "title": "[メンテナンス] [Primal] Hyperionワールド 緊急メンテナンス作業のお知らせ(12/25) -",
+      "url": "https://jp.finalfantasyxiv.com/lodestone/news/detail/4d75630d8e8c10917caa90db11b06451ddad2bca",
+      "summary": "[Primal] Hyperionワールド 緊急メンテナンス作業のお知らせ(12/25)"
+    },
     {
       "date": "2026.12.24",
       "badge": "NOTICE",
@@ -22,41 +57,6 @@
       "title": "エオルゼアカフェでファンフェス記念イベント実施＆コースターがリニューアル！",
       "url": "https://jp.finalfantasyxiv.com/lodestone/topics/detail/2b440c21f72e86c3b84d826c2a85ff4e9bf6c9f0",
       "summary": "エオルゼアカフェでファンフェス記念イベント実施＆コースターがリニューアル！"
-    },
-    {
-      "date": "2026.12.23",
-      "badge": "NOTICE",
-      "title": "ファイナルファンタジーXIV 著作物利用条件 改訂のお知らせ -",
-      "url": "https://jp.finalfantasyxiv.com/lodestone/news/detail/c605295adab645fe3ed8654cf173545de1fd81f0",
-      "summary": "ファイナルファンタジーXIV 著作物利用条件 改訂のお知らせ"
-    },
-    {
-      "date": "2026.12.23",
-      "badge": "ISSUE",
-      "title": "[復旧] アカウント管理システム 障害復旧のお知らせ(12/15) -",
-      "url": "https://jp.finalfantasyxiv.com/lodestone/news/detail/b73a6751f965187049b7199d45fbf959bab67a54",
-      "summary": "アカウント管理システム 障害復旧のお知らせ(12/15)"
-    },
-    {
-      "date": "2026.12.22",
-      "badge": "TOPIC",
-      "title": "「ファンアートコンテスト 2026」応募作品公開！",
-      "url": "https://jp.finalfantasyxiv.com/lodestone/topics/detail/eb47994469a7b6f72d65d8e1805399a287644461",
-      "summary": "「ファンアートコンテスト 2026」応募作品公開！"
-    },
-    {
-      "date": "2026.12.22",
-      "badge": "NOTICE",
-      "title": "エターナルセレモニーの予約／実施ができない時間について -",
-      "url": "https://jp.finalfantasyxiv.com/lodestone/news/detail/f5b6b0d6f2bd9efdeb4dbd6b2ba90383b136673f",
-      "summary": "エターナルセレモニーの予約／実施ができない時間について"
-    },
-    {
-      "date": "2026.12.22",
-      "badge": "NOTICE",
-      "title": "年末年始のサポート対応について -",
-      "url": "https://jp.finalfantasyxiv.com/lodestone/news/detail/063e00789254fdc10ce0baa973e578e7e0984883",
-      "summary": "年末年始のサポート対応について"
     }
   ]
 }
