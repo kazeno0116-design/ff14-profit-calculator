@@ -1,7 +1,14 @@
 {
-  "updated_at": "2026-12-29T16:04:22+09:00",
+  "updated_at": "2027-01-01T02:10:41+09:00",
   "source": "https://jp.finalfantasyxiv.com/lodestone/news/",
   "items": [
+    {
+      "date": "2027.01.01",
+      "badge": "TOPIC",
+      "title": "新年のご挨拶",
+      "url": "https://jp.finalfantasyxiv.com/lodestone/topics/detail/82460753b13ec6b8b6a7809737cd8e9f0c432bb0",
+      "summary": "新年のご挨拶"
+    },
     {
       "date": "2026.12.29",
       "badge": "NOTICE",
@@ -50,13 +57,6 @@
       "title": "ゲーム内でのRMTおよび不正行為への対応について(12/24) -",
       "url": "https://jp.finalfantasyxiv.com/lodestone/news/detail/cde85c810800eed575f46eab138b22169c4694b2",
       "summary": "ゲーム内でのRMTおよび不正行為への対応について(12/24)"
-    },
-    {
-      "date": "2026.12.23",
-      "badge": "TOPIC",
-      "title": "Chillアレンジ「Sanctuary's Heart」シリーズ第2弾 本日発売！",
-      "url": "https://jp.finalfantasyxiv.com/lodestone/topics/detail/aaa7d27f365efa67487eecc92fa0b0d8626fe6cc",
-      "summary": "Chillアレンジ「Sanctuary's Heart」シリーズ第2弾 本日発売！"
     }
   ]
 }
